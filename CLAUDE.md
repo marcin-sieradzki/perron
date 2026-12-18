@@ -16,5 +16,5 @@ The tokens follow the W3C Design Tokens Community Group's [Design Tokens specifi
 - Writing or changing React code: follow the `vercel-react-best-practices` skill. Its Next.js, server and data-fetching rules don't apply to a component library, and where it differs from the contract, such as on barrel files, the contract wins.
 - Components and patterns: each is an entry in `packages/perron/components.json`; after changing one, run `npm run registry`, which rewrites the barrels, the package exports, and the spec pages and sort order between `// registry:` markers.
 - Skills and this file: write them with the `writing-for-agents` skill.
-- A change to what `@mylder/perron` or `@mylder/perron-mcp` ships adds a changeset (`npx changeset`), which the release workflow turns into a version and a changelog line.
+- A change to what `@mylder/perron` or `@mylder/perron-mcp` ships to consumers (code, tokens, styles, icons, logos, dependencies) adds a changeset (`npx changeset`), which the release workflow turns into a version and a changelog line. A docs- or stories-only change takes none, even though it regenerates `data/docs.json`: the pages ride along with the next release.
 - Work is done when `npm run check` passes.

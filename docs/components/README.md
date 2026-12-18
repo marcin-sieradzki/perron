@@ -10,15 +10,15 @@ The rules the [Checks](#checks) table names fail `npm run check` when broken. Th
 
 `<Name>` is the component's name in PascalCase, `<name>` the same in kebab-case.
 
-| File                                                       | Holds                                                                                                                        |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `packages/perron/src/components/<Name>/<Name>.tsx`         | The component, and its props type `<Name>Props`, both exported                                                               |
-| `packages/perron/src/components/<Name>/<Name>.css`         | Its styles, which the TSX imports: `import './<Name>.css'`                                                                   |
-| `packages/perron/src/components/<Name>/<Name>.stories.tsx` | Its stories and `play` tests                                                                                                 |
-| `packages/perron/src/components/<Name>/<Name>.mdx`         | Its Storybook docs page, written by the `component-docs` skill after review                                                  |
-| `docs/components/<name>.md`                                | Its spec; a pattern's is `docs/patterns/<name>.md`                                                                           |
-| `storybook/pages/<name>.mdx`                               | Its spec's Storybook page: `storybook/pages/contract.mdx` with the spec's path, titled `Specs/<Name>`                        |
-| `components/<name>/`                                       | Its place in the loop: `pipeline.yaml`, which `npm run factory` alone writes, `review.md` and the visual report in `visual/` |
+| File                                                       | Holds                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/perron/src/components/<Name>/<Name>.tsx`         | The component, and its props type `<Name>Props`, both exported                                                                                                                                                                                                                    |
+| `packages/perron/src/components/<Name>/<Name>.css`         | Its styles, which the TSX imports: `import './<Name>.css'`                                                                                                                                                                                                                        |
+| `packages/perron/src/components/<Name>/<Name>.stories.tsx` | Its stories and `play` tests                                                                                                                                                                                                                                                      |
+| `packages/perron/src/components/<Name>/<Name>.mdx`         | Its Storybook docs page, written by the `component-docs` skill after review                                                                                                                                                                                                       |
+| `docs/components/<name>.md`                                | Its spec; a pattern's is `docs/patterns/<name>.md`                                                                                                                                                                                                                                |
+| `storybook/pages/<name>.mdx`                               | Its spec's Storybook page: `storybook/pages/contract.mdx` with the spec's path, titled `Specs/<Name>`                                                                                                                                                                             |
+| `components/<name>/`                                       | Its place in the loop: `pipeline.yaml`, which `npm run factory` alone writes, and `review.md`. `visual/`, the visual report, comes only from the visual stage (`npm run visual -- <Name>`), which needs the design's exports, so an entry built with its design deferred has none |
 
 - `<Name>.tsx` opens with the `'use client'` directive, a comment above it at most, and so does `packages/perron/src/PerronProvider.tsx`: a React Server Components app, such as a Next.js one, can then import `@mylder/perron` from a server module and gets the components as client references. The barrels, `src/index.ts` and `src/patterns.ts`, carry none, since they only re-export.
 - One component per folder. A child the caller writes many times, such as a menu's item, is a part of its own with its own `*Props`, exported from its parent's `<Name>.tsx` (`MenuItem` in `Menu/Menu.tsx`, `Tab` in `Tabs/Tabs.tsx`, `ToolbarButton` in `Toolbar/Toolbar.tsx`); only the parent joins the registry.
@@ -110,7 +110,7 @@ The contract story, `storybook/contract/Contract.stories.tsx`, renders every reg
 
 ## Customising
 
-- **`render`** is Base UI's: it swaps the root element and keeps the behaviour, class and data attributes. `<Button render={<a href="/map" />}>`.
+- **`render`** is Base UI's: it swaps the root element and keeps the behaviour, class and data attributes. `<Text variant="heading-md" render={<h2 />}>` gives a heading its level. A swap that changes what the element is, such as a link for a button, takes the component made for it instead: LinkButton, not `<Button render={<a />}>`.
 - **`slotProps`** is keyed by the Base UI part, its name in camelCase: `Select.Positioner` is `positioner`, `Select.Popup` is `popup`. Each value is that part's props, merged with Base UI's `mergeProps` (`@base-ui/react/merge-props`), the component's own props last; a part the component sets nothing on but its class is spread as it is, `{...slotProps?.portal}`. The root has no key; it takes the component's own props.
 - A caller restyles through `className`, on the root or in `slotProps`, with the tokens.
 
