@@ -39,7 +39,279 @@
     "./tokens/*.json": "./tokens/*.json",
     "./icons/*": "./icons/*",
     "./logos/*": "./logos/*",
-    "./data/*.json": "./data/*.json"
+    "./data/*.json": "./data/*.json",
+    "./Button": {
+      "types": "./dist/components/Button/Button.d.ts",
+      "default": "./dist/components/Button/Button.js"
+    },
+    "./IconButton": {
+      "types": "./dist/components/IconButton/IconButton.d.ts",
+      "default": "./dist/components/IconButton/IconButton.js"
+    },
+    "./LinkButton": {
+      "types": "./dist/components/LinkButton/LinkButton.d.ts",
+      "default": "./dist/components/LinkButton/LinkButton.js"
+    },
+    "./Toolbar": {
+      "types": "./dist/components/Toolbar/Toolbar.d.ts",
+      "default": "./dist/components/Toolbar/Toolbar.js"
+    },
+    "./Brand": {
+      "types": "./dist/components/Brand/Brand.d.ts",
+      "default": "./dist/components/Brand/Brand.js"
+    },
+    "./Count": {
+      "types": "./dist/components/Count/Count.d.ts",
+      "default": "./dist/components/Count/Count.js"
+    },
+    "./FactList": {
+      "types": "./dist/components/FactList/FactList.d.ts",
+      "default": "./dist/components/FactList/FactList.js"
+    },
+    "./Kbd": {
+      "types": "./dist/components/Kbd/Kbd.d.ts",
+      "default": "./dist/components/Kbd/Kbd.js"
+    },
+    "./Meter": {
+      "types": "./dist/components/Meter/Meter.d.ts",
+      "default": "./dist/components/Meter/Meter.js"
+    },
+    "./Stat": {
+      "types": "./dist/components/Stat/Stat.d.ts",
+      "default": "./dist/components/Stat/Stat.js"
+    },
+    "./Tag": {
+      "types": "./dist/components/Tag/Tag.d.ts",
+      "default": "./dist/components/Tag/Tag.js"
+    },
+    "./Text": {
+      "types": "./dist/components/Text/Text.d.ts",
+      "default": "./dist/components/Text/Text.js"
+    },
+    "./Alert": {
+      "types": "./dist/components/Alert/Alert.d.ts",
+      "default": "./dist/components/Alert/Alert.js"
+    },
+    "./EmptyState": {
+      "types": "./dist/components/EmptyState/EmptyState.d.ts",
+      "default": "./dist/components/EmptyState/EmptyState.js"
+    },
+    "./Progress": {
+      "types": "./dist/components/Progress/Progress.d.ts",
+      "default": "./dist/components/Progress/Progress.js"
+    },
+    "./Toast": {
+      "types": "./dist/components/Toast/Toast.d.ts",
+      "default": "./dist/components/Toast/Toast.js"
+    },
+    "./Checkbox": {
+      "types": "./dist/components/Checkbox/Checkbox.d.ts",
+      "default": "./dist/components/Checkbox/Checkbox.js"
+    },
+    "./CheckboxGroup": {
+      "types": "./dist/components/CheckboxGroup/CheckboxGroup.d.ts",
+      "default": "./dist/components/CheckboxGroup/CheckboxGroup.js"
+    },
+    "./Field": {
+      "types": "./dist/components/Field/Field.d.ts",
+      "default": "./dist/components/Field/Field.js"
+    },
+    "./Fieldset": {
+      "types": "./dist/components/Fieldset/Fieldset.d.ts",
+      "default": "./dist/components/Fieldset/Fieldset.js"
+    },
+    "./FilterChip": {
+      "types": "./dist/components/FilterChip/FilterChip.d.ts",
+      "default": "./dist/components/FilterChip/FilterChip.js"
+    },
+    "./HighlightChip": {
+      "types": "./dist/components/HighlightChip/HighlightChip.d.ts",
+      "default": "./dist/components/HighlightChip/HighlightChip.js"
+    },
+    "./NumberField": {
+      "types": "./dist/components/NumberField/NumberField.d.ts",
+      "default": "./dist/components/NumberField/NumberField.js"
+    },
+    "./RadioGroup": {
+      "types": "./dist/components/RadioGroup/RadioGroup.d.ts",
+      "default": "./dist/components/RadioGroup/RadioGroup.js"
+    },
+    "./SearchField": {
+      "types": "./dist/components/SearchField/SearchField.d.ts",
+      "default": "./dist/components/SearchField/SearchField.js"
+    },
+    "./SegmentedControl": {
+      "types": "./dist/components/SegmentedControl/SegmentedControl.d.ts",
+      "default": "./dist/components/SegmentedControl/SegmentedControl.js"
+    },
+    "./Select": {
+      "types": "./dist/components/Select/Select.d.ts",
+      "default": "./dist/components/Select/Select.js"
+    },
+    "./Slider": {
+      "types": "./dist/components/Slider/Slider.d.ts",
+      "default": "./dist/components/Slider/Slider.js"
+    },
+    "./Switch": {
+      "types": "./dist/components/Switch/Switch.d.ts",
+      "default": "./dist/components/Switch/Switch.js"
+    },
+    "./TextArea": {
+      "types": "./dist/components/TextArea/TextArea.d.ts",
+      "default": "./dist/components/TextArea/TextArea.js"
+    },
+    "./TextField": {
+      "types": "./dist/components/TextField/TextField.d.ts",
+      "default": "./dist/components/TextField/TextField.js"
+    },
+    "./Accordion": {
+      "types": "./dist/components/Accordion/Accordion.d.ts",
+      "default": "./dist/components/Accordion/Accordion.js"
+    },
+    "./Section": {
+      "types": "./dist/components/Section/Section.d.ts",
+      "default": "./dist/components/Section/Section.js"
+    },
+    "./Separator": {
+      "types": "./dist/components/Separator/Separator.d.ts",
+      "default": "./dist/components/Separator/Separator.js"
+    },
+    "./Surface": {
+      "types": "./dist/components/Surface/Surface.d.ts",
+      "default": "./dist/components/Surface/Surface.js"
+    },
+    "./Attribution": {
+      "types": "./dist/components/Attribution/Attribution.d.ts",
+      "default": "./dist/components/Attribution/Attribution.js"
+    },
+    "./MapControls": {
+      "types": "./dist/components/MapControls/MapControls.d.ts",
+      "default": "./dist/components/MapControls/MapControls.js"
+    },
+    "./Link": {
+      "types": "./dist/components/Link/Link.d.ts",
+      "default": "./dist/components/Link/Link.js"
+    },
+    "./Tabs": {
+      "types": "./dist/components/Tabs/Tabs.d.ts",
+      "default": "./dist/components/Tabs/Tabs.js"
+    },
+    "./AlertDialog": {
+      "types": "./dist/components/AlertDialog/AlertDialog.d.ts",
+      "default": "./dist/components/AlertDialog/AlertDialog.js"
+    },
+    "./Dialog": {
+      "types": "./dist/components/Dialog/Dialog.d.ts",
+      "default": "./dist/components/Dialog/Dialog.js"
+    },
+    "./MapTooltip": {
+      "types": "./dist/components/MapTooltip/MapTooltip.d.ts",
+      "default": "./dist/components/MapTooltip/MapTooltip.js"
+    },
+    "./Menu": {
+      "types": "./dist/components/Menu/Menu.d.ts",
+      "default": "./dist/components/Menu/Menu.js"
+    },
+    "./Popover": {
+      "types": "./dist/components/Popover/Popover.d.ts",
+      "default": "./dist/components/Popover/Popover.js"
+    },
+    "./Sheet": {
+      "types": "./dist/components/Sheet/Sheet.d.ts",
+      "default": "./dist/components/Sheet/Sheet.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/components/Tooltip/Tooltip.d.ts",
+      "default": "./dist/components/Tooltip/Tooltip.js"
+    },
+    "./Delay": {
+      "types": "./dist/components/Delay/Delay.d.ts",
+      "default": "./dist/components/Delay/Delay.js"
+    },
+    "./LineBadge": {
+      "types": "./dist/components/LineBadge/LineBadge.d.ts",
+      "default": "./dist/components/LineBadge/LineBadge.js"
+    },
+    "./NormalService": {
+      "types": "./dist/components/NormalService/NormalService.d.ts",
+      "default": "./dist/components/NormalService/NormalService.js"
+    },
+    "./SeverityLabel": {
+      "types": "./dist/components/SeverityLabel/SeverityLabel.d.ts",
+      "default": "./dist/components/SeverityLabel/SeverityLabel.js"
+    },
+    "./StationIcon": {
+      "types": "./dist/components/StationIcon/StationIcon.d.ts",
+      "default": "./dist/components/StationIcon/StationIcon.js"
+    },
+    "./VehicleDot": {
+      "types": "./dist/components/VehicleDot/VehicleDot.d.ts",
+      "default": "./dist/components/VehicleDot/VehicleDot.js"
+    },
+    "./VehicleDotLabel": {
+      "types": "./dist/components/VehicleDotLabel/VehicleDotLabel.d.ts",
+      "default": "./dist/components/VehicleDotLabel/VehicleDotLabel.js"
+    },
+    "./VehicleDotLegend": {
+      "types": "./dist/components/VehicleDotLegend/VehicleDotLegend.d.ts",
+      "default": "./dist/components/VehicleDotLegend/VehicleDotLegend.js"
+    },
+    "./patterns/DataStateKey": {
+      "types": "./dist/patterns/DataStateKey/DataStateKey.d.ts",
+      "default": "./dist/patterns/DataStateKey/DataStateKey.js"
+    },
+    "./patterns/DataStatePanel": {
+      "types": "./dist/patterns/DataStatePanel/DataStatePanel.d.ts",
+      "default": "./dist/patterns/DataStatePanel/DataStatePanel.js"
+    },
+    "./patterns/DayProfileChart": {
+      "types": "./dist/patterns/DayProfileChart/DayProfileChart.d.ts",
+      "default": "./dist/patterns/DayProfileChart/DayProfileChart.js"
+    },
+    "./patterns/ReportStrip": {
+      "types": "./dist/patterns/ReportStrip/ReportStrip.d.ts",
+      "default": "./dist/patterns/ReportStrip/ReportStrip.js"
+    },
+    "./patterns/SourceLine": {
+      "types": "./dist/patterns/SourceLine/SourceLine.d.ts",
+      "default": "./dist/patterns/SourceLine/SourceLine.js"
+    },
+    "./patterns/VehicleTable": {
+      "types": "./dist/patterns/VehicleTable/VehicleTable.d.ts",
+      "default": "./dist/patterns/VehicleTable/VehicleTable.js"
+    },
+    "./patterns/DepartureRow": {
+      "types": "./dist/patterns/DepartureRow/DepartureRow.d.ts",
+      "default": "./dist/patterns/DepartureRow/DepartureRow.js"
+    },
+    "./patterns/DetailHeader": {
+      "types": "./dist/patterns/DetailHeader/DetailHeader.d.ts",
+      "default": "./dist/patterns/DetailHeader/DetailHeader.js"
+    },
+    "./patterns/DetailPanel": {
+      "types": "./dist/patterns/DetailPanel/DetailPanel.d.ts",
+      "default": "./dist/patterns/DetailPanel/DetailPanel.js"
+    },
+    "./patterns/StopTimeline": {
+      "types": "./dist/patterns/StopTimeline/StopTimeline.d.ts",
+      "default": "./dist/patterns/StopTimeline/StopTimeline.js"
+    },
+    "./patterns/DisruptionCard": {
+      "types": "./dist/patterns/DisruptionCard/DisruptionCard.d.ts",
+      "default": "./dist/patterns/DisruptionCard/DisruptionCard.js"
+    },
+    "./patterns/ScaleBar": {
+      "types": "./dist/patterns/ScaleBar/ScaleBar.d.ts",
+      "default": "./dist/patterns/ScaleBar/ScaleBar.js"
+    },
+    "./patterns/KioskBar": {
+      "types": "./dist/patterns/KioskBar/KioskBar.d.ts",
+      "default": "./dist/patterns/KioskBar/KioskBar.js"
+    },
+    "./patterns/TopBar": {
+      "types": "./dist/patterns/TopBar/TopBar.d.ts",
+      "default": "./dist/patterns/TopBar/TopBar.js"
+    }
   },
   "files": [
     "dist",

@@ -204,7 +204,7 @@ describe('buildRegistry', () => {
     expect(empty.split('\n').filter((l) => l.startsWith('export'))).toEqual(['export {}'])
   })
 
-  it('points the package at both barrels, keeping every other export in place', () => {
+  it('points the package at both barrels and each built entry, keeping every other export in place', () => {
     const pkg = JSON.parse(out['packages/perron/package.json'])
     const before = JSON.parse(read('packages/perron/package.json'))
     expect(pkg.exports['.']).toEqual({ types: './dist/index.d.ts', default: './dist/index.js' })
@@ -225,7 +225,19 @@ describe('buildRegistry', () => {
       './icons/*',
       './logos/*',
       './data/*.json',
+      './Button',
+      './IconButton',
+      './Alert',
+      './patterns/DepartureRow',
     ])
+    expect(pkg.exports['./Button']).toEqual({
+      types: './dist/components/Button/Button.d.ts',
+      default: './dist/components/Button/Button.js',
+    })
+    expect(pkg.exports['./patterns/DepartureRow']).toEqual({
+      types: './dist/patterns/DepartureRow/DepartureRow.d.ts',
+      default: './dist/patterns/DepartureRow/DepartureRow.js',
+    })
     expect({ ...pkg, exports: undefined }).toEqual({ ...before, exports: undefined })
   })
 
@@ -307,11 +319,12 @@ describe('the drift check', () => {
       writeFileSync(join(copy, REGISTRY), JSON.stringify(entries))
       expect(syncFiles(copy, registryFiles(copy), true).sort()).toEqual([
         '.storybook/preview.ts',
+        'packages/perron/package.json',
         'packages/perron/src/index.ts',
         'scripts/lib/pages.ts',
       ])
 
-      expect(syncFiles(copy, registryFiles(copy), false)).toHaveLength(3)
+      expect(syncFiles(copy, registryFiles(copy), false)).toHaveLength(4)
       expect(syncFiles(copy, registryFiles(copy), true)).toEqual([])
       expect(readFileSync(join(copy, 'packages/perron/src/index.ts'), 'utf8')).toContain(
         "export * from './components/Dummy/Dummy.tsx'",
