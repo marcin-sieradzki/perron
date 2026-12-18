@@ -11,6 +11,22 @@ import { classes } from '../../internal/nodes.ts'
 import { VisuallyHidden } from '../../parts/VisuallyHidden/VisuallyHidden.tsx'
 import './MapControls.css'
 
+/**
+ * What `onPausedChange` and `onTiltedChange` get as their last argument: Base UI's reason for a
+ * toggle's press, `'none'`, and the press's native event.
+ */
+export interface MapControlsChangeDetails {
+  /** Why the state asks to change: `'none'`, as Base UI's Toggle says for a press. */
+  reason: 'none'
+  /** The press's native event, the `nativeEvent` of the first argument. */
+  event: globalThis.MouseEvent
+}
+
+const pressDetails = (event: MouseEvent<HTMLButtonElement>): MapControlsChangeDetails => ({
+  reason: 'none',
+  event: event.nativeEvent,
+})
+
 /** The icons' shared attributes, from packages/perron/icons/ (CR-7). */
 const STROKE = {
   className: 'perron-icon',
@@ -146,12 +162,16 @@ export interface MapControlsProps extends Omit<
    */
   paused?: boolean
   /**
-   * Called when the pause button is pressed, by click, Enter or Space, with the click event and the
-   * state the press asks for: `true` while the map moves, `false` while it is paused. Given, it adds
-   * the pause button after the centre button; the screen stops or starts the map's motion and passes
-   * the new `paused`.
+   * Called when the pause button is pressed, by click, Enter or Space, with the click event, the
+   * state the press asks for, `true` while the map moves and `false` while it is paused, and the
+   * details, whose `event` is the click's native event. Given, it adds the pause button after the
+   * centre button; the screen stops or starts the map's motion and passes the new `paused`.
    */
-  onPausedChange?: (event: MouseEvent<HTMLButtonElement>, paused: boolean) => void
+  onPausedChange?: (
+    event: MouseEvent<HTMLButtonElement>,
+    paused: boolean,
+    details: MapControlsChangeDetails,
+  ) => void
   /**
    * Whether the map is tilted into 3D, held by the screen, by the 3D toggle or a gesture alike. The
    * 3D toggle is pressed, `aria-pressed="true"` on its on fill, while it is `true`.
@@ -159,12 +179,16 @@ export interface MapControlsProps extends Omit<
    */
   tilted?: boolean
   /**
-   * Called when the 3D toggle is pressed, by click, Enter or Space, with the click event and the
-   * state the press asks for: `true` while the map is flat, `false` while it is tilted. Given, it
-   * adds the 3D toggle after the centre button; the screen tilts the map or lays it flat and passes
-   * the new `tilted`.
+   * Called when the 3D toggle is pressed, by click, Enter or Space, with the click event, the state
+   * the press asks for, `true` while the map is flat and `false` while it is tilted, and the
+   * details, whose `event` is the click's native event. Given, it adds the 3D toggle after the
+   * centre button; the screen tilts the map or lays it flat and passes the new `tilted`.
    */
-  onTiltedChange?: (event: MouseEvent<HTMLButtonElement>, tilted: boolean) => void
+  onTiltedChange?: (
+    event: MouseEvent<HTMLButtonElement>,
+    tilted: boolean,
+    details: MapControlsChangeDetails,
+  ) => void
   /**
    * The map's heading in degrees, its bearing clockwise from north, held by the screen. The
    * compass's needle turns by minus `heading`, so it points to north on the map, and the compass is
@@ -323,7 +347,7 @@ export function MapControls({
           aria-label={strings.view3d}
           selected={tilted}
           disabled={disabled}
-          onClick={(event) => onTiltedChange(event, !tilted)}
+          onClick={(event) => onTiltedChange(event, !tilted, pressDetails(event))}
         />
       ) : null}
       {onResetNorth ? (
@@ -355,7 +379,7 @@ export function MapControls({
             startIcon={paused ? PLAY : PAUSE}
             aria-label={paused ? strings.resume : strings.pause}
             disabled={disabled}
-            onClick={(event) => onPausedChange(event, !paused)}
+            onClick={(event) => onPausedChange(event, !paused, pressDetails(event))}
           />
         </>
       ) : null}

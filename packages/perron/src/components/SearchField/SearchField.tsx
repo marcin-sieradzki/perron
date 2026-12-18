@@ -6,13 +6,27 @@
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Field } from '@base-ui/react/field'
 import { mergeProps } from '@base-ui/react/merge-props'
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 import type { MouseEvent, ReactNode, Ref } from 'react'
 import { given, withClass } from '../../internal/nodes.ts'
 import { CloseButton } from '../../parts/CloseButton/CloseButton.tsx'
 import { VisuallyHidden } from '../../parts/VisuallyHidden/VisuallyHidden.tsx'
 import { useOwnedStrings } from '../../PerronProvider.tsx'
 import './SearchField.css'
+
+/**
+ * What `onItemSelect` gets as its last argument: Base UI's reason for a row chosen, and the native
+ * event that chose it.
+ */
+export interface SearchFieldItemSelectDetails {
+  /** Why the item was chosen: `'item-press'`, as Base UI says for a press or Enter on a row. */
+  reason: 'item-press'
+  /**
+   * The native event that chose it: the click on the row, or the Enter key's `keydown` on the
+   * input, as Base UI's own details give it.
+   */
+  event: globalThis.MouseEvent | globalThis.KeyboardEvent
+}
 
 /** One suggestion in the list: a line or a stop. */
 export interface SearchFieldItem {
@@ -104,9 +118,15 @@ export interface SearchFieldProps extends Omit<
   ) => void
   /**
    * Called when the person chooses a suggestion, with a press or with Enter on the highlighted
-   * row, with the item itself.
+   * row, with the row's click, the item itself and the details. Enter clicks the highlighted row,
+   * so the first argument is a click either way; `details.event` is the native event that chose
+   * the item, the click or the Enter key's `keydown`.
    */
-  onItemSelect?: (event: MouseEvent<HTMLDivElement>, item: SearchFieldItem) => void
+  onItemSelect?: (
+    event: MouseEvent<HTMLDivElement>,
+    item: SearchFieldItem,
+    details: SearchFieldItemSelectDetails,
+  ) => void
   /** Reaches the root, the `Field.Root` `<div>`. */
   ref?: Ref<HTMLDivElement>
   /**
@@ -187,6 +207,15 @@ export function SearchField({
   const strings = useOwnedStrings({ clear: clearLabel, noMatches: noMatchesLabel })
   // CR-6: one id names the input, through Base UI, and the list, through Perron
   const labelId = useId()
+  // CR-5: the Enter that clicks the highlighted row, so onItemSelect's details name the key
+  const enterKey = useRef<globalThis.KeyboardEvent | null>(null)
+  const handleItemClick = (event: MouseEvent<HTMLDivElement>, item: SearchFieldItem) => {
+    const key = enterKey.current
+    enterKey.current = null
+    // a click from Enter is the browser's own, with no pointer behind it: detail 0
+    const chose = key && event.detail === 0 ? key : event.nativeEvent
+    onItemSelect?.(event, item, { reason: 'item-press', event: chose })
+  }
 
   // CR-4: Base UI's handlers become MUI's, here, and neither reaches the caller
   const handleValueChange = (next: string, details: Autocomplete.Root.ChangeEventDetails) =>
@@ -229,6 +258,10 @@ export function SearchField({
               placeholder: placeholder ?? slotProps?.input?.placeholder,
               // CR-8: a phone labels its Enter key as a search; slotProps.input replaces it
               enterKeyHint: slotProps?.input?.enterKeyHint ?? 'search',
+              // before Base UI's own keydown, which clicks the highlighted row on Enter
+              onKeyDownCapture: (event) => {
+                enterKey.current = event.key === 'Enter' ? event.nativeEvent : null
+              },
             })}
             className={withClass('pn-SearchField-input', slotProps?.input?.className)}
           />
@@ -274,7 +307,7 @@ export function SearchField({
                     // caller's onClick, which can't cancel it
                     {...mergeProps<typeof Autocomplete.Item>(slotProps?.item, {
                       value: item,
-                      onClick: (event) => onItemSelect?.(event, item),
+                      onClick: (event) => handleItemClick(event, item),
                     })}
                     className={withClass('pn-SearchField-item', slotProps?.item?.className)}
                   >

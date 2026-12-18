@@ -2059,7 +2059,7 @@
       "onPausedChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean, details: MapControlsChangeDetails) => void"
         ]
       },
       "onResetNorth": {
@@ -2071,7 +2071,7 @@
       "onTiltedChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, tilted: boolean) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, tilted: boolean, details: MapControlsChangeDetails) => void"
         ]
       },
       "onZoomIn": {
@@ -2928,7 +2928,7 @@
       "onItemSelect": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLDivElement, MouseEvent>, item: SearchFieldItem) => void"
+          "(event: MouseEvent<HTMLDivElement, MouseEvent>, item: SearchFieldItem, details: SearchFieldItemSelectDetails) => void"
         ]
       },
       "onOpen": {
@@ -4838,7 +4838,7 @@
       "onSortChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, sort: VehicleTableSort) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, sort: VehicleTableSort, details: VehicleTableSortChangeDetails) => void"
         ]
       },
       "onTimeLabel": {

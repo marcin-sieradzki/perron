@@ -16,6 +16,17 @@ import { delayKnown } from '../../internal/vehicle-states.ts'
 import type { VehicleState } from '../../internal/vehicle-states.ts'
 import './VehicleTable.css'
 
+/**
+ * What `onSortChange` gets as its last argument: Base UI's reason for a press, `'none'`, and the
+ * press's native event.
+ */
+export interface VehicleTableSortChangeDetails {
+  /** Why the sort asks to change: `'none'`, as Base UI says for a press. */
+  reason: 'none'
+  /** The press's native event, the `nativeEvent` of the first argument. */
+  event: globalThis.MouseEvent
+}
+
 /** One vehicle, one row of VehicleTable's `vehicles`. */
 export interface VehicleTableVehicle {
   /**
@@ -131,11 +142,16 @@ export interface VehicleTableProps extends Omit<ComponentPropsWithRef<'table'>, 
    */
   sort?: VehicleTableSort | null
   /**
-   * Called when a column's header is pressed, with the press's event and the sort it asks for: that
-   * column ascending, or the other way when `sort` already names it. Given, every header is a
+   * Called when a column's header is pressed, with the press's event, the sort it asks for, that
+   * column ascending or the other way when `sort` already names it, and the details, whose `event`
+   * is the press's native event. Given, every header is a
    * button and says its sort state; the caller sorts `vehicles` and passes the new `sort`.
    */
-  onSortChange?: (event: MouseEvent<HTMLButtonElement>, sort: VehicleTableSort) => void
+  onSortChange?: (
+    event: MouseEvent<HTMLButtonElement>,
+    sort: VehicleTableSort,
+    details: VehicleTableSortChangeDetails,
+  ) => void
   /**
    * Leaves out the Delay column, for vehicles whose data carries no delay at all
    * @default false
@@ -324,7 +340,12 @@ export function VehicleTable({
                   <button
                     type="button"
                     className="pn-VehicleTable-sortButton"
-                    onClick={(event) => onSortChange(event, nextSort(column, sort))}
+                    onClick={(event) =>
+                      onSortChange(event, nextSort(column, sort), {
+                        reason: 'none',
+                        event: event.nativeEvent,
+                      })
+                    }
                   >
                     {label}
                   </button>
