@@ -8,6 +8,13 @@ stages:
     status: done
     started: 2026-12-18T18:41:09.404Z
     ended: 2026-12-18T18:42:02.731Z
+  build:
+    status: done
+    started: 2026-12-18T18:42:05.463Z
+    runs: 1
+    begun: 61715bb6098d67345d031f43be14d7f8d3b441747504935b15558b871b2bbcc5
+    spec: 2e4227fd3871c77eb14fcd83f182bd085d63199e5dade3726396efbe8d77ef0d
+    ended: 2026-12-18T18:52:37.702Z
 notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
@@ -21,3 +28,9 @@ notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
     questions: '1. variant text|rounded|circular, text default, no rectangular: yes. 2. omit children: yes. 3. no width/height/animation props: yes. 4. fill color.surface.inset: yes. 5. text line scaleY(0.6): yes. 6. rounded radius.md default: yes. 7. pulse 1 to 0.5 over new duration.skeleton-pulse 1600ms, easing.standard, stopped under reduced motion: yes. 8. forced colours GrayText outline border.width.025: yes. 9. always aria-hidden, caller sets aria-busy and one polite status: yes.'
+  - stage: build
+    at: 2026-12-18T18:52:37.702Z
+    direction: 'Light theme: color.surface.inset measures only 1.13:1 on color.surface.default (1.17:1 on raised), so a Skeleton on the page surface is very faint; dark is 1.37:1 and 1.2:1. A stronger fill would be a token decision.'
+  - stage: build
+    at: 2026-12-18T18:52:37.702Z
+    direction: The build moved Progress's story helper reducedMotionRules into packages/perron/src/testing/stories.ts and added it to the contract's Shared helpers table.

@@ -385,6 +385,23 @@ export const expectFocusRing = (canvas: HTMLElement, element: HTMLElement) =>
   })
 
 /**
+ * The style rules inside `@media (prefers-reduced-motion: reduce)` blocks of the loaded
+ * stylesheets whose selector is `selector`.
+ */
+export function reducedMotionRules(selector: string) {
+  const found: CSSStyleRule[] = []
+  for (const sheet of document.styleSheets)
+    for (const rule of sheet.cssRules)
+      if (
+        rule instanceof CSSMediaRule &&
+        rule.conditionText.includes('prefers-reduced-motion: reduce')
+      )
+        for (const inner of rule.cssRules)
+          if (inner instanceof CSSStyleRule && inner.selectorText === selector) found.push(inner)
+  return found
+}
+
+/**
  * Every `(forced-colors: active)` rule in the document's sheets whose selector names one of
  * `classes`, such as `'pn-VehicleDot'`, or one of its parts' (`.pn-VehicleDot` and
  * `.pn-VehicleDot-dot`, never `.pn-VehicleDotLegend`), unwrapped into a sheet of its own, in source

@@ -101,7 +101,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] Everything the eye is told, the ear is told, for every shape each prop accepts: the eye gets a pulsing shape that says "not yet", and the ear the caller's region, `aria-busy` with its one "Loading" status (DD-1); the Skeleton itself is `aria-hidden` and owns no word (CR-3).
 - [ ] Every landmark and named region has an accessible name: none here; the root is not a landmark or region.
 - [ ] Every default label can be overridden: none here; Skeleton owns no string.
-- [ ] Every shape the type accepts renders, in every variant: Skeleton takes no content; each of `'text'`, `'rounded'` and `'circular'` renders in a `p`, in a [Text](text.md) of a heading role and in a sized `div`, which the `Variants` and `InText` stories show.
+- [ ] Every shape the type accepts renders, in every variant: Skeleton takes no content; each of `'text'`, `'rounded'` and `'circular'` renders in a `p`, in a [Text](text.md) of a heading role and in a sized `div`: the `Variants` story shows each in a sized `div` and its `play` test renders each in a `p` and a heading's line, and `InText` shows them in a detail header.
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: the shape that pulses is `aria-hidden` itself; nothing collapses.
 - [ ] Native semantics first: a `span` with no role; the caller's region gives `aria-busy` and its status the native `role="status"`.
 - [ ] Focus moves in reading order and returns on close: Skeleton takes no focus, sets no `tabindex` and opens nothing (CR-4).
