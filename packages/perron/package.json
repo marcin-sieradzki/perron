@@ -68,6 +68,10 @@
       "types": "./dist/components/FactList/FactList.d.ts",
       "default": "./dist/components/FactList/FactList.js"
     },
+    "./Icon": {
+      "types": "./dist/components/Icon/Icon.d.ts",
+      "default": "./dist/components/Icon/Icon.js"
+    },
     "./Kbd": {
       "types": "./dist/components/Kbd/Kbd.d.ts",
       "default": "./dist/components/Kbd/Kbd.js"
