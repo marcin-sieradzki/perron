@@ -69,6 +69,7 @@ const preview: Preview = {
             // the pages outside docs/foundations, docs/components and docs/patterns, in PAGES order
             'Content design',
             'Glossary',
+            'Other libraries',
           ],
           'Components',
           [

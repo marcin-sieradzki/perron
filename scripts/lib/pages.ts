@@ -25,6 +25,7 @@ export const PAGES = [
   'docs/foundations/map.md',
   'docs/content-design.md',
   'docs/glossary.md',
+  'docs/other-libraries.md',
   'docs/components/README.md',
   'docs/components/TEMPLATE.md',
   // registry:specs start: each spec page, written by npm run registry
