@@ -19,9 +19,10 @@ describe('client-directive', () => {
     expect(fixture(name)).toBe(false)
   })
 
-  it('reads the provider and every built entry, not the barrels', () => {
+  it('reads the provider, the theme hook and every built entry, not the barrels', () => {
     const files = clientFiles(root)
     expect(files).toContain('packages/perron/src/PerronProvider.tsx')
+    expect(files).toContain('packages/perron/src/useTheme.ts')
     expect(files).toContain('packages/perron/src/components/Button/Button.tsx')
     expect(files).toContain('packages/perron/src/patterns/DepartureRow/DepartureRow.tsx')
     expect(files.some((f) => /src\/(index|patterns)\.ts$/.test(f))).toBe(false)

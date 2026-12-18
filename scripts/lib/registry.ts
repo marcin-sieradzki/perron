@@ -29,14 +29,26 @@ const GENERATED = `// Generated from packages/perron/components.json: change the
 
 /** The main barrel's hand-written exports, ahead of the components. */
 const HEAD = `// The entry point of @mylder/perron: PerronProvider, its hooks and the locale types, the primitives
-// an app would otherwise copy (VisuallyHidden and tokenValue), and every component past designing.
+// an app would otherwise copy (VisuallyHidden and tokenValue), the theme switch and every component
+// past designing.
 ${GENERATED}
 export { PerronProvider, useLocale, useOwnedStrings } from './PerronProvider.tsx'
 export type { PerronProviderProps } from './PerronProvider.tsx'
 export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'
 export { VisuallyHidden } from './parts/VisuallyHidden/VisuallyHidden.tsx'
 export type { VisuallyHiddenProps } from './parts/VisuallyHidden/VisuallyHidden.tsx'
-export { tokenValue } from './internal/tokens.ts'`
+export { tokenValue } from './internal/tokens.ts'
+export {
+  onThemeChange,
+  resolvedTheme,
+  setTheme,
+  THEME_STORAGE_KEY,
+  themeChoice,
+  themeScript,
+} from './theme.ts'
+export type { ResolvedTheme, ThemeChoice } from './theme.ts'
+export { useTheme } from './useTheme.ts'
+export type { UseThemeResult } from './useTheme.ts'`
 
 const reexports = (list: Entry[]) =>
   list.map((e) => `export * from './${folderOf(e.layer)}/${e.name}/${e.name}.tsx'\n`).join('')

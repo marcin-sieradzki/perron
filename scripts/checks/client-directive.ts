@@ -1,5 +1,5 @@
-// The `client-directive` rule: every registered entry's main file, `<Name>.tsx`, and
-// `PerronProvider.tsx` open with the `'use client'` directive, so a React Server Components app,
+// The `client-directive` rule: every registered entry's main file, `<Name>.tsx`,
+// `PerronProvider.tsx` and `useTheme.ts` open with the `'use client'` directive, so a React Server Components app,
 // such as a Next.js one, can import `@mylder/perron` from a server module and gets the components
 // as client references (the contract's "Files", docs/components/README.md). The barrels carry no
 // directive: they only re-export, and npm run registry writes them from the same entries. Only a
@@ -15,6 +15,7 @@ import { byFileLine, excuse, type Check, type Problem } from './lib.ts'
 
 const RULE = 'client-directive'
 const PROVIDER = `${PACKAGE}/src/PerronProvider.tsx`
+const THEME_HOOK = `${PACKAGE}/src/useTheme.ts`
 
 /** Whether the first statement of `text` is the `'use client'` directive, comments aside. */
 export function hasDirective(file: string, text: string) {
@@ -28,9 +29,9 @@ export function hasDirective(file: string, text: string) {
   )
 }
 
-/** The files that need the directive: the provider and each built entry's main file. */
+/** The files that need the directive: the provider, the theme hook and each built entry's main file. */
 export function clientFiles(root: string) {
-  return [PROVIDER, ...readRegistry(root).filter(isBuilt).map(codeFile)]
+  return [PROVIDER, THEME_HOOK, ...readRegistry(root).filter(isBuilt).map(codeFile)]
 }
 
 export default {
