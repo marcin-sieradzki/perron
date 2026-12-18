@@ -23,6 +23,7 @@ export default defineConfig({
             'packages/**/*.test.{ts,tsx}',
             'website/lib/**/*.test.ts',
             'website/components/**/*.test.ts',
+            'website/previews/**/*.test.ts',
           ],
           // it builds a Storybook and drives Chromium, so it runs with the fixtures
           exclude: [...configDefaults.exclude, 'scripts/visual.test.ts'],

@@ -306,6 +306,10 @@
   background: var(--perron-color-surface-inset);
 }
 
+.patterns-stage[data-align='start'] {
+  align-items: flex-start;
+}
+
 .patterns-stage[data-stage='map'] {
   padding: 0;
   background: var(--perron-color-map-land);
