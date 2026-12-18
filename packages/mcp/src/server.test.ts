@@ -360,7 +360,7 @@ describe('the Perron MCP server', () => {
     expect(isError).toBe(true)
     // Icon comes first: a name the asked one holds ranks before one a single edit away
     expect(text).toMatch(
-      /^No component or pattern is named "IconButon"\. The nearest: Icon, IconButton, /,
+      /^No component, pattern or other export of @mylder\/perron is named "IconButon"\. The nearest: Icon, IconButton, /,
     )
   })
 
@@ -464,6 +464,84 @@ describe('the Perron MCP server', () => {
     const code = "import * as Perron from '@mylder/perron'"
     const { text } = await call('audit_code', { code, language: 'tsx' })
     expect(text).toMatch(/Note: `import \* as Perron/)
+  })
+
+  it('answers for a part used with an entry, and lists the parts with the entry', async () => {
+    const segment = await call('get_component', { name: 'Segment' })
+    expect(segment.isError).toBe(false)
+    expect(JSON.parse(segment.text)).toMatchObject({
+      name: 'Segment',
+      import: "import { Segment } from '@mylder/perron'",
+      partOf: ['SegmentedControl'],
+      props: expect.arrayContaining([expect.objectContaining({ name: 'value', optional: false })]),
+    })
+    expect(componentSchema.safeParse(segment.structured?.component).success).toBe(true)
+    const control = JSON.parse((await call('get_component', { name: 'SegmentedControl' })).text)
+    expect(control.parts).toEqual([
+      { name: 'Segment', import: "import { Segment } from '@mylder/perron'" },
+    ])
+  })
+
+  it('answers for PerronProvider, and names other exports among the nearest', async () => {
+    const provider = JSON.parse((await call('get_component', { name: 'PerronProvider' })).text)
+    expect(provider).toMatchObject({ kind: 'component', partOf: [] })
+    expect(provider.summary).toMatch(/toast/i)
+    expect(provider.props.map((p: { name: string }) => p.name)).toContain('locale')
+    const miss = await call('get_component', { name: 'PerronProvidr' })
+    expect(miss).toMatchObject({ isError: true })
+    expect(miss.text).toMatch(/nearest: PerronProvider/)
+  })
+
+  it('caps a limit past the most a list answers, rather than refusing it', async () => {
+    const tokens = await call('list_tokens', { type: 'color', limit: 1000 })
+    expect(tokens.isError).toBe(false)
+    expect(((tokens.structured?.items ?? []) as unknown[]).length).toBeLessThanOrEqual(300)
+    expect((await call('list_components', { limit: 500 })).isError).toBe(false)
+    expect((await call('search_docs', { query: 'focus ring', limit: 50 })).isError).toBe(false)
+  })
+
+  it('says to keep a viewport length behind a reason, as no token holds it', async () => {
+    const code = '.screen {\n  min-height: 100dvh;\n  padding: 12px;\n}'
+    const findings = (await call('audit_code', { code, language: 'css' })).structured?.findings as {
+      severity: string
+      message: string
+      line: number
+    }[]
+    expect(findings).toEqual([
+      expect.objectContaining({
+        line: 2,
+        severity: 'warning',
+        message: expect.stringMatching(/stylelint-disable-next-line/),
+      }),
+      expect.objectContaining({
+        line: 3,
+        severity: 'error',
+        message: expect.stringMatching(/Raw length/),
+      }),
+    ])
+  })
+
+  it('reads JSX for missing, deprecated and unknown props, and raw inline styles', async () => {
+    const code = [
+      "import { SegmentedControl, Segment } from '@mylder/perron'",
+      'export const Mode = () => (',
+      '  <SegmentedControl aria-label="Mode" frobnicate style={{ padding: 12, color: \'#fff\', opacity: 0.5 }}>',
+      '    <Segment>Metro</Segment>',
+      '    <Segment value="bus" {...{}}>Bus</Segment>',
+      '  </SegmentedControl>',
+      ')',
+    ].join('\n')
+    const findings = (await call('audit_code', { code, language: 'tsx' })).structured?.findings as {
+      rule: string
+      severity: string
+      line: number
+    }[]
+    expect(findings.map((f) => [f.rule, f.severity, f.line])).toEqual([
+      ['perron/unknown-prop', 'warning', 3],
+      ['perron/raw-length', 'error', 3],
+      ['color-no-hex', 'error', 3],
+      ['perron/required-prop', 'error', 4],
+    ])
   })
 
   it('refuses more code than one file', async () => {
