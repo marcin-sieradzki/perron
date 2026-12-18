@@ -1098,6 +1098,116 @@
     "docs": "https://marcin-sieradzki.github.io/perron/components/fact-list/"
   },
   {
+    "name": "Icon",
+    "layer": "component",
+    "category": "Display",
+    "status": "building",
+    "summary": "One of Perron's icons, drawn inline in the colour of the text around it at an `icon.size` token, decorative unless it has a label.",
+    "import": "import { Icon } from '@mylder/perron'",
+    "whenToUse": "Use Icon to show one of Perron's icons beside words, or inside a control that names itself, such as a button's `startIcon` or a chip, so the icon is the file in `icons/` at its size and in the text's colour.",
+    "alternatives": [
+      {
+        "name": "IconButton",
+        "when": "The icon is a button on its own: IconButton gives it a name, a target and its pressed look"
+      },
+      {
+        "name": "StationIcon",
+        "when": "The mark stands for a stop, in its line's colour, beside the stop's name"
+      }
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "IconName",
+        "optional": true,
+        "description": "Which icon to draw: the name of its file in `icons/`, as `icons.json` lists it"
+      },
+      {
+        "name": "size",
+        "type": "'small' | 'medium' | 'large'",
+        "optional": true,
+        "default": "The icon's own, from icons.json",
+        "description": "The icon's size, an `icon.size` token: `small` (13 px) beside label and caption text, `medium` (16 px) inside controls, `large` (18 px) in top bar buttons. Left out, the size the icon is drawn for, as `icons.json` gives it."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "optional": true,
+        "description": "What the icon says when it stands alone and nothing beside it says it. Given, the icon is an image named by it; left out, the icon is decorative and hidden from screen readers."
+      },
+      {
+        "name": "render",
+        "type": "Base UI's `render`",
+        "optional": true,
+        "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": "Merged after `pn-Icon` on the root"
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "optional": true,
+        "description": "Reaches the root"
+      },
+      {
+        "name": "ref",
+        "type": "Ref<SVGSVGElement>",
+        "optional": true,
+        "description": "Reaches the root"
+      }
+    ],
+    "rules": [
+      {
+        "id": "DD-1",
+        "level": "must",
+        "do": "Give an icon that stands alone, with no words beside it, a `label` that says what it means",
+        "dont": "Leave an icon alone with no `label`, or give a `label` to one beside words that already say it, which says it twice",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-2",
+        "level": "must",
+        "do": "Draw an icon from `icons/` by its `name`, one `icons.json` lists",
+        "dont": "Pass a name no file has: Icon draws nothing",
+        "checkedBy": "types"
+      },
+      {
+        "id": "DD-3",
+        "level": "must",
+        "do": "Set the icon's colour on the text around it",
+        "dont": "Colour the icon apart from its text with `className` or `style`, so colour alone carries a meaning the words don't",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-4",
+        "level": "should",
+        "do": "Leave `size` to the icon's drawing, or match the icons beside it",
+        "dont": "Scale an icon past the step it is drawn for with `size` or CSS: its strokes thicken and blur",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-5",
+        "level": "must",
+        "do": "Use [IconButton](icon-button.md) for an icon that acts",
+        "dont": "Put an `onClick` on an Icon: it takes no focus and no keys, and has no target",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-6",
+        "level": "must",
+        "do": "Add a new icon as a file and an `icons.json` entry, as [Icons](../foundations/icons.md) says, then write `icons.ts` again",
+        "dont": "Copy an icon's paths into your own `<svg>`, or mask its file in CSS, which drifts from the file and loses its size and its hiding",
+        "checkedBy": "review"
+      }
+    ],
+    "agentNotes": [],
+    "docs": "https://marcin-sieradzki.github.io/perron/components/icon/"
+  },
+  {
     "name": "Kbd",
     "layer": "component",
     "category": "Display",

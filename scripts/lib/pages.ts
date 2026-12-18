@@ -35,6 +35,7 @@ export const PAGES = [
   'docs/components/brand.md',
   'docs/components/count.md',
   'docs/components/fact-list.md',
+  'docs/components/icon.md',
   'docs/components/kbd.md',
   'docs/components/meter.md',
   'docs/components/stat.md',

@@ -84,7 +84,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] Everything the eye is told, the ear is told, for every shape each prop accepts: a decorative icon sits beside words that say it; an icon alone takes a `label`, which names it as an image
 - [ ] Every landmark and named region has an accessible name: none here, an icon is not a region
 - [ ] Every default label can be overridden: none, Icon owns no words; its `label` is the caller's
-- [ ] Every shape the type accepts renders, in every variant: every name `icons.json` lists, at each size, decorative and labelled: the `Set`, `Sizes` and `Labelled` stories, and the unit test draws each name
+- [ ] Every shape the type accepts renders, in every variant: every name `icons.json` lists, at each size, decorative and labelled: the `AllIcons`, `Sizes` and `Labelled` stories, and the unit test draws each name
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here, nothing animates
 - [ ] Native semantics first: an `<svg>`, hidden, or `role="img"` with `aria-label`, the pattern for an inline SVG image
 - [ ] Focus moves in reading order and returns on close: nothing takes focus; `focusable="false"` keeps old browsers from stopping on it
@@ -105,13 +105,13 @@ No owned strings: Icon shows no words, and its `label` comes from the caller.
 
 ## Stories
 
-`Default` is the subject story, every prop a control; `Sizes` shows the three steps, `Set` every icon at its own size by `icons.json`'s categories, and `Labelled` an icon that stands alone.
+`Default` is the subject story, every prop a control; `Sizes` shows the three steps, `AllIcons` every icon at its own size by `icons.json`'s categories, and `Labelled` an icon that stands alone.
 
 | Story      | Shows                                                                                               | `play` test                                                                                                                        |
 | ---------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `Default`  | `name='search'`, at its own size, decorative; the subject story, and its args pass every rule alone | The root is an `<svg>` with `pn-Icon`, `data-size="medium"`, `aria-hidden="true"` and the `ref`; it renders `icon.size.400` square |
 | `Sizes`    | `search` at each size: small, medium and large, side by side                                        | Each cell's icon carries its `data-size` and renders its `icon.size` token square                                                  |
-| `Set`      | Every icon in `icons.json`, by category, each at its own size and named beside it                   | Every name `icons.json` lists renders once, each `aria-hidden` and in the text's colour                                            |
+| `AllIcons` | Every icon in `icons.json`, by category, each at its own size and named beside it                   | Every name `icons.json` lists renders once, each `aria-hidden` and in the text's colour                                            |
 | `Labelled` | `warning` alone with `label='Delays'`, beside a decorative one next to the word "Delays"            | The page has one image named "Delays"; the decorative icon is hidden, so "Delays" is heard once from each                          |
 
 ## Do and don't

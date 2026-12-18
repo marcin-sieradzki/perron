@@ -236,8 +236,9 @@ describe('the Perron MCP server', () => {
   it('names the nearest components when asked for one that does not exist', async () => {
     const { text, isError } = await call('get_component', { name: 'IconButon' })
     expect(isError).toBe(true)
+    // Icon comes first: a name the asked one holds ranks before one a single edit away
     expect(text).toMatch(
-      /^No component or pattern is named "IconButon"\. The nearest: IconButton, /,
+      /^No component or pattern is named "IconButon"\. The nearest: Icon, IconButton, /,
     )
   })
 

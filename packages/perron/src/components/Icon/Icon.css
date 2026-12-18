@@ -1,0 +1,21 @@
+/* Icon: one of Perron's icons, drawn in currentColor at an icon.size token (docs/components/icon.md).
+   Its size sets --perron-icon-size on the icon itself, from its drawing's size or the caller's (CR-4). */
+.pn-Icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--perron-icon-size);
+  block-size: var(--perron-icon-size);
+  vertical-align: middle;
+}
+
+.pn-Icon[data-size='small'] {
+  --perron-icon-size: var(--perron-icon-size-325);
+}
+
+.pn-Icon[data-size='medium'] {
+  --perron-icon-size: var(--perron-icon-size-400);
+}
+
+.pn-Icon[data-size='large'] {
+  --perron-icon-size: var(--perron-icon-size-450);
+}
