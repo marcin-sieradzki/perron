@@ -4,19 +4,23 @@
       "neutral": {
         "0": {
           "$type": "color",
-          "$value": "#FFFFFF"
+          "$value": "#FFFFFF",
+          "$description": "White: the light theme's raised surfaces and light label text on a dark fill"
         },
         "50": {
           "$type": "color",
-          "$value": "#FAFBF9"
+          "$value": "#FAFBF9",
+          "$description": "The light theme's page background, and the tint of its glass panels"
         },
         "100": {
           "$type": "color",
-          "$value": "#EBEEEB"
+          "$value": "#EBEEEB",
+          "$description": "The light theme's inset wells; the dark theme's primary text and the ink of its hover layers and borders"
         },
         "300": {
           "$type": "color",
-          "$value": "#A2ADB1"
+          "$value": "#A2ADB1",
+          "$description": "The dark theme's secondary text and the hover fill of its primary button"
         },
         "350": {
           "$type": "color",
@@ -30,32 +34,38 @@
         },
         "500": {
           "$type": "color",
-          "$value": "#74818A"
+          "$value": "#74818A",
+          "$description": "The middle of the grey ramp, held for a mid-tone no colour role needs yet"
         },
         "550": {
           "$type": "color",
           "$value": "#606C74",
-          "$description": "Tertiary text in the light theme: hints and captions at 4.5:1 on every light surface"
+          "$description": "Tertiary text in the light theme: hints and captions at 4.5:1 on every light background"
         },
         "600": {
           "$type": "color",
-          "$value": "#47535A"
+          "$value": "#47535A",
+          "$description": "The light theme's secondary text and the pressed fill of its primary button"
         },
         "700": {
           "$type": "color",
-          "$value": "#283237"
+          "$value": "#283237",
+          "$description": "The dark theme's inset wells and the light theme's primary-button hover fill"
         },
         "800": {
           "$type": "color",
-          "$value": "#1D2428"
+          "$value": "#1D2428",
+          "$description": "The dark theme's raised surfaces: panels, cards and fields"
         },
         "900": {
           "$type": "color",
-          "$value": "#12181B"
+          "$value": "#12181B",
+          "$description": "Ink: the light theme's primary text, the dark theme's page background, and dark label text on a light fill"
         },
         "950": {
           "$type": "color",
-          "$value": "#0A0E10"
+          "$value": "#0A0E10",
+          "$description": "The near-black under the scrim that dims the page behind a modal dialog"
         },
         "1000": {
           "$type": "color",
@@ -66,103 +76,126 @@
       "blue": {
         "100": {
           "$type": "color",
-          "$value": "#EEF4FF"
+          "$value": "#EEF4FF",
+          "$description": "The light theme's info tint, behind an info alert"
         },
         "300": {
           "$type": "color",
-          "$value": "#7FA6FF"
+          "$value": "#7FA6FF",
+          "$description": "The dark theme's info fill and info text"
         },
         "500": {
           "$type": "color",
-          "$value": "#2D5FC4"
+          "$value": "#2D5FC4",
+          "$description": "The light theme's info fill: the edge and icon of an info alert"
         },
         "700": {
           "$type": "color",
-          "$value": "#2351AF"
+          "$value": "#2351AF",
+          "$description": "The light theme's info text, 4.5:1 on every light background"
         },
         "900": {
           "$type": "color",
-          "$value": "#202D49"
+          "$value": "#202D49",
+          "$description": "The dark theme's info tint, behind an info alert"
         }
       },
       "green": {
         "100": {
           "$type": "color",
-          "$value": "#E5FAEC"
+          "$value": "#E5FAEC",
+          "$description": "The light theme's success tint, behind a success alert"
         },
         "300": {
           "$type": "color",
-          "$value": "#3CCB80"
+          "$value": "#3CCB80",
+          "$description": "The dark theme's success fill and success text"
         },
         "500": {
           "$type": "color",
-          "$value": "#13915A"
+          "$value": "#13915A",
+          "$description": "The light theme's success fill: the edge and icon of a success alert"
         },
         "700": {
           "$type": "color",
-          "$value": "#067849"
+          "$value": "#067849",
+          "$description": "The light theme's success text, 4.5:1 on every light background"
         },
         "900": {
           "$type": "color",
-          "$value": "#133622"
+          "$value": "#133622",
+          "$description": "The dark theme's success tint, behind a success alert"
         }
       },
       "orange": {
         "100": {
           "$type": "color",
-          "$value": "#FEF1E4"
+          "$value": "#FEF1E4",
+          "$description": "The light theme's warning tint, behind a warning alert"
         },
         "300": {
           "$type": "color",
-          "$value": "#F0A43A"
+          "$value": "#F0A43A",
+          "$description": "The dark theme's warning fill and warning text"
         },
         "500": {
           "$type": "color",
-          "$value": "#B06A00"
+          "$value": "#B06A00",
+          "$description": "The light theme's warning fill: the edge and icon of a warning alert"
         },
         "700": {
           "$type": "color",
-          "$value": "#965A00"
+          "$value": "#965A00",
+          "$description": "The light theme's warning text, 4.5:1 on every light background"
         },
         "900": {
           "$type": "color",
-          "$value": "#3F280A"
+          "$value": "#3F280A",
+          "$description": "The dark theme's warning tint, behind a warning alert"
         }
       },
       "red": {
         "100": {
           "$type": "color",
-          "$value": "#FEF0EC"
+          "$value": "#FEF0EC",
+          "$description": "The light theme's danger tint, behind a danger alert"
         },
         "300": {
           "$type": "color",
-          "$value": "#FF8655"
+          "$value": "#FF8655",
+          "$description": "The dark theme's danger fill and danger text"
         },
         "500": {
           "$type": "color",
-          "$value": "#C2410C"
+          "$value": "#C2410C",
+          "$description": "The light theme's danger fill: the edge and icon of a danger alert, an invalid field's edge"
         },
         "700": {
           "$type": "color",
-          "$value": "#AD3600"
+          "$value": "#AD3600",
+          "$description": "The light theme's danger text, 4.5:1 on every light background"
         },
         "900": {
           "$type": "color",
-          "$value": "#452417"
+          "$value": "#452417",
+          "$description": "The dark theme's danger tint, behind a danger alert"
         }
       },
       "yellow": {
         "100": {
           "$type": "color",
-          "$value": "#FFF2DD"
+          "$value": "#FFF2DD",
+          "$description": "The light theme's subtle brand tint, behind a highlighted row or note"
         },
         "300": {
           "$type": "color",
-          "$value": "#F2B630"
+          "$value": "#F2B630",
+          "$description": "The dark theme's brand fill, edge and text, and its bus colour"
         },
         "500": {
           "$type": "color",
-          "$value": "#D99A00"
+          "$value": "#D99A00",
+          "$description": "The light theme's brand fill and bus colour; the dark theme's brand-button hover"
         },
         "550": {
           "$type": "color",
@@ -176,11 +209,13 @@
         },
         "700": {
           "$type": "color",
-          "$value": "#896001"
+          "$value": "#896001",
+          "$description": "The light theme's brand text and brand edge, 4.5:1 on every light background"
         },
         "900": {
           "$type": "color",
-          "$value": "#3B2B07"
+          "$value": "#3B2B07",
+          "$description": "The dark theme's subtle brand tint, behind a highlighted row or note"
         }
       }
     },
@@ -359,43 +394,53 @@
       "size": {
         "275": {
           "$type": "fontSizes",
-          "$value": "11px"
+          "$value": "11px",
+          "$description": "Overlines and tags, counts in chips and tabs, chart axes"
         },
         "300": {
           "$type": "fontSizes",
-          "$value": "12px"
+          "$value": "12px",
+          "$description": "Captions, small labels, line badges and figures in lists and tables"
         },
         "325": {
           "$type": "fontSizes",
-          "$value": "13px"
+          "$value": "13px",
+          "$description": "Labels of buttons, tabs, chips and list rows, and supporting sentences"
         },
         "350": {
           "$type": "fontSizes",
-          "$value": "14px"
+          "$value": "14px",
+          "$description": "Body text in panels and dialogs, text typed into fields, and card titles"
         },
         "400": {
           "$type": "fontSizes",
-          "$value": "16px"
+          "$value": "16px",
+          "$description": "Page intros, the top bar clock and departure countdowns"
         },
         "500": {
           "$type": "fontSizes",
-          "$value": "20px"
+          "$value": "20px",
+          "$description": "Panel titles, such as a stop, and the wordmark"
         },
         "600": {
           "$type": "fontSizes",
-          "$value": "24px"
+          "$value": "24px",
+          "$description": "Dialog and page titles, and a stat's figure on phones"
         },
         "700": {
           "$type": "fontSizes",
-          "$value": "28px"
+          "$value": "28px",
+          "$description": "A stat's key figure"
         },
         "800": {
           "$type": "fontSizes",
-          "$value": "32px"
+          "$value": "32px",
+          "$description": "The hero headline and the kiosk clock on phones"
         },
         "1200": {
           "$type": "fontSizes",
-          "$value": "48px"
+          "$value": "48px",
+          "$description": "The hero headline and the kiosk clock"
         }
       },
       "line-height": {
@@ -613,39 +658,63 @@
     "space": {
       "100": {
         "$type": "spacing",
-        "$value": "4px"
+        "$value": "4px",
+        "$description": "Tight padding: a segmented control's track, a popup round its rows, the top bar above and below"
       },
       "150": {
         "$type": "spacing",
-        "$value": "6px"
+        "$value": "6px",
+        "$description": "Between an icon and its label in a small button or a chip"
       },
       "200": {
         "$type": "spacing",
-        "$value": "8px"
+        "$value": "8px",
+        "$description": "Between an icon and its label in a button, and between the items of a row"
       },
       "300": {
         "$type": "spacing",
-        "$value": "12px"
+        "$value": "12px",
+        "$description": "Between the parts of a detail panel; the side padding of a small button, a segment or a chip"
       },
       "400": {
         "$type": "spacing",
-        "$value": "16px"
+        "$value": "16px",
+        "$description": "The side padding of a button and of the top bar"
       },
       "500": {
         "$type": "spacing",
-        "$value": "20px"
+        "$value": "20px",
+        "$description": "The padding of a roomy panel or card, between a button's padding and a pane's block gap"
       },
       "600": {
         "$type": "spacing",
-        "$value": "24px"
+        "$value": "24px",
+        "$description": "Between the blocks of a pane"
       },
       "800": {
         "$type": "spacing",
-        "$value": "32px"
+        "$value": "32px",
+        "$description": "Between the sections of a panel or a long page"
+      },
+      "1200": {
+        "$type": "spacing",
+        "$value": "48px",
+        "$description": "Between the sections of a page, such as the docs site's home"
+      },
+      "1600": {
+        "$type": "spacing",
+        "$value": "64px",
+        "$description": "Above and below a page's hero block, and between its largest regions"
+      },
+      "2400": {
+        "$type": "spacing",
+        "$value": "96px",
+        "$description": "Round a wide page's hero block: the largest gap on a screen"
       },
       "050": {
         "$type": "spacing",
-        "$value": "2px"
+        "$value": "2px",
+        "$description": "The finest gap: a pill's block padding, a wrapped segment's lines kept off its fill"
       }
     },
     "radius": {
@@ -807,30 +876,47 @@
         "$value": "42px",
         "$description": "Height of a top bar group on phones"
       },
+      "control-height": {
+        "sm": {
+          "$type": "sizing",
+          "$value": "32px",
+          "$description": "Dense rows, such as the top bar's filters: a small button, link button or icon button, a filter chip, and a button inside a field (a stepper, the clear and close buttons)"
+        },
+        "md": {
+          "$type": "sizing",
+          "$value": "36px",
+          "$description": "The default: a button, link button, icon button, a segmented control's track, a toolbar, a highlight chip, a tab, an accordion header, and every field: text, search, number, select, and a text area's least height"
+        },
+        "lg": {
+          "$type": "sizing",
+          "$value": "40px",
+          "$description": "A large icon button, round an icon drawn on the 18 px grid, such as the top bar's About"
+        }
+      },
       "control": {
         "$type": "sizing",
-        "$value": "34px",
-        "$description": "Icon buttons and filter chips"
+        "$value": "{size.control-height.md}",
+        "$description": "Deprecated: Use size.control-height.md, or size.control-height.sm for a filter chip or a button inside a field. The old icon button and chip square"
       },
       "button": {
         "$type": "sizing",
-        "$value": "36px",
-        "$description": "Height of a button, a link button, a tab and an accordion header"
+        "$value": "{size.control-height.md}",
+        "$description": "Deprecated: Use size.control-height.md. The old medium button height"
       },
       "button-sm": {
         "$type": "sizing",
-        "$value": "30px",
-        "$description": "Height of a small button or link button"
+        "$value": "{size.control-height.sm}",
+        "$description": "Deprecated: Use size.control-height.sm. The old small button height, 30 px before"
       },
       "input": {
         "$type": "sizing",
-        "$value": "38px",
-        "$description": "Height of text, number and search fields and of selects"
+        "$value": "{size.control-height.md}",
+        "$description": "Deprecated: Use size.control-height.md. The old field height, 38 px before"
       },
       "segment": {
         "$type": "sizing",
-        "$value": "32px",
-        "$description": "Height of an item in a segmented control"
+        "$value": "{size.control-height.sm}",
+        "$description": "Deprecated: Use size.control-height.md for the segmented control's track; its segments fill it. The old segment height"
       },
       "badge": {
         "$type": "sizing",

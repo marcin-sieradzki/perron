@@ -2,6 +2,20 @@
 
 Token names that changed or went away, newest first, so code written against an older name can follow. The components on Mylder's `perron/components` branch use the names before 23 October 2026.
 
+## 18 December 2026: control heights
+
+One scale, `size.control-height.sm` (32 px), `md` (36 px) and `lg` (40 px), now sets the height of every control, so a button, an icon button, a segmented control, a chip and a field in one row line up. The old names stay as deprecated aliases of a step, so CSS that reads them keeps working, at the step's height.
+
+| Before           | Value before | Now                                                                                 |
+| ---------------- | ------------ | ----------------------------------------------------------------------------------- |
+| `size.button`    | 36 px        | `size.control-height.md`                                                            |
+| `size.button-sm` | 30 px        | `size.control-height.sm`                                                            |
+| `size.input`     | 38 px        | `size.control-height.md`                                                            |
+| `size.control`   | 34 px        | `size.control-height.md`; `sm` for a filter chip or a button inside a field         |
+| `size.segment`   | 32 px        | `size.control-height.md` for the segmented control's track, which its segments fill |
+
+IconButton's `size` is now its box's height, as Button's is: `small` is `sm`, `medium` `md` and `large` `lg`, with `icon.size.450` in `lg` only. A `large` icon button keeps its 18 px icon and is now a 40 px square, where it was 34 px.
+
 ## 25 October 2026: the vehicle dot
 
 - **Components.** `Prik`, `PrikLabel` and `PrikLegend` are now `VehicleDot`, `VehicleDotLabel` and `VehicleDotLegend`.
