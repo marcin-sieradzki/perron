@@ -6,7 +6,7 @@ import { MapBackground } from '@/components/map/MapBackground.tsx'
 import { Markdown } from '@/components/site/Markdown.tsx'
 import type { RegistryEntry } from '@/lib/registry.ts'
 import { getPreview, hasPreview, type PreviewProps } from '@/previews/index.ts'
-import { KIOSK, STOG_TRIP } from '@/previews/patterns/samples.ts'
+import { KIOSK, STOG_TRIP, VEHICLES } from '@/previews/patterns/samples.ts'
 
 /**
  * The stage a preview stands on: the map under a glass pattern, a panel's raised surface under one
@@ -16,9 +16,15 @@ const STAGES: Record<string, 'map' | 'panel'> = {
   DetailPanel: 'map',
   ScaleBar: 'map',
   KioskBar: 'map',
+  TopBar: 'map',
   DetailHeader: 'panel',
   StopTimeline: 'panel',
+  DepartureRow: 'panel',
+  VehicleTable: 'panel',
 }
+
+/** Previews taller than the stage, which show their top, as a list scrolled to its start does. */
+const FROM_TOP = new Set(['DataStateKey'])
 
 /**
  * What a card lays over a preview's sample data so it fits the card's stage. DetailPanel opens on
@@ -29,6 +35,7 @@ const CARD_PROPS: Record<string, PreviewProps> = {
   DetailPanel: { variant: 'stop' },
   KioskBar: { stats: KIOSK.stats.slice(1, 2) },
   StopTimeline: { stops: STOG_TRIP.stops.slice(0, 4) },
+  VehicleTable: { vehicles: VEHICLES.slice(0, 2) },
 }
 
 /** The components a pattern is built from, as its registry entry lists them. */
@@ -52,7 +59,11 @@ export function PatternCard({ entry }: { entry: RegistryEntry }) {
   return (
     <article id={entry.slug} className="patterns-card">
       {hasPreview(entry.name) ? (
-        <div className="patterns-stage" data-stage={stage}>
+        <div
+          className="patterns-stage"
+          data-stage={stage}
+          data-align={FROM_TOP.has(entry.name) ? 'start' : undefined}
+        >
           {stage === 'map' ? (
             <MapBackground view="framed" idPrefix={`patterns-${entry.slug}`} />
           ) : null}
