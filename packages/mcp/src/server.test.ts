@@ -132,6 +132,48 @@ describe('the Perron MCP server', () => {
     expect(text).not.toMatch(/^From Accessibility/)
   })
 
+  it('finds the foundation section on a subject before the long specs that mention it', async () => {
+    const { text } = await call('search_docs', { query: 'focus ring' })
+    expect(text).toMatch(
+      /^From Semantic spacing \(docs\/foundations\/semantic-spacing\.md\):\n\n## Focus ring\n/,
+    )
+  })
+
+  it('keeps every answer short enough to read, whatever the query', async () => {
+    for (const query of ['focus ring', 'keyboard navigation', 'props', 'tokens', 'menu props'])
+      for (const limit of [3, 10]) {
+        const { text } = await call('search_docs', { query, limit })
+        // about 4,000 tokens: well under the 10,000 at which Claude Code warns
+        expect(text.length, `${query}, ${limit}`).toBeLessThan(16000)
+      }
+  })
+
+  it('reads a long section in parts, by the ids its hits give', async () => {
+    const { text } = await call('search_docs', { query: 'menu keyboard aria', limit: 1 })
+    const [, id] = /sections "([^"]+)~1"/.exec(text) ?? []
+    expect(id).toBe('docs/components/menu.md#keyboard-and-aria')
+    const parts = []
+    for (let n = 1; ; n++) {
+      const part = await call('search_docs', { section: `${id}~${n}` })
+      if (part.isError) break
+      parts.push(part.text)
+    }
+    expect(parts.length).toBeGreaterThan(1)
+    expect(parts.every((p) => p.includes('## Keyboard and ARIA'))).toBe(true)
+  })
+
+  it('names the sections of the page when a section id is wrong', async () => {
+    const { text, isError } = await call('search_docs', {
+      section: 'docs/foundations/motion.md#no-such-section',
+    })
+    expect(isError).toBe(true)
+    expect(text).toContain('docs/foundations/motion.md#reduced-motion')
+  })
+
+  it('asks for a query or a section when given neither', async () => {
+    expect(await call('search_docs', {})).toMatchObject({ isError: true })
+  })
+
   it("answers what props Base UI's Select.Positioner takes, and only that", async () => {
     const { text } = await call('get_reference', {
       library: 'base-ui',
