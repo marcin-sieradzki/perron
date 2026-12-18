@@ -3407,6 +3407,40 @@
       }
     }
   },
+  "Skeleton": {
+    "extends": [
+      "Omit<HTMLAttributes<HTMLElement>, 'children' | 'className' | 'style'>",
+      "Pick<useRender.ComponentProps<'span'>, 'render'>"
+    ],
+    "props": {
+      "className": {
+        "optional": true,
+        "type": [
+          "string"
+        ]
+      },
+      "ref": {
+        "optional": true,
+        "type": [
+          "Ref<HTMLElement>"
+        ]
+      },
+      "style": {
+        "optional": true,
+        "type": [
+          "CSSProperties"
+        ]
+      },
+      "variant": {
+        "optional": true,
+        "type": [
+          "\"circular\"",
+          "\"rounded\"",
+          "\"text\""
+        ]
+      }
+    }
+  },
   "Slider": {
     "extends": [
       "Omit< BaseSlider.Root.Props, | 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'onValueCommitted' | 'orientation' | 'thumbAlignment' | 'locale' | 'disabled' | 'children' | 'ref' >"

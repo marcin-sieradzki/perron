@@ -26,6 +26,10 @@ stages:
     status: done
     started: 2026-12-18T19:16:33.246Z
     ended: 2026-12-18T19:19:28.470Z
+  docs:
+    status: done
+    started: 2026-12-18T19:19:32.075Z
+    ended: 2026-12-18T19:28:12.159Z
 notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
@@ -48,3 +52,6 @@ notes:
   - stage: build
     at: 2026-12-18T19:06:47.556Z
     direction: easing.standard resolves to cubic-bezier(0.25, 0.1, 0.25, 1), the same curve as the CSS default ease, so no computed-style test can tell a component that reads it from one that sets no easing; a family test of easing must read the rule's declared value.
+  - stage: docs
+    at: 2026-12-18T19:28:12.159Z
+    direction: Making a component stable also needs a website preview card (website/previews/previews.test.ts goes red without one) and a regenerated packages/perron/data/components.json; the component-docs skill names neither, so the docs run wrote website/previews/components.tsx itself.

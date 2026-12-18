@@ -1,0 +1,19 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks'
+import { PropsTable } from '../../../../../storybook/blocks/PropsTable.tsx'
+import { SpecProse } from '../../../../../storybook/blocks/SpecProse.tsx'
+import * as SkeletonStories from './Skeleton.stories.tsx'
+
+<Meta of={SkeletonStories} />
+
+<Title />
+
+<SpecProse path="docs/components/skeleton.md" intro />
+
+<Stories title="Examples" />
+
+<PropsTable of={SkeletonStories} />
+
+<SpecProse
+  path="docs/components/skeleton.md"
+  sections={['Keyboard and ARIA', 'Owned strings', "Do and don't"]}
+/>

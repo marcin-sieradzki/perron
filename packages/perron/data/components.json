@@ -2470,7 +2470,7 @@
     "name": "Skeleton",
     "layer": "component",
     "category": "Feedback",
-    "status": "building",
+    "status": "stable",
     "summary": "A quiet shape that holds the place of content still loading, such as a stop's name or a stat's figure, drawn where that content will appear and in its size, so the screen keeps its layout when the content arrives.",
     "import": "import { Skeleton } from '@mylder/perron'",
     "whenToUse": "Use Skeleton in place of one piece of content whose place and size are known before its data arrives, such as a stop's name in a detail header or a stat's figure, so the layout holds while it loads.",
@@ -2497,12 +2497,6 @@
         "description": "The shape it holds the place of: `'text'` a line of the text around it, `'rounded'` a box such as a badge, a chart or a card, `'circular'` a round mark such as a vehicle dot or an icon"
       },
       {
-        "name": "render",
-        "type": "Base UI's `render`",
-        "optional": true,
-        "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render."
-      },
-      {
         "name": "className",
         "type": "string",
         "optional": true,
@@ -2519,6 +2513,12 @@
         "type": "Ref<HTMLElement>",
         "optional": true,
         "description": "Reaches the root element, whichever element `render` makes it"
+      },
+      {
+        "name": "render",
+        "type": "Base UI's `render`",
+        "optional": true,
+        "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render."
       }
     ],
     "rules": [
