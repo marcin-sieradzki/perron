@@ -150,14 +150,31 @@ const NAMED_COLOURS = new Set(
   slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet
   wheat white whitesmoke yellow yellowgreen`.split(/\s+/),
 )
-const COLOUR_FUNCTIONS =
-  /(?<![\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk)\(/gi
-const LENGTH_UNITS = new Set(
+/** The CSS functions that make a colour, which a colour token replaces; also in the consumers' stylelint config. */
+export const COLOUR_FUNCTION_NAMES = [
+  'rgb',
+  'rgba',
+  'hsl',
+  'hsla',
+  'hwb',
+  'lab',
+  'lch',
+  'oklab',
+  'oklch',
+  'color',
+  'color-mix',
+  'light-dark',
+  'device-cmyk',
+]
+const COLOUR_FUNCTIONS = new RegExp(`(?<![\\w-])(${COLOUR_FUNCTION_NAMES.join('|')})\\(`, 'gi')
+/** The length units a token replaces; also in the consumers' stylelint config. */
+export const LENGTH_UNITS = new Set(
   `px em rem ex rex ch rch cap rcap ic ric lh rlh vw vh vi vb vmin vmax svw svh svi svb svmin svmax
   lvw lvh lvi lvb lvmin lvmax dvw dvh dvi dvb dvmin dvmax cqw cqh cqi cqb cqmin cqmax cm mm q in pt
   pc`.split(/\s+/),
 )
-const DURATION_UNITS = new Set(['s', 'ms'])
+/** The duration units a `duration.*` token replaces; also in the consumers' stylelint config. */
+export const DURATION_UNITS = new Set(['s', 'ms'])
 const FONT_KEYWORDS = new Set(
   `inherit initial unset revert revert-layer normal italic oblique bold bolder lighter small-caps`.split(
     ' ',

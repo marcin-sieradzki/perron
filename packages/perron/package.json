@@ -40,6 +40,9 @@
     "./icons/*": "./icons/*",
     "./logos/*": "./logos/*",
     "./data/*.json": "./data/*.json",
+    "./surfaces.css": "./styles/surfaces.css",
+    "./media.css": "./tokens/generated/media.css",
+    "./stylelint": "./tokens/generated/stylelint.js",
     "./Button": {
       "types": "./dist/components/Button/Button.d.ts",
       "default": "./dist/components/Button/Button.js"
@@ -337,7 +340,13 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "stylelint": ">=16.0.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

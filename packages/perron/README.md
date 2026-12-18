@@ -71,4 +71,24 @@ export default defineConfig({ test: { server: { deps: { inline: ['@mylder/perron
 
 `@mylder/perron/tokens` is plain JavaScript and needs neither.
 
+## Theme
+
+The tokens follow the system's colour scheme until `data-theme` on `<html>` names a theme. Put `themeScript` in the document's `<head>`, ahead of the stylesheets, so a stored choice is set before the first paint, then read and change it with `useTheme()`. Outside React, `setTheme(choice)` stores a choice and `onThemeChange(callback)` reports the theme that renders whenever it changes, for what CSS can't theme, such as a map style.
+
+```tsx
+import { themeScript, useTheme } from '@mylder/perron'
+
+// in <head>; in Next.js, give <html> suppressHydrationWarning
+;<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme() // theme: 'light' | 'dark'; choice: 'light' | 'dark' | 'system'
+  return <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>Theme</button>
+}
+```
+
+## With another library
+
+For CSS of your own, or a component library of another kind on Perron's tokens: `@mylder/perron/surfaces.css` has Surface's looks as classes (`perron-surface-raised`, `-inset`, `-glass`, `-opaque`), `@mylder/perron/media.css` the breakpoints as `@custom-media` queries (`--perron-below-phone`), and `@mylder/perron/stylelint` a stylelint config with Perron's token rules. The setup, from mapping a library's variables to cascade layers, is in [Other libraries](https://github.com/marcin-sieradzki/perron/blob/main/docs/other-libraries.md).
+
 The rules for each foundation, and the source, are in the [Perron repository](https://github.com/marcin-sieradzki/perron).

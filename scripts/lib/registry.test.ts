@@ -187,6 +187,7 @@ describe('buildRegistry', () => {
     expect(index).toContain(
       "export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'\n",
     )
+    expect(index).toContain("export { useTheme } from './useTheme.ts'\n")
     expect(index.split('\n').filter((l) => l.startsWith('export *'))).toEqual([
       "export * from './components/Button/Button.tsx'",
       "export * from './components/IconButton/IconButton.tsx'",
@@ -225,6 +226,9 @@ describe('buildRegistry', () => {
       './icons/*',
       './logos/*',
       './data/*.json',
+      './surfaces.css',
+      './media.css',
+      './stylelint',
       './Button',
       './IconButton',
       './Alert',

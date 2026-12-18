@@ -1,0 +1,51 @@
+/* Surface's four looks as classes, for an element Perron's Surface component doesn't render, such
+   as another library's popup or panel. Each matches the Surface variant of its name, declaration
+   for declaration (packages/perron/surfaces.test.ts), so a page mixing the two shows one surface
+   ladder. Import once at the app root, after perron.css: @import '@mylder/perron/surfaces.css'. */
+
+.perron-surface-raised,
+.perron-surface-inset,
+.perron-surface-glass,
+.perron-surface-opaque {
+  border-width: var(--perron-border-width-025);
+  border-style: solid;
+  color: var(--perron-color-text-primary);
+}
+
+/* A card inside a panel. */
+.perron-surface-raised {
+  padding: var(--perron-space-300);
+  border-color: var(--perron-color-border-subtle);
+  border-radius: var(--perron-radius-lg);
+  background-color: var(--perron-color-surface-raised);
+  box-shadow: none;
+}
+
+/* A box set into a panel. */
+.perron-surface-inset {
+  padding: var(--perron-space-300);
+  border-color: transparent;
+  border-radius: var(--perron-radius-lg);
+  background-color: var(--perron-color-surface-inset);
+  box-shadow: none;
+}
+
+/* A panel floating over busy content, on glass. */
+.perron-surface-glass {
+  padding: var(--perron-space-400);
+  border-color: var(--perron-color-border-subtle);
+  border-radius: var(--perron-radius-xl);
+  background-color: var(--perron-color-surface-overlay);
+  backdrop-filter: blur(var(--perron-effect-glass-blur))
+    saturate(var(--perron-effect-glass-saturate));
+  box-shadow: var(--perron-shadow-panel);
+}
+
+/* The same floating panel, opaque, for one full of text on a phone. */
+.perron-surface-opaque {
+  padding: var(--perron-space-400);
+  border-color: var(--perron-color-border-subtle);
+  border-radius: var(--perron-radius-xl);
+  background-color: var(--perron-color-surface-default);
+  box-shadow: var(--perron-shadow-panel);
+}
