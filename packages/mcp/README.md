@@ -24,7 +24,9 @@ Every token's name, type, CSS custom property, value in each theme, the token it
 
 ### `search_docs`
 
-The sections of the foundation pages, content design, the glossary and the component contract that best match `query`, in full. `limit` sets how many, 3 by default.
+The sections of the foundation pages, content design, the glossary, the component contract and the component and pattern specs that best match `query`, best first. `limit` sets how many, 3 by default. A section matching more of the query's words comes first; among those, BM25 ranks them, so a short section about the words beats a long table that repeats them, and a word in a heading or the words as a phrase count for more. Words match whole, `settings` as `setting`.
+
+Each hit is at most 4,000 characters and the answer at most about 12,000, so it fits an agent's context: a long section comes in parts, and a match that doesn't fit is named at the end. Each hit ends with its `section` id, its page and heading, such as `motion.md#reduced-motion` for Motion's Reduced motion; `section` reads that section instead of searching, and `offset` reads on from where a cut hit stopped.
 
 ### `list_components`
 
