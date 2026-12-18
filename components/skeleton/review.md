@@ -1,0 +1,19 @@
+# Review: Skeleton, round 1
+
+## P1
+
+None.
+
+## P2
+
+- **P2-1.** `docs/components/skeleton.md:121` CR-3's last sentence says Base UI's `useRender` merges a `render` element's own props last "so a caller that swaps the element leaves `aria-hidden` off it". That is wrong against Base UI's source (`internals/useRenderElement.mjs:124`, `mergeProps(props, render.props)`) and against the render: `<Skeleton render={<div />} />` and a function `render` both keep `aria-hidden="true"`, `pn-Skeleton` and `data-variant`. Only a `render` element that sets `aria-hidden={false}` itself makes the root speak, which also contradicts the same rule's "no prop of the caller's can make it speak". Rewrite CR-3 to say what Base UI does (spec against Base UI, rubric 6).
+- **P2-2.** `docs/components/skeleton.md:133` The test-coverage checklist leaves two lines unticked. (1) The Base UI behaviour the spec says the component keeps (the line after the Base UI parts table, and CR-3's `render` sentence): swapping the element through `render` keeps `pn-Skeleton`, `data-variant`, `aria-hidden` and `ref`. No `play` step or `Skeleton.test.tsx` case renders a `render` swap. (2) CR-8's `easing.standard`: no step asserts the root's `animation-timing-function`; only the name, the duration and `infinite` are checked (`Skeleton.stories.tsx:178-180`).
+
+## P3
+
+- **P3-1.** `docs/components/skeleton.md:67` The Tokens row says `color.surface.inset` reads "on a raised card, a default panel and glass without a border". The foundation's 1.15:1 floor (`docs/foundations/elevation.md:28`) covers inset on raised only. Measured on `color.surface.default`, the light fill is 1.13:1, below that floor and very faint (components-skeleton--default light, components-skeleton--variants light "On default"). Dark measures 1.37:1. DD-6 (`docs/components/skeleton.md:150`) still recommends the default surface. Direction for the maintainer: keep inset and narrow the claim and DD-6, or decide on a stronger fill token through `design-tokens`.
+- **P3-2.** `packages/perron/src/components/Skeleton/Skeleton.stories.tsx:179` The CR-8 duration assertion cannot tell `duration.skeleton-pulse` from `duration.selection-pulse` or `duration.progress-sweep`, since all three are `1600ms`. It goes red only when the duration is missing, not when the wrong token is used. Reading the rule's `animation-duration` source text, as the reduced-motion step reads its rule, would prove the token.
+- **P3-3.** `packages/perron/src/components/Skeleton/Skeleton.tsx:12` `SkeletonProps` omits `children` (DD-8, `types`) but keeps `dangerouslySetInnerHTML` from `HTMLAttributes`, so words can still be put inside a placeholder and the code compiles. Question for the maintainer: should it be omitted too, as DD-8's reason ("words hidden in a placeholder") suggests? Text takes the same base, so this would be a family-wide choice.
+- **P3-4.** `docs/components/skeleton.md:7` DataStatePanel's spec (`docs/patterns/data-state-panel.md:76`) rules out skeletons for the brand, and this spec narrows that to whole data views. Direction from the brief, left open: the maintainer should confirm Skeleton belongs in the brand on these terms, since no design or ROADMAP line backs it (design deferred).
+
+<!-- Checked: npm run check green (types, tokens, registry, api, gates, lint, format, unit, website build, test:stories 73 files / 377 tests). design-qa, accessibility-audit (accessibility tree, Tab, reduced motion: no infinite animation left; forced colours: GrayText outline; 320 px), api-consistency (Skeleton against Text, EmptyState, Progress and Alert: same props shape and JSDoc forms), content-audit (no owned strings; locale tests green; spec prose): all on Default, Variants and InText in light and dark. Base UI use: own props merged last with mergeProps, render, ref and rest reach the root, no redeclared render. git status --short unchanged. -->
