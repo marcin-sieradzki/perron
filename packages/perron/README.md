@@ -20,7 +20,7 @@ import { Button } from '@mylder/perron'
 import { DepartureRow } from '@mylder/perron/patterns'
 ```
 
-Read a token in CSS as `var(--perron-color-text-primary)`, and never copy a value. Light is the default theme; set `data-theme="dark"` on any element for dark. The icons and the mark are SVG files under `@mylder/perron/icons/` and `@mylder/perron/logos/`.
+Read a token in CSS as `var(--perron-color-text-primary)`, and never copy a value. The theme follows the system's light or dark setting, light when it states none; set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one. Set it there and not on an inner element: popups, dialogs and toasts render in a portal on `<body>`, where an inner element's theme doesn't reach. The icons and the mark are SVG files under `@mylder/perron/icons/` and `@mylder/perron/logos/`.
 
 Wrap the app in `PerronProvider` to set the language of the words Perron's components show on their own, such as a dialog's close label: `en` (the default), `da`, `sv` or `nb`. It also groups the tooltips inside it, so once one is open the next opens at once.
 

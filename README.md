@@ -18,7 +18,7 @@ import { Button, PerronProvider } from '@mylder/perron'
 import { DepartureRow } from '@mylder/perron/patterns'
 ```
 
-Load the stylesheet once at the app root, and wrap the app in `PerronProvider` to set the language of the words the components show on their own. Light is the default theme; `data-theme="dark"` on any element switches it. The package's [README](packages/perron/README.md) has the rest.
+Load the stylesheet once at the app root, and wrap the app in `PerronProvider` to set the language of the words the components show on their own. The theme follows the system's light or dark setting; `data-theme="light"` or `data-theme="dark"` on `<html>` forces one. The package's [README](packages/perron/README.md) has the rest.
 
 Agents can ask the MCP server, `npx -y @mylder/perron-mcp` over stdio, for Perron's tokens, docs and components and for the Base UI and MUI API of the versions a project installs; its [README](packages/mcp/README.md) has the tools and the `.mcp.json` entry.
 

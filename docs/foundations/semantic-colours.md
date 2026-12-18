@@ -4,7 +4,8 @@ Every colour token in both themes. A `color` token says what a colour is for and
 
 ## Light and dark
 
-- Light is the default theme. Dark comes from `data-theme="dark"` on any element or, without an explicit theme, from the system's dark mode. `data-theme="light"` keeps an element light inside a dark page, so one page can show both themes side by side.
+- Without `data-theme`, the system's setting picks the theme, light when it states none. `data-theme="light"` or `data-theme="dark"` on `<html>` forces one for the page.
+- On an element inside the page, `data-theme` themes that element's subtree only, so one page can show both themes side by side. A popup, dialog or toast opened from that subtree renders in a portal on `<body>` and takes the page's theme instead.
 - Both themes define the same names, and the build fails when one is missing.
 - Dark colours are their own palette steps, chosen for the dark surfaces, not an inversion of the light ones: 300 for status and brand fills and text, 900 for tints, the light neutrals for text.
 - Base tokens never point at a theme token. A custom property resolves where it is declared, so a base token built from a theme colour would keep the root theme's value inside a nested `data-theme`.
