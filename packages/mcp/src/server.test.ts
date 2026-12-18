@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { describe, expect, it } from 'vitest'
-import { createServer, type Options } from './server.ts'
+import { componentSchema, tokenSchema } from './schemas.ts'
+import { createServer, INSTRUCTIONS, type Options } from './server.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -45,6 +46,20 @@ describe('the Perron MCP server', () => {
     const readme = readFileSync(join(root, 'packages/mcp/README.md'), 'utf8')
     const documented = [...readme.matchAll(/^### `(\w+)`/gm)].map((m) => m[1])
     expect(tools.map((t) => t.name).sort()).toEqual(documented.sort())
+  })
+
+  it('tells an agent when to use it, in words that fit before any tool is read', async () => {
+    const client = await connect()
+    expect(client.getInstructions()).toBe(INSTRUCTIONS)
+    // Claude Code cuts server instructions past 4,096 characters
+    expect(INSTRUCTIONS.length).toBeLessThan(4096)
+    expect(INSTRUCTIONS.slice(0, 200)).toMatch(/design system.*tokens.*components/s)
+  })
+
+  it('names in its instructions only tools it has, and every one of them', async () => {
+    const { tools } = await (await connect()).listTools()
+    const named = new Set(INSTRUCTIONS.match(/\b(?:list|search|get|audit)_[a-z_]+/g))
+    expect([...named].sort()).toEqual(tools.map((t) => t.name).sort())
   })
 
   it('is the only source of the Perron tool names the docs mention', async () => {
@@ -108,6 +123,44 @@ describe('the Perron MCP server', () => {
     expect(await call('list_tokens', { query: 'no such token' })).toMatchObject({ isError: true })
   })
 
+  it('offers the tokens that hold some of the words when none holds them all', async () => {
+    const { text, isError, structured } = await call('list_tokens', { query: 'gap between cards' })
+    expect(isError).toBe(false)
+    expect(text).toMatch(/^No token holds every word of "gap between cards"\..*search_docs/)
+    expect(structured).toMatchObject({ match: 'partial' })
+    expect(structured?.items).toContainEqual(expect.objectContaining({ name: 'space.500' }))
+  })
+
+  it('points to the docs when no token holds enough of the words', async () => {
+    const { text } = await call('list_tokens', { query: 'hovercraft' })
+    expect(text).toContain('search_docs')
+  })
+
+  it('pages tokens, with a last line that says where the next page starts', async () => {
+    const first = await call('list_tokens', { type: 'color', limit: 5 })
+    const rows = first.text.split('\n').map((l) => JSON.parse(l))
+    expect(rows).toHaveLength(6)
+    expect(rows[5]).toMatchObject({ shown: '1-5', nextOffset: 5 })
+    expect(first.structured).toMatchObject({ offset: 0, nextOffset: 5 })
+    const second = await call('list_tokens', { type: 'color', limit: 5, offset: 5 })
+    const six = await call('list_tokens', { type: 'color', limit: 6 })
+    expect(JSON.parse(second.text.split('\n')[0]).name).toBe(
+      JSON.parse(six.text.split('\n')[5]).name,
+    )
+  })
+
+  it('sends tokens and components as structured content that matches its schema', async () => {
+    const tokens = await call('list_tokens', { query: 'surface' })
+    for (const t of (tokens.structured?.items ?? []) as unknown[]) tokenSchema.parse(t)
+    const components = JSON.parse(
+      readFileSync(join(root, 'packages/perron/data/components.json'), 'utf8'),
+    ) as { name: string }[]
+    for (const c of components) {
+      const { structured } = await call('get_component', { name: c.name })
+      expect(componentSchema.parse(structured?.component)).toMatchObject({ name: c.name })
+    }
+  })
+
   it('finds the rule in the docs', async () => {
     const { text } = await call('search_docs', { query: 'reduced motion', limit: 1 })
     expect(text).toMatch(/^From Motion \(docs\/foundations\/motion\.md\):\n\n## /)
@@ -122,6 +175,48 @@ describe('the Perron MCP server', () => {
     const { text } = await call('search_docs', { query: 'how should I word a delay', limit: 1 })
     expect(text).toMatch(/delay/i)
     expect(text).not.toMatch(/^From Accessibility/)
+  })
+
+  it('finds the foundation section on a subject before the long specs that mention it', async () => {
+    const { text } = await call('search_docs', { query: 'focus ring' })
+    expect(text).toMatch(
+      /^From Semantic spacing \(docs\/foundations\/semantic-spacing\.md\):\n\n## Focus ring\n/,
+    )
+  })
+
+  it('keeps every answer short enough to read, whatever the query', async () => {
+    for (const query of ['focus ring', 'keyboard navigation', 'props', 'tokens', 'menu props'])
+      for (const limit of [3, 10]) {
+        const { text } = await call('search_docs', { query, limit })
+        // about 4,000 tokens: well under the 10,000 at which Claude Code warns
+        expect(text.length, `${query}, ${limit}`).toBeLessThan(16000)
+      }
+  })
+
+  it('reads a long section in parts, by the ids its hits give', async () => {
+    const { text } = await call('search_docs', { query: 'menu keyboard aria', limit: 1 })
+    const [, id] = /sections "([^"]+)~1"/.exec(text) ?? []
+    expect(id).toBe('docs/components/menu.md#keyboard-and-aria')
+    const parts = []
+    for (let n = 1; ; n++) {
+      const part = await call('search_docs', { section: `${id}~${n}` })
+      if (part.isError) break
+      parts.push(part.text)
+    }
+    expect(parts.length).toBeGreaterThan(1)
+    expect(parts.every((p) => p.includes('## Keyboard and ARIA'))).toBe(true)
+  })
+
+  it('names the sections of the page when a section id is wrong', async () => {
+    const { text, isError } = await call('search_docs', {
+      section: 'docs/foundations/motion.md#no-such-section',
+    })
+    expect(isError).toBe(true)
+    expect(text).toContain('docs/foundations/motion.md#reduced-motion')
+  })
+
+  it('asks for a query or a section when given neither', async () => {
+    expect(await call('search_docs', {})).toMatchObject({ isError: true })
   })
 
   it("answers what props Base UI's Select.Positioner takes, and only that", async () => {
@@ -231,6 +326,27 @@ describe('the Perron MCP server', () => {
     expect(button.rules).toContainEqual(
       expect.objectContaining({ id: 'DD-5', level: 'must', checkedBy: 'types' }),
     )
+  })
+
+  it('gives a concise record of what using a chosen component needs', async () => {
+    const { text, structured } = await call('get_component', { name: 'Button', format: 'concise' })
+    const button = JSON.parse(text)
+    expect(structured?.component).toEqual(button)
+    expect(button).toMatchObject({ name: 'Button', status: 'stable', import: expect.any(String) })
+    expect(button).not.toHaveProperty('whenToUse')
+    expect(button.rules.every((r: { level: string }) => r.level === 'must')).toBe(true)
+    expect(button.props.every((p: object) => !('description' in p))).toBe(true)
+    expect(text.length).toBeLessThan(
+      ((await call('get_component', { name: 'Button' })).text.length * 2) / 3,
+    )
+  })
+
+  it('answers a query with the best 10 entries, and says where the rest start', async () => {
+    const { text, structured } = await call('list_components', { query: 'show a list' })
+    const rows = text.split('\n').map((l) => JSON.parse(l))
+    expect(rows.filter((r) => r.name)).toHaveLength(10)
+    expect(rows.at(-1)).toMatchObject({ nextOffset: 10 })
+    expect(structured).toMatchObject({ offset: 0, nextOffset: 10 })
   })
 
   it('finds a component named in kebab case or lower case', async () => {

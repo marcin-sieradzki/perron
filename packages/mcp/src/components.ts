@@ -1,6 +1,6 @@
 // list_components and get_component: Perron's components and patterns from the data
 // @mylder/perron ships, found by words, layer and category, or by name.
-import { wordsOf } from './docs.ts'
+import { stem, wordsOf } from './docs.ts'
 
 // A copy across the package boundary: scripts/lib/data.ts in the repo builds this shape.
 /** A component or pattern as the data holds it: what get_component answers. */
@@ -42,9 +42,6 @@ export const listed = (r: ComponentRecord) => ({
   ...(r.replacedBy && { replacedBy: r.replacedBy }),
   summary: r.summary,
 })
-
-/** A word as it is compared: `settings` and `setting` are one word. */
-const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)
 
 /** `LinkButton` → `link button`, so a query for "button" finds it. */
 const spaced = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -126,3 +123,27 @@ export function nearestNames(records: ComponentRecord[], name: string, count = 5
     .slice(0, count)
     .map((x) => x.name)
 }
+
+/**
+ * A record cut to what using an entry already chosen needs: what it is and its status, its import
+ * line and docs page, its props without their descriptions, its `must` rules, and the mistakes
+ * agents have made with it. When to use it, the alternatives and the `should` rules are in the
+ * whole record.
+ */
+export const concise = (r: ComponentRecord) => ({
+  name: r.name,
+  status: r.status,
+  ...(r.replacedBy && { replacedBy: r.replacedBy }),
+  summary: r.summary,
+  import: r.import,
+  props: r.props.map((p) => ({
+    name: p.name,
+    type: p.type,
+    optional: p.optional,
+    ...(p.default !== undefined && { default: p.default }),
+    ...(p.deprecated && { deprecated: p.deprecated }),
+  })),
+  rules: r.rules.filter((x) => x.level === 'must'),
+  agentNotes: r.agentNotes,
+  docs: r.docs,
+})

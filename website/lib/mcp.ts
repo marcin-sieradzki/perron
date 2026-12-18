@@ -234,6 +234,19 @@ export function isJsonAnswer(text: string) {
 }
 
 /**
+ * The answer as a page sets it: one JSON value, which the server sends on one line to save the
+ * agent's tokens, indented to read; any other answer as it is.
+ */
+export function readableAnswer(text: string) {
+  try {
+    const value: unknown = JSON.parse(text)
+    return typeof value === 'object' && value !== null ? JSON.stringify(value, null, 2) : text
+  } catch {
+    return text
+  }
+}
+
+/**
  * A markdown answer made fit to render inside a tool's card: character references decoded (a
  * line break, which would end a table row, as a space), headings set below the card's own, and
  * relative links reduced to their words, since they point inside a package's docs. A fenced code
