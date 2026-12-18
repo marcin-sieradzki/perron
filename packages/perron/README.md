@@ -10,8 +10,10 @@ Load the stylesheet once at the app root. It brings the fonts, the tokens for bo
 
 ```ts
 import '@mylder/perron/perron.css'
-import { theme } from '@mylder/perron/tokens.ts'
+import { theme } from '@mylder/perron/tokens'
 ```
+
+`@mylder/perron/tokens` is compiled JavaScript with its types: every token's value per theme, typed by name, `numeric` for the plain numbers, `modifiers` for reduced motion, and `cssVar(name)` for `var(--perron-…)`. The older path `@mylder/perron/tokens.ts` gives the same module.
 
 Components come from the package's root and patterns, built from them for Mylder's screens, from `@mylder/perron/patterns`.
 

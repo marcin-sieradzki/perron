@@ -24,7 +24,18 @@
     "./perron.css": "./styles/perron.css",
     "./tokens.css": "./tokens/generated/tokens.css",
     "./typography.css": "./tokens/generated/typography.css",
-    "./tokens.ts": "./tokens/generated/tokens.ts",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.js": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.ts": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
     "./tokens/*.json": "./tokens/*.json",
     "./icons/*": "./icons/*",
     "./logos/*": "./logos/*",
@@ -39,7 +50,7 @@
     "data"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-css.ts",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.tokens.json && node scripts/copy-css.ts",
     "prepack": "npm run build"
   },
   "dependencies": {

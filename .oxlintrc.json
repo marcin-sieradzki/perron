@@ -49,7 +49,11 @@
                 "message": "Base UI's internals are not its public API. Import from @base-ui/react/<part>."
               },
               {
-                "group": ["**/tokens/generated/**", "@mylder/perron/tokens.ts"],
+                "group": [
+                  "**/tokens/generated/**",
+                  "@mylder/perron/tokens",
+                  "@mylder/perron/tokens.*"
+                ],
                 "message": "tokens.ts is outside the package build's rootDir (src), so the build fails with TS6059. Read the token at run time with tokenValue from src/internal/tokens.ts (docs/components/README.md, \"CSS\")."
               }
             ]

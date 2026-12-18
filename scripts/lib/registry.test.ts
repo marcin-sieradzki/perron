@@ -214,6 +214,8 @@ describe('buildRegistry', () => {
       './perron.css',
       './tokens.css',
       './typography.css',
+      './tokens',
+      './tokens.js',
       './tokens.ts',
       './tokens/*.json',
       './icons/*',

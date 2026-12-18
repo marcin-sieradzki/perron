@@ -52,6 +52,15 @@ describe('the @mylder/perron tarball', () => {
     }
   })
 
+  it('points no export at TypeScript source, so a consumer needs no TypeScript loader', () => {
+    const source = targets.flatMap(([entry, paths]) =>
+      (paths as string[])
+        .filter((p) => /\.tsx?$/.test(p) && !p.endsWith('.d.ts'))
+        .map((p) => `${entry}: ${p}`),
+    )
+    expect(source).toEqual([])
+  })
+
   it('carries every file the built code imports by a relative path, its CSS included', () => {
     const relative = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"]+)['"]/g
     const code = files.filter((f) => f.startsWith('dist/') && f.endsWith('.js'))
