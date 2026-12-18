@@ -175,7 +175,7 @@ export const componentPreviews: Previews = {
   VehicleDotLabel: drawn(VehicleDotLabel, { variant: 'live', line: 'm1' }),
   VehicleDotLegend: drawn(VehicleDotLegend, { 'aria-label': 'Data states' }),
   Delay: drawn(Delay, { minutes: 0 }),
-  SeverityLabel: drawn(SeverityLabel, { severity: 'delay' }),
+  SeverityLabel: drawn(SeverityLabel, { kind: 'delay' }),
   NormalService: drawn(NormalService),
 
   // Inputs

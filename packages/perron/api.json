@@ -1368,6 +1368,16 @@
           "string"
         ]
       },
+      "kind": {
+        "optional": true,
+        "type": [
+          "\"data\"",
+          "\"delay\"",
+          "\"diversion\"",
+          "\"notice\"",
+          "\"planned\""
+        ]
+      },
       "lines": {
         "optional": true,
         "type": [
@@ -1387,14 +1397,15 @@
         ]
       },
       "severity": {
-        "optional": false,
+        "optional": true,
         "type": [
           "\"data\"",
           "\"delay\"",
           "\"diversion\"",
           "\"notice\"",
           "\"planned\""
-        ]
+        ],
+        "deprecated": "Use `kind` instead."
       },
       "slotProps": {
         "optional": true,
@@ -3239,6 +3250,16 @@
           "string"
         ]
       },
+      "kind": {
+        "optional": true,
+        "type": [
+          "\"data\"",
+          "\"delay\"",
+          "\"diversion\"",
+          "\"notice\"",
+          "\"planned\""
+        ]
+      },
       "plannedWorksLabel": {
         "optional": true,
         "type": [
@@ -3258,14 +3279,15 @@
         ]
       },
       "severity": {
-        "optional": false,
+        "optional": true,
         "type": [
           "\"data\"",
           "\"delay\"",
           "\"diversion\"",
           "\"notice\"",
           "\"planned\""
-        ]
+        ],
+        "deprecated": "Use `kind` instead."
       }
     }
   },

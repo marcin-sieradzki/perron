@@ -157,7 +157,7 @@ export function LiveColumns({ figures }: { figures: HomeFigures }) {
             Disruptions
           </Text>
           <DisruptionCard
-            severity="delay"
+            kind="delay"
             lines={[{ line: 'f', name: 'F' }]}
             title="Signal fault at Danshøj"
           >

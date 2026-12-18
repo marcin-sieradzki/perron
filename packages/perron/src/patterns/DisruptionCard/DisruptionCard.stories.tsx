@@ -11,7 +11,7 @@ import type { DisruptionCardLine, DisruptionCardProps } from './DisruptionCard.t
 const meta = {
   title: 'Patterns/DisruptionCard',
   component: DisruptionCard,
-  args: { severity: 'delay', title: 'Signal fault at Kongens Nytorv' },
+  args: { kind: 'delay', title: 'Signal fault at Kongens Nytorv' },
 } satisfies Meta<typeof DisruptionCard>
 
 export default meta
@@ -28,7 +28,7 @@ const METRO: DisruptionCardLine[] = [
 
 /** The delay the spec's Default and Delay stories show, with every word the caller gives. */
 const delay = {
-  severity: 'delay',
+  kind: 'delay',
   lines: METRO,
   title: 'Signal fault at Kongens Nytorv',
   children: 'M2 and M3 trains between Kongens Nytorv and Christianshavn run slower than planned.',
@@ -127,7 +127,7 @@ const tabsThrough: Play = async ({ canvasElement, step }) => {
 /** A data feed problem across the network: no lines, so no list. */
 const data = {
   args: {
-    severity: 'data',
+    kind: 'data',
     title: 'Bus positions not updating',
     children: 'Buses across the network show timetable positions until the data feed returns.',
   },
@@ -171,7 +171,7 @@ const delayStory = {
 /** A bus diverted: one line, 5C. */
 const diversion = {
   args: {
-    severity: 'diversion',
+    kind: 'diversion',
     lines: [{ line: 'bus', name: '5C' }],
     title: '5C diverted at Nørrebros Runddel',
     children: 'Buses towards Herlev skip Nørrebrogade and stop on Jagtvej instead.',
@@ -185,7 +185,7 @@ const diversion = {
 /** A service notice: a message whose fields don't say which kind it is, shown as received. */
 const notice = {
   args: {
-    severity: 'notice',
+    kind: 'notice',
     lines: [{ line: 'bus', name: '5C' }],
     title: 'New stop names on 5C',
     children: 'From Sunday, Ålholm Plads is called Ålholm Station.',
@@ -223,7 +223,7 @@ export const Kinds: Story = {
 /** Planned works on three S-tog lines, in a 200 px container, so the badges wrap under the kind. */
 export const Planned: Story = {
   args: {
-    severity: 'planned',
+    kind: 'planned',
     lines: [
       { line: 'e', name: 'E' },
       { line: 'f', name: 'F' },
@@ -250,7 +250,7 @@ export const Planned: Story = {
 /** Replacement buses on a stretch, between its two ends, over two days. */
 export const Stretch: Story = {
   args: {
-    severity: 'planned',
+    kind: 'planned',
     lines: [{ line: 'regional', name: 'RE' }],
     title: 'Buses replace trains on the coast line',
     children: 'Regional trains run as far as Hellerup. Buses run on to Klampenborg every 10 min.',

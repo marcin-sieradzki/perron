@@ -1,4 +1,4 @@
-// SeverityLabel's stories: the label alone with every prop a control, then each severity side by side.
+// SeverityLabel's stories: the label alone with every prop a control, then each kind side by side.
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { showcase } from '../../testing/Showcase.tsx'
@@ -9,12 +9,12 @@ import type { Locale, OwnedStringKey } from '../../locale/index.ts'
 import { expectOwnedStrings } from '../../testing/owned-strings.ts'
 import { heard, mounted } from '../../testing/stories.ts'
 import { SeverityLabel } from './SeverityLabel.tsx'
-import type { SeverityLabelProps, SeverityLabelSeverity } from './SeverityLabel.tsx'
+import type { SeverityLabelProps, SeverityLabelKind } from './SeverityLabel.tsx'
 
 const meta = {
   title: 'Components/SeverityLabel',
   component: SeverityLabel,
-  args: { severity: 'delay' },
+  args: { kind: 'delay' },
 } satisfies Meta<typeof SeverityLabel>
 
 export default meta
@@ -28,13 +28,14 @@ type StoryArgs = Parameters<NonNullable<Story['render']>>[0]
  * name, the icon is hidden from screen readers, and every locale shows its own word.
  */
 const reads =
-  (severity: SeverityLabelSeverity, key: OwnedStringKey): Story['play'] =>
+  (kind: SeverityLabelKind, key: OwnedStringKey): Story['play'] =>
   async ({ canvasElement, step }) => {
     const word = dictionaries.en[key]
     const label = within(canvasElement).getByText(word)
     const root = label.closest('.pn-SeverityLabel')
-    await step(`data-severity is ${severity}`, async () => {
-      await expect(root).toHaveAttribute('data-severity', severity)
+    await step(`data-kind and data-severity are ${kind}`, async () => {
+      await expect(root).toHaveAttribute('data-kind', kind)
+      await expect(root).toHaveAttribute('data-severity', kind)
     })
     await step(`the accessible text is "${word}"`, async () => {
       await expect(root?.textContent).toBe(word)
@@ -57,7 +58,7 @@ const reads =
       for (const locale of Object.keys(dictionaries) as Locale[]) {
         const markup = renderToStaticMarkup(
           <PerronProvider locale={locale}>
-            <SeverityLabel severity={severity} />
+            <SeverityLabel kind={kind} />
           </PerronProvider>,
         )
         expectOwnedStrings(markup, locale)
@@ -66,19 +67,19 @@ const reads =
     })
   }
 
-/** `severity='data'`: the `signal-off` icon and "Data feed problems". */
+/** `kind='data'`: the `signal-off` icon and "Data feed problems". */
 const data = {
-  args: { severity: 'data' },
+  args: { kind: 'data' },
   play: reads('data', 'dataFeedProblems'),
 } satisfies Story
 
-/** `severity='delay'`: the `warning` icon and "Delays". */
+/** `kind='delay'`: the `warning` icon and "Delays". */
 const delay = {
-  args: { severity: 'delay' },
+  args: { kind: 'delay' },
   play: async (context) => {
     await reads('delay', 'delays')!(context)
     await context.step('delaysLabel="Late trains" shows and reads "Late trains"', async () => {
-      const props: SeverityLabelProps = { severity: 'delay', delaysLabel: 'Late trains' }
+      const props: SeverityLabelProps = { kind: 'delay', delaysLabel: 'Late trains' }
       await mounted(context.canvasElement, <SeverityLabel {...props} />, async (host) => {
         const label = await waitFor(() => within(host).getByText('Late trains'))
         await expect(label.closest('.pn-SeverityLabel')?.textContent).toBe('Late trains')
@@ -97,18 +98,18 @@ const delay = {
   },
 } satisfies Story
 
-/** `severity='diversion'`: the `diversion` icon and "Diversions". */
+/** `kind='diversion'`: the `diversion` icon and "Diversions". */
 const diversion = {
-  args: { severity: 'diversion' },
+  args: { kind: 'diversion' },
   play: reads('diversion', 'diversions'),
 } satisfies Story
 
 /**
- * `severity='notice'`: the `info-circle` icon and "Service notice", for a message whose fields don't
+ * `kind='notice'`: the `info-circle` icon and "Service notice", for a message whose fields don't
  * say which kind it is.
  */
 const notice = {
-  args: { severity: 'notice' },
+  args: { kind: 'notice' },
   play: async (context) => {
     await reads('notice', 'serviceNotice')!(context)
     await context.step(
@@ -126,7 +127,7 @@ const notice = {
       'serviceNoticeLabel="Traffic information" shows and reads "Traffic information"',
       async () => {
         const props: SeverityLabelProps = {
-          severity: 'notice',
+          kind: 'notice',
           serviceNoticeLabel: 'Traffic information',
         }
         await mounted(context.canvasElement, <SeverityLabel {...props} />, async (host) => {
@@ -139,9 +140,9 @@ const notice = {
   },
 } satisfies Story
 
-/** `severity='planned'`: the `calendar` icon and "Planned works". */
+/** `kind='planned'`: the `calendar` icon and "Planned works". */
 const planned = {
-  args: { severity: 'planned' },
+  args: { kind: 'planned' },
   play: reads('planned', 'plannedWorks'),
 } satisfies Story
 
@@ -153,7 +154,7 @@ export const Default: Story = {
   },
 }
 
-/** Each severity, side by side. */
+/** Each kind, side by side. */
 export const Severities: Story = {
   ...showcase<StoryArgs>(
     [

@@ -16,7 +16,7 @@ const SENTENCE =
 
 /** The Delay story's args. */
 const delay = {
-  severity: 'delay',
+  kind: 'delay',
   lines: [
     { line: 'm2', name: 'M2' },
     { line: 'm3', name: 'M3' },
@@ -39,7 +39,7 @@ describe('DisruptionCard', () => {
     ['an array of nothing', ['', [undefined, null], false]],
   ])('renders no description when children is %s', (_, children) => {
     const markup = renderToStaticMarkup(
-      <DisruptionCard severity="data" title="Bus positions not updating">
+      <DisruptionCard kind="data" title="Bus positions not updating">
         {children}
       </DisruptionCard>,
     )
@@ -49,7 +49,7 @@ describe('DisruptionCard', () => {
 
   it('renders the description when its array holds something', () => {
     const markup = renderToStaticMarkup(
-      <DisruptionCard severity="data" title="Bus positions not updating">
+      <DisruptionCard kind="data" title="Bus positions not updating">
         {['', 'Buses across the network show timetable positions until the data feed returns.']}
       </DisruptionCard>,
     )
@@ -81,7 +81,7 @@ describe('DisruptionCard', () => {
   const card = (props: Partial<DisruptionCardProps>, locale: Locale = 'en') =>
     renderToStaticMarkup(
       <PerronProvider locale={locale}>
-        <DisruptionCard severity="delay" title={TITLE} {...props} />
+        <DisruptionCard kind="delay" title={TITLE} {...props} />
       </PerronProvider>,
     )
 
@@ -183,5 +183,23 @@ describe('DisruptionCard', () => {
     })
     expect(part(stretch, 'stops')).toBe('Hellerup–Klampenborg')
     expect(part(stretch, 'time')).toBe('06:00–22:00')
+  })
+})
+
+describe("DisruptionCard's kind", () => {
+  const render = (props: Partial<DisruptionCardProps>) =>
+    renderToStaticMarkup(<DisruptionCard title="Signal fault" {...props} />)
+
+  it('takes the deprecated severity as kind, lets kind win, and is a notice with neither', () => {
+    expect(render({ severity: 'delay' })).toBe(render({ kind: 'delay' }))
+    expect(render({ kind: 'diversion', severity: 'delay' })).toBe(render({ kind: 'diversion' }))
+    expect(render({})).toBe(render({ kind: 'notice' }))
+    expect(render({ kind: 'planned' })).toMatch(/data-kind="planned" data-severity="planned"/)
+  })
+
+  it('gives its own kind to the label over one in slotProps.severity', () => {
+    expect(render({ kind: 'data', slotProps: { severity: { kind: 'delay' } } })).toBe(
+      render({ kind: 'data' }),
+    )
   })
 })
