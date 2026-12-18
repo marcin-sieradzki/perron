@@ -9,20 +9,20 @@ stages:
     started: 2026-12-18T18:41:09.404Z
     ended: 2026-12-18T18:42:02.731Z
   build:
-    runs: 1
-    failing: review round 1 found 2 P2 (components/skeleton/review.md)
+    runs: 2
+    status: done
+    started: 2026-12-18T18:59:38.727Z
+    begun: 2e4227fd3871c77eb14fcd83f182bd085d63199e5dade3726396efbe8d77ef0d
+    spec: eab7c512749c5fe8b7995c96aa10deee5a7c90f5cc36c54b03964904c018058e
+    ended: 2026-12-18T19:06:47.556Z
   review:
-    status: failed
-    started: 2026-12-18T18:55:35.544Z
     rounds: 1
+    sentBack: 1
+    reviewed: f368b67d2c7a0f750a6e425021a646bf29d223ad
     findings:
       p1: 0
       p2: 2
       p3: 4
-    reviewed: f368b67d2c7a0f750a6e425021a646bf29d223ad
-    sentBack: 1
-    ended: 2026-12-18T18:59:35.142Z
-    failing: review round 1 found 2 P2 (components/skeleton/review.md)
 notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
@@ -42,3 +42,6 @@ notes:
   - stage: build
     at: 2026-12-18T18:52:37.702Z
     direction: The build moved Progress's story helper reducedMotionRules into packages/perron/src/testing/stories.ts and added it to the contract's Shared helpers table.
+  - stage: build
+    at: 2026-12-18T19:06:47.556Z
+    direction: easing.standard resolves to cubic-bezier(0.25, 0.1, 0.25, 1), the same curve as the CSS default ease, so no computed-style test can tell a component that reads it from one that sets no easing; a family test of easing must read the rule's declared value.

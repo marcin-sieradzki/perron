@@ -1,6 +1,6 @@
 // Skeleton's stories: one line alone with its one prop a control, the three variants side by side
 // on the two surfaces a skeleton sits on, and the shape of a detail header while it loads.
-import type { CSSProperties } from 'react'
+import { createRef, type CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor, within } from 'storybook/test'
 import { VisuallyHidden } from '../../parts/VisuallyHidden/VisuallyHidden.tsx'
@@ -54,6 +54,21 @@ function skeletonIn(scope: Element) {
 }
 
 /**
+ * The `animation` each top-level `.pn-Skeleton` rule of the loaded sheets declares, as written,
+ * so a step can tell which tokens it reads where two tokens share a value.
+ */
+const declaredAnimations = () =>
+  Array.from(document.styleSheets).flatMap((sheet) =>
+    Array.from(sheet.cssRules)
+      .filter(
+        (rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule && rule.selectorText === '.pn-Skeleton',
+      )
+      .map((rule) => rule.style.getPropertyValue('animation'))
+      .filter(Boolean),
+  )
+
+/**
  * Whether `root` is one line of the typography around it tall: its layout height, which its
  * `scaleY` leaves alone, against the line height it inherits.
  */
@@ -102,6 +117,31 @@ export const Default: Story = {
         await expect(own).toHaveAttribute('aria-hidden', 'true')
         await expect(own.className).toBe('pn-Skeleton caller')
         await expect(own).toHaveAttribute('data-variant', 'rounded')
+      },
+    )
+    // CR-3: swapping the element through render keeps its class, data-variant, aria-hidden and ref
+    const ref = createRef<HTMLElement>()
+    await mounted(
+      canvasElement,
+      <Skeleton ref={ref} variant="circular" render={<div className="caller" />} />,
+      async (host) => {
+        const swapped = await waitFor(() => skeletonIn(host))
+        await expect(swapped.tagName).toBe('DIV')
+        await expect(swapped.className).toBe('caller pn-Skeleton')
+        await expect(swapped).toHaveAttribute('data-variant', 'circular')
+        await expect(swapped).toHaveAttribute('aria-hidden', 'true')
+        await expect(ref.current).toBe(swapped)
+        await expect(heard(host)).toBe('')
+      },
+    )
+    await mounted(
+      canvasElement,
+      <Skeleton variant="rounded" render={(props) => <div {...props} />} />,
+      async (host) => {
+        const swapped = await waitFor(() => skeletonIn(host))
+        await expect(swapped.tagName).toBe('DIV')
+        await expect(swapped).toHaveAttribute('data-variant', 'rounded')
+        await expect(swapped).toHaveAttribute('aria-hidden', 'true')
       },
     )
     // CR-5: a rule for .pn-Skeleton inside (prefers-reduced-motion: reduce) stops the loop
@@ -155,6 +195,7 @@ export const Variants: Story = {
     const roots = skeletonsIn(canvasElement)
     await expect(roots).toHaveLength(VARIANTS.length * SURFACES.length)
     const pulse = rendered('duration-skeleton-pulse', 'animation-duration')
+    const easing = rendered('easing-standard', 'animation-timing-function')
 
     await step('each cell draws its variant in the inset fill, at a size', async () => {
       for (const row of VARIANTS)
@@ -174,11 +215,20 @@ export const Variants: Story = {
           await expect(root.offsetHeight).toBeGreaterThan(0)
           if (row.value === 'circular') await expect(root.offsetWidth).toBe(root.offsetHeight)
           if (row.value === 'text') await expect(lineTall(root)).toBe(true)
-          // CR-8: the loop runs over duration.skeleton-pulse
+          // CR-8: the loop runs over duration.skeleton-pulse with easing.standard
           await expect(style.animationName).toBe('pn-Skeleton-pulse')
           await expect(style.animationDuration).toBe(pulse)
+          await expect(style.animationTimingFunction).toBe(easing)
           await expect(style.animationIterationCount).toBe('infinite')
         }
+    })
+
+    await step('the pulse reads duration.skeleton-pulse and easing.standard (CR-8)', async () => {
+      // 1600ms is also the selection pulse's and ease is the browser's default timing, so the
+      // computed values above can't name the tokens: the rule's own text does
+      const [declared] = declaredAnimations()
+      await expect(declared).toContain('var(--perron-duration-skeleton-pulse)')
+      await expect(declared).toContain('var(--perron-easing-standard)')
     })
 
     await step('each variant renders in a paragraph and in a heading line', async () => {

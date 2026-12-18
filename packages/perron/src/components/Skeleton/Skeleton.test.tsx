@@ -26,6 +26,28 @@ describe('Skeleton', () => {
     expect(attribute(tag, 'aria-hidden')).toBe('true')
   })
 
+  it('keeps its class, data-variant and aria-hidden when render swaps the element (CR-3)', () => {
+    const tag = openingTag(
+      renderToStaticMarkup(<Skeleton variant="rounded" render={<div className="caller" />} />),
+      // the element's own class comes first, as mergeProps joins classes
+      'caller',
+    )
+    expect(tag.startsWith('<div')).toBe(true)
+    expect(attribute(tag, 'class')).toBe('caller pn-Skeleton')
+    expect(attribute(tag, 'data-variant')).toBe('rounded')
+    expect(attribute(tag, 'aria-hidden')).toBe('true')
+  })
+
+  it('hands a function render its class, data-variant and aria-hidden (CR-3)', () => {
+    const tag = openingTag(
+      renderToStaticMarkup(<Skeleton variant="circular" render={(props) => <i {...props} />} />),
+      'pn-Skeleton',
+    )
+    expect(tag.startsWith('<i')).toBe(true)
+    expect(attribute(tag, 'data-variant')).toBe('circular')
+    expect(attribute(tag, 'aria-hidden')).toBe('true')
+  })
+
   it('takes no children in its type, and any that slip through are never heard (DD-8)', () => {
     const markup = renderToStaticMarkup(
       // @ts-expect-error DD-8: words inside a placeholder say what the data has not given
