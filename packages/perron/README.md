@@ -30,4 +30,16 @@ import { PerronProvider } from '@mylder/perron'
 ;<PerronProvider locale="da">{app}</PerronProvider>
 ```
 
+`strings` overrides any of those words for the whole app, and a component's own `*Label` prop, such as `closeLabel`, still wins on its instance. `dictionaries` adds a language Perron lacks: one dictionary of every owned string, typed by `OwnedStrings`, under its language tag, which `locale` can then name. A release that adds an owned string adds it to `OwnedStrings`, so TypeScript names each key to translate.
+
+```tsx
+import { PerronProvider, type OwnedStrings } from '@mylder/perron'
+
+const de: OwnedStrings = { close: 'Schließen' /* …every other key */ }
+
+;<PerronProvider locale="de" dictionaries={{ de }} strings={{ close: 'Fenster schließen' }}>
+  {app}
+</PerronProvider>
+```
+
 The rules for each foundation, and the source, are in the [Perron repository](https://github.com/marcin-sieradzki/perron).
