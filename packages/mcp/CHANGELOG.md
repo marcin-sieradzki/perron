@@ -1,5 +1,32 @@
 # @mylder/perron-mcp
 
+## 0.3.0
+
+### Minor Changes
+
+- 374143d: Two tools for components and patterns. `list_components` lists them one JSON line each, with what each is in one sentence, filtered by words, layer and category. `get_component` gives one whole: its import line, when to use it and which entries to use instead, its props with their types, defaults, descriptions and deprecations, its rules with their ids, levels and what checks them, the mistakes agents have made with it, and its docs page; an unknown name answers with the nearest names. Both read the project's own `@mylder/perron` first.
+
+### Patch Changes
+
+- Updated dependencies [f8b0798]
+- Updated dependencies [f0b2f5f]
+- Updated dependencies [f8a1726]
+- Updated dependencies [e1b8d08]
+- Updated dependencies [ae5ba51]
+- Updated dependencies [374143d]
+- Updated dependencies [ed285cd]
+- Updated dependencies [a149a22]
+- Updated dependencies [68fa9df]
+- Updated dependencies [cad0ee1]
+- Updated dependencies [e36c9c8]
+- Updated dependencies [c1e30b4]
+- Updated dependencies [f8b0798]
+- Updated dependencies [e4f4bc7]
+- Updated dependencies [20d6e05]
+- Updated dependencies [b6482c4]
+- Updated dependencies [ec650f3]
+  - @mylder/perron@0.11.0
+
 ## 0.2.7
 
 ### Patch Changes
