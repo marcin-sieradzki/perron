@@ -261,6 +261,12 @@
           "\"neutral\""
         ]
       },
+      "defaultSelected": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "disabled": {
         "optional": true,
         "type": [
@@ -277,6 +283,12 @@
         "optional": true,
         "type": [
           "boolean"
+        ]
+      },
+      "onSelectedChange": {
+        "optional": true,
+        "type": [
+          "(event: MouseEvent, selected: boolean, details: ButtonSelectedChangeDetails) => void"
         ]
       },
       "ref": {

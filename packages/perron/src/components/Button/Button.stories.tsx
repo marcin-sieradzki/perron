@@ -364,13 +364,13 @@ export const Toggle: Story = {
 }
 
 /**
- * Follow as a screen keeps it: the caller's state, flipped in `onClick`. The label stays "Follow",
- * since `aria-pressed` says the state and a label that changed too would say it twice.
+ * Follow as a screen keeps it: the caller's state, set from `onSelectedChange`. The label stays
+ * "Follow", since `aria-pressed` says the state and a label that changed too would say it twice.
  */
 function Follow(props: ButtonProps) {
   const [following, setFollowing] = useState(false)
   return (
-    <Button {...props} selected={following} onClick={() => setFollowing((was) => !was)}>
+    <Button {...props} selected={following} onSelectedChange={(_, next) => setFollowing(next)}>
       Follow
     </Button>
   )
@@ -396,6 +396,44 @@ export const FollowToggle: Story = {
     await userEvent.keyboard('{Enter}')
     await expect(button).toHaveAttribute('aria-pressed', 'true')
     await expect(button).toHaveAccessibleName('Follow')
+    button.blur()
+  },
+}
+
+/**
+ * A Follow toggle that keeps its own state, from `defaultSelected`: a press turns it on and off and
+ * calls `onSelectedChange` with the state it asks for, and `details.cancel()` keeps it as it was.
+ */
+export const UncontrolledToggle: Story = {
+  tags: ['!dev', '!autodocs'],
+  args: { defaultSelected: false, onSelectedChange: fn(), children: 'Follow' },
+  play: async ({ args, canvasElement, step }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Follow', pressed: false })
+    const onSelectedChange = args.onSelectedChange as ReturnType<typeof fn>
+    await step('a press turns it on and reports the new state with its details', async () => {
+      await userEvent.click(button)
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await expect(button).toHaveAttribute('data-selected')
+      const [event, selected, details] = onSelectedChange.mock.lastCall!
+      await expect(selected).toBe(true)
+      await expect(details).toMatchObject({ reason: 'none', isCanceled: false })
+      await expect(details.event).toBe(event)
+    })
+    await step('Space turns it off', async () => {
+      await userEvent.keyboard(' ')
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+      await expect(onSelectedChange).toHaveBeenLastCalledWith(
+        expect.anything(),
+        false,
+        expect.anything(),
+      )
+    })
+    await step('details.cancel() keeps it as it was', async () => {
+      onSelectedChange.mockImplementationOnce((_event, _selected, details) => details.cancel())
+      await userEvent.click(button)
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+      await expect(onSelectedChange.mock.lastCall![2].isCanceled).toBe(true)
+    })
     button.blur()
   },
 }

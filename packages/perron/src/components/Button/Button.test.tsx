@@ -22,3 +22,22 @@ describe("Button's props type", () => {
     ])
   })
 })
+
+describe("Button's toggle", () => {
+  it('is a toggle with defaultSelected alone, as with selected, and no toggle without either', () => {
+    expect(renderToStaticMarkup(<Button defaultSelected>Follow</Button>)).toMatch(
+      /aria-pressed="true"[^>]*data-selected=""/,
+    )
+    expect(renderToStaticMarkup(<Button defaultSelected={false}>Follow</Button>)).toContain(
+      'aria-pressed="false"',
+    )
+    expect(
+      renderToStaticMarkup(
+        <Button selected={false} defaultSelected>
+          Follow
+        </Button>,
+      ),
+    ).toContain('aria-pressed="false"')
+    expect(renderToStaticMarkup(<Button>Save</Button>)).not.toContain('aria-pressed')
+  })
+})
