@@ -53,8 +53,8 @@ export interface KioskBarProps extends Omit<ComponentPropsWithRef<'div'>, 'child
   /** Props for each inner part, merged with the part's own, which win: the caller's class follows the part's own */
   slotProps?: {
     /**
-     * Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, and a
-     * `className`
+     * Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, an
+     * app's own `mark` and `name` in place of Mylder's, and a `className`
      */
     brand?: Omit<BrandProps, 'brandNameLabel' | 'render'>
     /** Props for the `stats` part, the list */

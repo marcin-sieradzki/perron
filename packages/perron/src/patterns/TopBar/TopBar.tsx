@@ -99,8 +99,8 @@ export interface TopBarProps extends Omit<ComponentPropsWithRef<'div'>, 'childre
     /** Props for the `identity` part, the brand and the status line */
     identity?: ComponentPropsWithRef<'div'>
     /**
-     * Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, and a
-     * `className`
+     * Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, an
+     * app's own `mark` and `name` in place of Mylder's, and a `className`
      */
     brand?: Omit<BrandProps, 'brandNameLabel' | 'render'>
     /** Props for the `status` part, the status line */

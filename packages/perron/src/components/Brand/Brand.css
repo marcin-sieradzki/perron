@@ -12,7 +12,8 @@
   text-decoration: none;
 }
 
-/* At its drawn size, from the svg's own width and height; it never shrinks in a row (CR-5). */
+/* At its drawn size, from the svg's own width and height, or a caller's mark at its own size; it
+   never shrinks in a row (CR-5, CR-8). */
 .pn-Brand-mark {
   display: block;
   flex: none;
@@ -41,19 +42,23 @@
   white-space: nowrap;
 }
 
-/* The system would replace the mark's colours, and a forced dark Canvas could hide the ring, so the
-   mark sets its own system colour: the dots fill and the ring strokes in CanvasText (CR-6). */
-@media (forced-colors: active) {
-  .pn-Brand-mark {
-    forced-color-adjust: none;
-  }
+/* A caller's own brand name is its own wordmark: shown as given, never lowercased (CR-8). */
+.pn-Brand-wordmark[data-name] {
+  text-transform: none;
+}
 
+/* The system would replace the mark's colours, and a forced dark Canvas could hide the ring, so the
+   mark sets its own system colour: the dots fill and the ring strokes in CanvasText (CR-6). The
+   adjustment is set on the Mylder mark's shapes alone, so a caller's mark keeps the system's (CR-8). */
+@media (forced-colors: active) {
   .pn-Brand-bus,
   .pn-Brand-sTog {
+    forced-color-adjust: none;
     fill: CanvasText;
   }
 
   .pn-Brand-ring {
+    forced-color-adjust: none;
     stroke: CanvasText;
   }
 

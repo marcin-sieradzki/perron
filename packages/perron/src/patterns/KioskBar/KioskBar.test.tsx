@@ -53,4 +53,18 @@ describe('KioskBar', () => {
     expect(markup).toMatch(new RegExp(`<div class="pn-Stat-label">${html}</div>`))
     expect(markup).toMatch(new RegExp(`<div class="pn-Stat-value">${html}</div>`))
   })
+
+  it("passes an app's own mark and name to the Brand through slotProps.brand", () => {
+    const markup = renderToStaticMarkup(
+      <KioskBar
+        time="08:14"
+        slotProps={{ brand: { name: 'Fjord', mark: <svg className="fjord-mark" /> } }}
+      />,
+    )
+    expect(markup).toContain(
+      '<span class="pn-Brand-mark" aria-hidden="true"><svg class="fjord-mark">',
+    )
+    expect(markup).toContain('<span class="pn-Brand-wordmark" data-name="">Fjord</span>')
+    expect(markup).not.toContain('Mylder')
+  })
 })
