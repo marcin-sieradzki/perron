@@ -34,6 +34,15 @@ Every component and pattern, one JSON line each: its name, layer, category, stat
 
 One component or pattern by `name` (`Button`, or `link-button`), as JSON: its summary and import line; when to use it, and the entries to use instead, each with when; its props, each with its type, default, description and `@deprecated` text; its rules, the rows of its spec's Do and don't, each with an id (`DD-2`), a level (`must`, never broken, or `should`, broken only with a reason) and what checks it (`types`, the compiler, or `review`, which nothing catches, so check those yourself); the mistakes agents have made with it; and its docs page. An unknown name answers with the nearest names.
 
+### `audit_code`
+
+One file's code against Perron's rules, for an agent to check its work before it hands it over. `code` is the code itself, at most 200,000 characters, and `language` says how to read it: `css`, or `tsx`, `jsx`, `ts` or `js`.
+
+- CSS goes through the stylelint config the project's `@mylder/perron` ships (`@mylder/perron/stylelint`), the token rules of Perron's own CSS gate: a raw colour, length, duration or font where a `--perron-*` token belongs, a fallback inside `var()`, a token that doesn't exist. Only that config is read, never the project's own, so no code of the project runs.
+- A script is read for the Perron components and patterns it imports by name from `@mylder/perron`, `@mylder/perron/patterns` or an entry's own path. A deprecated one is a finding, with the entry that replaces it. The rules of each entry that its spec marks `review`, which no compiler or test catches, come back as a checklist with ids such as `Button/DD-4`, `must` first, to read the code against. A namespace import (`import * as`) hides the entries, and the answer says so.
+
+Each finding has its rule, severity, message, line and column. The answer is also `structuredContent`: `entries`, `findings`, `checklist` and `notes`. Props, Base UI or MUI used where a Perron entry exists, and JSX itself are not checked yet.
+
 ### `get_reference`
 
 The API reference of a component, from the installed package's own docs: `library` is `base-ui` or `mui`, `component` is a name such as `Select` or `TextField`, and `part` (or `Select.Positioner`) narrows it to one part. Base UI gives the page's API reference section; MUI gives its API pages, such as `Select API`. Use it before the hosted docs, which describe the latest release rather than the installed one.
