@@ -40,6 +40,7 @@
     "./icons/*": "./icons/*",
     "./logos/*": "./logos/*",
     "./data/*.json": "./data/*.json",
+    "./surfaces.css": "./styles/surfaces.css",
     "./media.css": "./tokens/generated/media.css",
     "./stylelint": "./tokens/generated/stylelint.js",
     "./Button": {
