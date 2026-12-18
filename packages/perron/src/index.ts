@@ -1,10 +1,14 @@
-// The entry point of @mylder/perron: PerronProvider, the owned-strings hook, the locale types, the
-// theme switch and every component past designing.
+// The entry point of @mylder/perron: PerronProvider, its hooks and the locale types, the primitives
+// an app would otherwise copy (VisuallyHidden and tokenValue), the theme switch and every component
+// past designing.
 // Generated from packages/perron/components.json: change the registry, then run
 // npm run registry. Its fixed lines live in scripts/lib/registry.ts.
-export { PerronProvider, useOwnedStrings } from './PerronProvider.tsx'
+export { PerronProvider, useLocale, useOwnedStrings } from './PerronProvider.tsx'
 export type { PerronProviderProps } from './PerronProvider.tsx'
 export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'
+export { VisuallyHidden } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export type { VisuallyHiddenProps } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export { tokenValue } from './internal/tokens.ts'
 export {
   onThemeChange,
   resolvedTheme,
@@ -23,6 +27,7 @@ export * from './components/Toolbar/Toolbar.tsx'
 export * from './components/Brand/Brand.tsx'
 export * from './components/Count/Count.tsx'
 export * from './components/FactList/FactList.tsx'
+export * from './components/Icon/Icon.tsx'
 export * from './components/Kbd/Kbd.tsx'
 export * from './components/Meter/Meter.tsx'
 export * from './components/Stat/Stat.tsx'
