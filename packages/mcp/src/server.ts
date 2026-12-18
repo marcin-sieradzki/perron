@@ -15,6 +15,7 @@ import {
   type ComponentRecord,
 } from './components.ts'
 import { findUnit, readUnit, searchDocs, unitsOf, type DocHit, type DocPage } from './docs.ts'
+import { findExport, otherExports, partsOf } from './exports.ts'
 import { getReference, LIBRARIES, type Library } from './reference.ts'
 import { packageDir } from './resolve.ts'
 import { AUDIT_CHARS, auditCode, auditSchema, LANGUAGES, type Audit } from './audit.ts'
@@ -86,7 +87,7 @@ function lines(items: unknown[], total: number, offset: number, next: number | u
  */
 export const INSTRUCTIONS = `Perron is Mylder's design system: design tokens, components and patterns on Base UI with MUI-shaped APIs, and guidelines for colour, type, space, icons, motion, accessibility and wording. Use these tools whenever you write or review UI in a project that uses @mylder/perron, and before you guess a component, prop, token or CSS value.
 
-- A component or pattern you can name: get_component, for its import line, props, rules and the mistakes agents have made with it; format "concise" when you need only the import, props and rules.
+- A component or pattern you can name, a part used with one such as Segment, or PerronProvider: get_component, for its import line, props, rules and the mistakes agents have made with it; format "concise" when you need only the import, props and rules.
 - One you can't name yet: list_components with what it should do, such as "turn a setting on or off", then get_component.
 - A colour, space, size, radius, duration or type style: list_tokens with words or a type. Use the CSS custom property it gives, never a raw value.
 - How something should look, move, read or behave (foundations, content design, the glossary, the component contract, a spec): search_docs.
@@ -145,9 +146,8 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .number()
           .int()
           .min(1)
-          .max(300)
           .optional()
-          .describe('Tokens to return, 50 by default'),
+          .describe('Tokens to return, 50 by default and 300 at most'),
         offset: z.number().int().min(0).optional().describe('Tokens to skip, for the next page'),
         dir: dirInput,
       },
@@ -171,7 +171,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
         return error(
           `No token matches${query ? ` "${query}"` : ''}${type ? ` of type ${type}` : ''}. For which token a use takes, search_docs${query ? `({ query: "${query}" })` : ''} reads the foundation pages.`,
         )
-      const shown = matched.slice(offset, offset + limit)
+      const shown = matched.slice(offset, offset + Math.min(limit, 300))
       const next = offset + shown.length < matched.length ? offset + shown.length : undefined
       const match = partial.length ? ('partial' as const) : ('all' as const)
       const lead = partial.length
@@ -205,9 +205,8 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .number()
           .int()
           .min(1)
-          .max(10)
           .optional()
-          .describe('Sections to return, 3 by default'),
+          .describe('Sections to return, 3 by default and 10 at most'),
         section: z
           .string()
           .optional()
@@ -246,7 +245,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
         return text(showHit(readUnit(unit, offset ?? 0)))
       }
       if (!query?.trim()) return error('Give a `query` to search, or a `section` id to read.')
-      const { hits, more } = searchDocs(pages, query, limit)
+      const { hits, more } = searchDocs(pages, query, limit && Math.min(limit, 10))
       if (!hits.length) return error(`No section matches "${query}".`)
       const tail = more.length
         ? `\n\n---\n\nMore matches, left out to keep this answer short:\n${more.map((u) => `- ${u.heading}: section "${u.id}"`).join('\n')}`
@@ -275,9 +274,8 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .number()
           .int()
           .min(1)
-          .max(200)
           .optional()
-          .describe('Entries to return: 10 with a query, all of them without'),
+          .describe('Entries to return: 10 with a query, all of them without; 200 at most'),
         offset: z.number().int().min(0).optional().describe('Entries to skip, for the next page'),
         dir: dirInput,
       },
@@ -291,7 +289,8 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
         return error(
           `No ${layer ?? 'component or pattern'}${category ? ` in ${category}` : ''} matches${query ? ` "${query}"` : ''}.`,
         )
-      const shown = found.slice(offset, offset + (limit ?? (query ? 10 : found.length))).map(listed)
+      const count = Math.min(limit ?? (query ? 10 : found.length), 200)
+      const shown = found.slice(offset, offset + count).map(listed)
       const next = offset + shown.length < found.length ? offset + shown.length : undefined
       return {
         ...text(lines(shown, found.length, offset, next)),
@@ -310,7 +309,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'Get a Perron component',
       description:
-        "Everything a caller needs to use a Perron component or pattern, as JSON: what it is, its import line, when to use it and which entries to use instead, its props with their types, defaults, descriptions and deprecations, the rules of its Do and don't, each with an id such as `DD-2`, a level (`must`, or `should`, which a reason may break) and what checks it (`types`, the compiler, or `review`, nothing but you), the mistakes agents have made with it, and its docs page. `format: concise` gives only what using one already chosen needs: status, import, props without descriptions, `must` rules, the mistakes and the docs page.",
+        "Everything a caller needs to use a Perron component or pattern, as JSON: what it is, its import line, when to use it and which entries to use instead, its props with their types, defaults, descriptions and deprecations, the rules of its Do and don't, each with an id such as `DD-2`, a level (`must`, or `should`, which a reason may break) and what checks it (`types`, the compiler, or `review`, nothing but you), the mistakes agents have made with it, its docs page, and the parts it is used with, such as SegmentedControl's `Segment`, with their import lines. It also answers for a part or another export of @mylder/perron, such as `Segment` or `PerronProvider`: what it is, its import line, the entry it is part of and its props. `format: concise` gives only what using one already chosen needs: status, import, props without descriptions, `must` rules, the mistakes and the docs page.",
       inputSchema: {
         name: z.string().describe('The component or pattern, such as `Button` or `DepartureRow`'),
         format: z
@@ -326,12 +325,38 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     },
     ({ name, format = 'full', dir }) => {
       const records = data<ComponentRecord[]>('components', dir ?? cwd)
+      const project = dir ?? cwd
+      const entries = records.map((r) => r.name)
       const record = findComponent(records, name)
-      if (!record)
-        return error(
-          `No component or pattern is named "${name}". The nearest: ${nearestNames(records, name).join(', ')}.`,
+      if (!record) {
+        // a part used with an entry, such as Segment, or the app's own, such as PerronProvider
+        const other = findExport(project, name.trim(), entries)
+        if (other) {
+          const answer =
+            format === 'concise'
+              ? {
+                  ...other,
+                  props: other.props.map((p) => ({ ...p, description: undefined })),
+                }
+              : other
+          return { ...text(JSON.stringify(answer)), structuredContent: { component: answer } }
+        }
+        const nearest = nearestNames(
+          [
+            ...records,
+            ...otherExports(project, entries).map((n) => ({ name: n }) as ComponentRecord),
+          ],
+          name,
         )
-      const answer = format === 'concise' ? concise(record) : record
+        return error(
+          `No component, pattern or other export of @mylder/perron is named "${name}". The nearest: ${nearest.join(', ')}.`,
+        )
+      }
+      const parts = partsOf(project, record.name, entries)
+      const answer = {
+        ...(format === 'concise' ? concise(record) : record),
+        ...(parts.length && { parts }),
+      }
       return { ...text(JSON.stringify(answer)), structuredContent: { component: answer } }
     },
   )
@@ -341,7 +366,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'Audit code against Perron',
       description:
-        "Check one file's code against Perron's rules before you hand it over. CSS goes through the stylelint config @mylder/perron ships: raw colours, lengths, durations and fonts where a --perron-* token belongs, and token rules such as no fallback in var(). TSX and JSX are read for the Perron components and patterns they import: a deprecated one is a finding, with what replaces it, and the rules of each that only a reader can check come back as a checklist, ids such as `Button/DD-4`, to read the code against. Pass the code itself, at most 200,000 characters.",
+        "Check one file's code against Perron's rules before you hand it over. CSS goes through the stylelint config @mylder/perron ships: raw colours, lengths, durations and fonts where a --perron-* token belongs, and token rules such as no fallback in var(). TSX and JSX are read for the Perron components and patterns they import: a deprecated one is a finding, with what replaces it; so is a prop a component or part needs and lacks, a deprecated prop, and a raw value in an inline `style`, and a prop a component doesn't list is a warning. The rules of each that only a reader can check come back as a checklist, ids such as `Button/DD-4`, to read the code against. Pass the code itself, at most 200,000 characters.",
       inputSchema: {
         code: z.string().describe("The file's code"),
         language: z
