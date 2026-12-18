@@ -26,6 +26,7 @@ export const EXAMPLES: Record<string, Record<string, unknown>> = {
   list_components: { query: 'setting', category: 'Inputs' },
   get_component: { name: 'Button' },
   get_reference: { library: 'base-ui', component: 'Select', part: 'Positioner' },
+  audit_code: { language: 'css', code: '.card {\n  padding: 12px;\n  color: #333;\n}' },
 }
 
 /** A JSON Schema, as far as the page reads one. */
@@ -230,6 +231,19 @@ export function isJsonAnswer(text: string) {
   }
   const lines = text.split('\n').filter((l) => l.trim())
   return lines.length > 0 && (parses(text) || lines.every(parses))
+}
+
+/**
+ * The answer as a page sets it: one JSON value, which the server sends on one line to save the
+ * agent's tokens, indented to read; any other answer as it is.
+ */
+export function readableAnswer(text: string) {
+  try {
+    const value: unknown = JSON.parse(text)
+    return typeof value === 'object' && value !== null ? JSON.stringify(value, null, 2) : text
+  } catch {
+    return text
+  }
 }
 
 /**

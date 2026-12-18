@@ -7,6 +7,7 @@ import {
   answerTokens,
   callTool,
   isJsonAnswer,
+  readableAnswer,
   connect,
   connectPerron,
   excerpt,
@@ -199,6 +200,19 @@ describe('answerTokens', () => {
     expect(answerTokens('12 tokens.\n\ncolor.text.primary (color)')).toBeUndefined()
     expect(answerTokens('{"a":1}')).toBeUndefined()
     expect(answerTokens('')).toBeUndefined()
+  })
+})
+
+describe('readableAnswer', () => {
+  it('indents a JSON value the server sent on one line', () => {
+    expect(readableAnswer('{"name":"Button","props":[]}')).toBe(
+      '{\n  "name": "Button",\n  "props": []\n}',
+    )
+  })
+
+  it('leaves JSON lines, prose and plain values as they are', () => {
+    for (const text of ['{"a":1}\n{"b":2}', 'From Motion', '42'])
+      expect(readableAnswer(text)).toBe(text)
   })
 })
 

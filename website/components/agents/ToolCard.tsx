@@ -9,6 +9,7 @@ import {
   answerTokens,
   excerpt,
   isJsonAnswer,
+  readableAnswer,
   type AnswerToken,
   type Tool,
 } from '../../lib/mcp.ts'
@@ -76,7 +77,7 @@ function TokenTable({ tokens }: { tokens: AnswerToken[] }) {
  * with the exact text the agent receives one click away when the page sets it otherwise.
  */
 function Answer({ text, isError }: { text: string; isError: boolean }) {
-  const cut = excerpt(text)
+  const cut = excerpt(readableAnswer(text))
   const tokens = isError ? undefined : answerTokens(cut.text)
   const json = !isError && !tokens && isJsonAnswer(text)
   return (
