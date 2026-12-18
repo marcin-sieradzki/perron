@@ -52,6 +52,15 @@ describe('the @mylder/perron tarball', () => {
     }
   })
 
+  it('points no export at TypeScript source, so a consumer needs no TypeScript loader', () => {
+    const source = targets.flatMap(([entry, paths]) =>
+      (paths as string[])
+        .filter((p) => /\.tsx?$/.test(p) && !p.endsWith('.d.ts'))
+        .map((p) => `${entry}: ${p}`),
+    )
+    expect(source).toEqual([])
+  })
+
   it('carries every file the built code imports by a relative path, its CSS included', () => {
     const relative = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"]+)['"]/g
     const code = files.filter((f) => f.startsWith('dist/') && f.endsWith('.js'))
@@ -63,6 +72,16 @@ describe('the @mylder/perron tarball', () => {
         .map((target) => `${file} imports ${target}`),
     )
     expect(missing).toEqual([])
+  })
+
+  it('ships every component stylesheet in the perron.components layer, above perron.base', () => {
+    const css = files.filter((f) => f.startsWith('dist/') && f.endsWith('.css'))
+    expect(css.length).toBeGreaterThan(0)
+    const order = '@layer perron.base, perron.components;\n@layer perron.components {\n'
+    expect(css.filter((f) => !readFileSync(join(dir, f), 'utf8').startsWith(order))).toEqual([])
+    expect(readFileSync(join(dir, 'styles/perron.css'), 'utf8')).toMatch(
+      /^@layer perron\.base, perron\.components;$[\s\S]*@import '\.\/base\.css' layer\(perron\.base\);/m,
+    )
   })
 
   it('carries every file perron.css imports, and theirs', () => {

@@ -1,8 +1,9 @@
-// The second half of the package build: tsc compiles src/ to dist/, and this copies each stylesheet
-// in src/ to the same place in dist/, beside the built JS that imports it. It leaves out what the
-// build leaves out: fixtures and the test helpers in src/testing.
+// The last step of the package build: tsc compiles src/ to dist/, and this copies each stylesheet
+// in src/ to the same place in dist/, beside the built JS that imports it, inside the
+// perron.components cascade layer (styles/perron.css). It leaves out what the build leaves out:
+// fixtures and the test helpers in src/testing.
 // Usage: node scripts/copy-css.ts (from packages/perron)
-import { cpSync, mkdirSync, readdirSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -18,7 +19,15 @@ function shippedCss(src: string) {
     })
 }
 
+/**
+ * A component's stylesheet as it ships: in the perron.components layer, after the statement that
+ * orders it above perron.base, so the order holds whichever stylesheet a page loads first. The
+ * source stays unlayered, so Storybook and the gates read it as written.
+ */
+const layered = (css: string) =>
+  `@layer perron.base, perron.components;\n@layer perron.components {\n${css}}\n`
+
 for (const rel of shippedCss(join(pkg, 'src'))) {
   mkdirSync(dirname(join(pkg, 'dist', rel)), { recursive: true })
-  cpSync(join(pkg, 'src', rel), join(pkg, 'dist', rel))
+  writeFileSync(join(pkg, 'dist', rel), layered(readFileSync(join(pkg, 'src', rel), 'utf8')))
 }

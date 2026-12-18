@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  // The third part of the package build: tokens/generated/tokens.ts, outside src/, compiled on its
+  // own to dist/tokens.js and dist/tokens.d.ts for the @mylder/perron/tokens export.
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "tokens/generated",
+    "outDir": "dist",
+    "noEmitOnError": true,
+    "allowImportingTsExtensions": false,
+    "types": []
+  },
+  "files": ["tokens/generated/tokens.ts"],
+  "include": []
+}

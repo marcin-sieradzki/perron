@@ -1,5 +1,9 @@
-/* Everything Perron needs on a page: fonts, tokens and base rules. */
+/* Everything Perron needs on a page: fonts, tokens and base rules. Perron's rules sit in two
+   cascade layers, the page defaults in perron.base under the components in perron.components (each
+   built component stylesheet declares the same order), so any rule of the app's in no layer wins
+   over both. The tokens and the typography classes are in no layer. */
+@layer perron.base, perron.components;
 @import './fonts.css';
 @import '../tokens/generated/tokens.css';
 @import '../tokens/generated/typography.css';
-@import './base.css';
+@import './base.css' layer(perron.base);

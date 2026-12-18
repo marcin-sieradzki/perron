@@ -28,22 +28,43 @@ const GENERATED = `// Generated from packages/perron/components.json: change the
 // npm run registry. Its fixed lines live in scripts/lib/registry.ts.`
 
 /** The main barrel's hand-written exports, ahead of the components. */
-const HEAD = `// The entry point of @mylder/perron: PerronProvider, the owned-strings hook, the locale types and
-// every component past designing.
+const HEAD = `// The entry point of @mylder/perron: PerronProvider, its hooks and the locale types, the primitives
+// an app would otherwise copy (VisuallyHidden and tokenValue), and every component past designing.
 ${GENERATED}
-export { PerronProvider, useOwnedStrings } from './PerronProvider.tsx'
+export { PerronProvider, useLocale, useOwnedStrings } from './PerronProvider.tsx'
 export type { PerronProviderProps } from './PerronProvider.tsx'
-export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'`
+export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'
+export { VisuallyHidden } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export type { VisuallyHiddenProps } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export { tokenValue } from './internal/tokens.ts'`
 
 const reexports = (list: Entry[]) =>
   list.map((e) => `export * from './${folderOf(e.layer)}/${e.name}/${e.name}.tsx'\n`).join('')
 
-/** The package's `exports`, with `"."` and `"./patterns"` first and every other entry as it was. */
-function packageJson(text: string) {
+/** An export of one component, `./Button`, or of one pattern, `./patterns/DepartureRow`. */
+const ENTRY_EXPORT = /^\.\/(patterns\/)?[A-Z][A-Za-z0-9]*$/
+
+/**
+ * The package's `exports`: `"."` and `"./patterns"` first, every hand-written entry as it was, then
+ * one per built entry, `./<Name>` for a component and `./patterns/<Name>` for a pattern, so an app
+ * imports one component, and only its CSS, without a barrel.
+ */
+function packageJson(text: string, built: Entry[]) {
   const pkg = JSON.parse(text)
   const dist = (file: string) => ({ types: `./dist/${file}.d.ts`, default: `./dist/${file}.js` })
-  const rest = Object.entries(pkg.exports ?? {}).filter(([k]) => k !== '.' && k !== './patterns')
-  pkg.exports = { '.': dist('index'), './patterns': dist('patterns'), ...Object.fromEntries(rest) }
+  const rest = Object.entries(pkg.exports ?? {}).filter(
+    ([k]) => k !== '.' && k !== './patterns' && !ENTRY_EXPORT.test(k),
+  )
+  const entries = built.map((e) => [
+    e.layer === 'pattern' ? `./patterns/${e.name}` : `./${e.name}`,
+    dist(`${folderOf(e.layer)}/${e.name}/${e.name}`),
+  ])
+  pkg.exports = {
+    '.': dist('index'),
+    './patterns': dist('patterns'),
+    ...Object.fromEntries(rest),
+    ...Object.fromEntries(entries),
+  }
   return `${JSON.stringify(pkg, null, 2)}\n`
 }
 
@@ -96,7 +117,7 @@ export function buildRegistry(entries: Entry[], read: (rel: string) => string) {
     [`${PACKAGE}/src/patterns.ts`]: `// The @mylder/perron/patterns entry: every pattern past designing.\n${GENERATED}\n${
       patterns.length ? reexports(patterns) : 'export {}\n'
     }`,
-    [PACKAGE_JSON]: packageJson(read(PACKAGE_JSON)),
+    [PACKAGE_JSON]: packageJson(read(PACKAGE_JSON), built),
     [PREVIEW]: preview,
     [PAGES_TS]: fill(
       PAGES_TS,

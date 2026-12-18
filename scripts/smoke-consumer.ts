@@ -1,6 +1,6 @@
 // Installs Perron's packed tarballs in a scratch Vite app, the way an app would get them from npm,
-// and fails unless the app builds with perron.css, tokens.ts and PerronProvider and the MCP server
-// answers.
+// and fails unless the app builds with perron.css, the tokens module and PerronProvider and the MCP
+// server answers.
 // Usage: node scripts/smoke-consumer.ts [folder of .tgz files]
 // With no folder it packs both packages first. The release workflow passes the folder that
 // `changeset pack` wrote, so the tarballs it checks are the ones it publishes.
@@ -73,7 +73,7 @@ try {
   writeFileSync(
     join(app, 'main.ts'),
     `import '@mylder/perron/perron.css'
-import { theme } from '@mylder/perron/tokens.ts'
+import { theme } from '@mylder/perron/tokens'
 import { PerronProvider, useOwnedStrings } from '@mylder/perron'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
