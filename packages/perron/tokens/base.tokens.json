@@ -1172,6 +1172,14 @@
         "unit": "ms"
       },
       "$description": "Segment that sweeps along an indeterminate progress bar's track"
+    },
+    "skeleton-pulse": {
+      "$type": "duration",
+      "$value": {
+        "value": 1600,
+        "unit": "ms"
+      },
+      "$description": "Opacity pulse of a skeleton while its content loads"
     }
   },
   "easing": {

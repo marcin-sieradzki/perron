@@ -9,7 +9,7 @@ import { expect, within } from 'storybook/test'
 import { PerronProvider } from '../../PerronProvider.tsx'
 import { dictionaries, type Locale } from '../../locale/index.ts'
 import { expectOwnedStrings } from '../../testing/owned-strings.ts'
-import { colour, expectNoFocus, rendered } from '../../testing/stories.ts'
+import { colour, expectNoFocus, reducedMotionRules, rendered } from '../../testing/stories.ts'
 import { Progress } from './Progress.tsx'
 
 const meta = {
@@ -41,23 +41,6 @@ function partsIn(canvas: HTMLElement) {
     value: root.querySelector<HTMLElement>('.pn-Progress-value')!,
     indicator: root.querySelector<HTMLElement>('.pn-Progress-indicator')!,
   }
-}
-
-/**
- * The style rules inside `@media (prefers-reduced-motion: reduce)` blocks of the loaded
- * stylesheets whose selector is `selector`.
- */
-function reducedMotionRules(selector: string) {
-  const found: CSSStyleRule[] = []
-  for (const sheet of document.styleSheets)
-    for (const rule of sheet.cssRules)
-      if (
-        rule instanceof CSSMediaRule &&
-        rule.conditionText.includes('prefers-reduced-motion: reduce')
-      )
-        for (const inner of rule.cssRules)
-          if (inner instanceof CSSStyleRule && inner.selectorText === selector) found.push(inner)
-  return found
 }
 
 /**

@@ -45,6 +45,7 @@ import {
   Separator,
   SeverityLabel,
   Sheet,
+  Skeleton,
   Slider,
   Stat,
   StationIcon,
@@ -66,6 +67,7 @@ import {
   VehicleDot,
   VehicleDotLabel,
   VehicleDotLegend,
+  VisuallyHidden,
   type StationIconProps,
   type VehicleDotProps,
 } from '@mylder/perron'
@@ -423,6 +425,25 @@ export const componentPreviews: Previews = {
     ),
   }),
   Progress: drawn(Progress, { label: 'Exporting the report', value: 9, max: 20 }),
+  // a detail header while it loads, as the InText story draws it: the region is busy and says
+  // "Loading" once, and each Skeleton is hidden from the ear (DD-1)
+  Skeleton: framed((props) => (
+    <span aria-busy="true" className="preview-stack">
+      <VisuallyHidden role="status" aria-live="polite">
+        {en.loading}
+      </VisuallyHidden>
+      <span className="preview-row perron-typography-heading-md" style={{ display: 'flex' }}>
+        <Skeleton variant="circular" />
+        <Skeleton variant="text" style={{ flex: 1 }} {...props} />
+      </span>
+      <span className="perron-typography-body-sm">
+        <Skeleton variant="text" />
+      </span>
+      <span className="perron-typography-body-sm">
+        <Skeleton variant="text" style={{ inlineSize: '60%' }} />
+      </span>
+    </span>
+  )),
   // a toast floats in the layout's region, so it previews as an overlay does: its trigger, closed
   Toast: (props) => <ToastPreview {...props} />,
 

@@ -1,0 +1,57 @@
+# Written by npm run factory; never by hand.
+component: Skeleton
+layer: component
+deferred:
+  at: 2026-12-18T18:37:32.868Z
+stages:
+  brief:
+    status: done
+    started: 2026-12-18T18:41:09.404Z
+    ended: 2026-12-18T18:42:02.731Z
+  build:
+    runs: 3
+    status: done
+    started: 2026-12-18T19:11:18.506Z
+    begun: eab7c512749c5fe8b7995c96aa10deee5a7c90f5cc36c54b03964904c018058e
+    spec: eab7c512749c5fe8b7995c96aa10deee5a7c90f5cc36c54b03964904c018058e
+    ended: 2026-12-18T19:16:28.199Z
+  review:
+    rounds: 3
+    sentBack: 2
+    reviewed: 000c93dbce9dba886a8d934497d053d8d080e1cc
+    findings:
+      p1: 0
+      p2: 0
+      p3: 4
+    status: done
+    started: 2026-12-18T19:16:33.246Z
+    ended: 2026-12-18T19:19:28.470Z
+  docs:
+    status: done
+    started: 2026-12-18T19:19:32.075Z
+    ended: 2026-12-18T19:28:12.159Z
+notes:
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: "No ROADMAP line names Skeleton: it joined the registry under Feedback with no design and no prototype reachable, so its whole look rests on this spec's recommendations."
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: DataStatePanel's spec rejects skeletons because they draw rows the data may not have; this spec keeps that for whole data views and narrows Skeleton to one piece of content whose shape is known before its data. The maintainer should confirm Skeleton belongs in the brand on those terms.
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: No duration.* token gives a skeleton loop; the pulse needs a new token, duration.skeleton-pulse, through the design-tokens skill.
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    questions: '1. variant text|rounded|circular, text default, no rectangular: yes. 2. omit children: yes. 3. no width/height/animation props: yes. 4. fill color.surface.inset: yes. 5. text line scaleY(0.6): yes. 6. rounded radius.md default: yes. 7. pulse 1 to 0.5 over new duration.skeleton-pulse 1600ms, easing.standard, stopped under reduced motion: yes. 8. forced colours GrayText outline border.width.025: yes. 9. always aria-hidden, caller sets aria-busy and one polite status: yes.'
+  - stage: build
+    at: 2026-12-18T18:52:37.702Z
+    direction: 'Light theme: color.surface.inset measures only 1.13:1 on color.surface.default (1.17:1 on raised), so a Skeleton on the page surface is very faint; dark is 1.37:1 and 1.2:1. A stronger fill would be a token decision.'
+  - stage: build
+    at: 2026-12-18T18:52:37.702Z
+    direction: The build moved Progress's story helper reducedMotionRules into packages/perron/src/testing/stories.ts and added it to the contract's Shared helpers table.
+  - stage: build
+    at: 2026-12-18T19:06:47.556Z
+    direction: easing.standard resolves to cubic-bezier(0.25, 0.1, 0.25, 1), the same curve as the CSS default ease, so no computed-style test can tell a component that reads it from one that sets no easing; a family test of easing must read the rule's declared value.
+  - stage: docs
+    at: 2026-12-18T19:28:12.159Z
+    direction: Making a component stable also needs a website preview card (website/previews/previews.test.ts goes red without one) and a regenerated packages/perron/data/components.json; the component-docs skill names neither, so the docs run wrote website/previews/components.tsx itself.

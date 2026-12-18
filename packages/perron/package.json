@@ -107,6 +107,10 @@
       "types": "./dist/components/Progress/Progress.d.ts",
       "default": "./dist/components/Progress/Progress.js"
     },
+    "./Skeleton": {
+      "types": "./dist/components/Skeleton/Skeleton.d.ts",
+      "default": "./dist/components/Skeleton/Skeleton.js"
+    },
     "./Toast": {
       "types": "./dist/components/Toast/Toast.d.ts",
       "default": "./dist/components/Toast/Toast.js"

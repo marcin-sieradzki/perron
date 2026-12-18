@@ -1,0 +1,59 @@
+/* Skeleton: one filled shape in the place of content still loading (docs/components/skeleton.md).
+   It holds no text and sets no typography role, so it needs no long-word rule; it inherits the
+   role around it only to read 1lh (CR-2). */
+.pn-Skeleton {
+  display: block;
+  margin: 0;
+  background-color: var(--perron-color-surface-inset);
+  /* the one loop: a slow pulse that says "not yet" (CR-5, CR-8) */
+  animation: pn-Skeleton-pulse var(--perron-duration-skeleton-pulse) var(--perron-easing-standard)
+    infinite;
+}
+
+/* a line of the text around it, scaled about its centre so the line keeps its height (CR-2) */
+.pn-Skeleton[data-variant='text'] {
+  inline-size: 100%;
+  block-size: 1lh;
+  transform: scaleY(0.6);
+  border-radius: var(--perron-radius-xs);
+}
+
+/* a box the caller sizes, never collapsed to nothing (CR-7) */
+.pn-Skeleton[data-variant='rounded'] {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 1lh;
+  border-radius: var(--perron-radius-md);
+}
+
+/* a round mark one line of the text around it across, round at any size it is given */
+.pn-Skeleton[data-variant='circular'] {
+  inline-size: 1lh;
+  aspect-ratio: 1;
+  border-radius: var(--perron-radius-full);
+}
+
+@keyframes pn-Skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* CR-5: the pulse stops when the system asks for less motion, and the shape rests at full opacity */
+@media (prefers-reduced-motion: reduce) {
+  .pn-Skeleton {
+    animation: none;
+  }
+}
+
+/* CR-9: forced colours drop the fill, so an outline keeps the shape */
+@media (forced-colors: active) {
+  .pn-Skeleton {
+    outline: var(--perron-border-width-025) solid GrayText;
+  }
+}

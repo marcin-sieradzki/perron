@@ -2467,6 +2467,122 @@
     "docs": "https://marcin-sieradzki.github.io/perron/components/progress/"
   },
   {
+    "name": "Skeleton",
+    "layer": "component",
+    "category": "Feedback",
+    "status": "stable",
+    "summary": "A quiet shape that holds the place of content still loading, such as a stop's name or a stat's figure, drawn where that content will appear and in its size, so the screen keeps its layout when the content arrives.",
+    "import": "import { Skeleton } from '@mylder/perron'",
+    "whenToUse": "Use Skeleton in place of one piece of content whose place and size are known before its data arrives, such as a stop's name in a detail header or a stat's figure, so the layout holds while it loads.",
+    "alternatives": [
+      {
+        "name": "DataStatePanel",
+        "when": "A whole data view loads, such as a vehicle table, and how many rows it will have is not known: its \"Loading\" message takes its place"
+      },
+      {
+        "name": "Progress",
+        "when": "The person waits on a task that ends, such as an export, and should hear that it is under way or how far it has got"
+      },
+      {
+        "name": "EmptyState",
+        "when": "The data has arrived and there is nothing to show"
+      }
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "type": "'text' | 'rounded' | 'circular'",
+        "optional": true,
+        "default": "'text'",
+        "description": "The shape it holds the place of: `'text'` a line of the text around it, `'rounded'` a box such as a badge, a chart or a card, `'circular'` a round mark such as a vehicle dot or an icon"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "optional": true,
+        "description": "Joined after `pn-Skeleton` on the root. Sizes it, with the tokens, where its variant's size does not fit"
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "optional": true,
+        "description": "Reaches the root"
+      },
+      {
+        "name": "ref",
+        "type": "Ref<HTMLElement>",
+        "optional": true,
+        "description": "Reaches the root element, whichever element `render` makes it"
+      },
+      {
+        "name": "render",
+        "type": "Base UI's `render`",
+        "optional": true,
+        "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render."
+      }
+    ],
+    "rules": [
+      {
+        "id": "DD-1",
+        "level": "must",
+        "do": "Mark the region the Skeletons fill `aria-busy=\"true\"` and say \"Loading\" once, in a polite status, until the content arrives",
+        "dont": "Leave the loading to the Skeletons alone: they are hidden from screen readers, so the ear hears nothing, or the content's old text read as fresh",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-2",
+        "level": "must",
+        "do": "Draw only the shapes the content certainly has, such as one name and one figure in a header whose layout is fixed",
+        "dont": "Draw rows, figures or badges the data may not have, such as five departure rows before the timetable says how many come: the screen claims more than it knows",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-3",
+        "level": "must",
+        "do": "Use [Progress](progress.md) for a task the person waits on, such as an export, which announces that it is under way",
+        "dont": "Use a Skeleton for a task's progress: it says nothing to the ear and nothing of how far the task has got",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-4",
+        "level": "should",
+        "do": "Use [DataStatePanel](../patterns/data-state-panel.md) for a whole data view, such as a vehicle table, whose length is not known",
+        "dont": "Fill a whole list or table with Skeletons: the calm \"Loading\" message is the brand's way for a view",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-5",
+        "level": "should",
+        "do": "Size the Skeleton as the content it stands for, through the Text role around it or `className` with the tokens, so nothing moves when the content arrives",
+        "dont": "Give it a size the content won't have, so the layout jumps when it arrives",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-6",
+        "level": "should",
+        "do": "Place it on `color.surface.default`, `color.surface.raised` or glass",
+        "dont": "Place it on `color.surface.inset`, its own fill, where it vanishes",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-7",
+        "level": "must",
+        "do": "Leave the Skeleton empty and inert, and put any control the person needs outside it",
+        "dont": "Give it a click handler or `tabIndex`: it is hidden from screen readers, so a control on it has no name and can't be reached",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-8",
+        "level": "must",
+        "do": "Leave it empty and let the content replace it when it arrives",
+        "dont": "Put text or elements inside it as `children`: the type leaves them out, and words hidden in a placeholder say what the data has not given",
+        "checkedBy": "types"
+      }
+    ],
+    "agentNotes": [],
+    "docs": "https://marcin-sieradzki.github.io/perron/components/skeleton/"
+  },
+  {
     "name": "Toast",
     "layer": "component",
     "category": "Feedback",
