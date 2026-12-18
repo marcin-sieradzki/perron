@@ -14,7 +14,7 @@ import {
   nearestNames,
   type ComponentRecord,
 } from './components.ts'
-import { searchDocs, type DocPage } from './docs.ts'
+import { findUnit, readUnit, searchDocs, unitsOf, type DocHit, type DocPage } from './docs.ts'
 import { getReference, LIBRARIES, type Library } from './reference.ts'
 import { packageDir } from './resolve.ts'
 import { componentSchema, listedComponentSchema, page, tokenSchema } from './schemas.ts'
@@ -54,6 +54,18 @@ function lines(items: unknown[], total: number, offset: number, next: number | u
   return next === undefined
     ? body
     : `${body}\n${JSON.stringify({ shown: `${offset + 1}-${offset + items.length}`, total, nextOffset: next })}`
+}
+
+/** A hit as an agent reads it: where it is from, its text, and how to read the rest of it. */
+function showHit(hit: DocHit) {
+  const notes = [
+    hit.cut &&
+      `Cut at ${hit.cut.at} of ${hit.cut.length} characters: read on with search_docs({ section: "${hit.id}", offset: ${hit.cut.at} }).`,
+    hit.part &&
+      `Part ${hit.part.n} of ${hit.part.of} of ${hit.heading}; the others are sections "${hit.id.replace(/~\d+$/, '')}~1" to "~${hit.part.of}".`,
+    !hit.cut && !hit.part && `Section "${hit.id}".`,
+  ].filter(Boolean)
+  return `From ${hit.page} (${hit.path}):\n\n${hit.text}\n\n(${notes.join(' ')})`
 }
 
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
@@ -140,9 +152,12 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'Search Perron docs',
       description:
-        "Search Perron's foundation pages (colour, type, space, icons, motion, data states, the map…), content design (the words Mylder shows), the glossary, and the component contract and spec template. Returns the best matching sections in full.",
+        "Search Perron's foundation pages (colour, type, space, icons, motion, data states, the map…), content design (the words Mylder shows), the glossary, the component contract and spec template, and the component and pattern specs. Returns the best matching sections, best first, each at most 4,000 characters; a longer section comes in parts. Each hit ends with the `section` id that reads the rest of it.",
       inputSchema: {
-        query: z.string().describe('What to look for, such as `reduced motion` or `delay wording`'),
+        query: z
+          .string()
+          .optional()
+          .describe('What to look for, such as `reduced motion` or `delay wording`'),
         limit: z
           .number()
           .int()
@@ -150,14 +165,50 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .max(10)
           .optional()
           .describe('Sections to return, 3 by default'),
+        section: z
+          .string()
+          .optional()
+          .describe(
+            'Instead of a query, read one section by the id a hit gave, such as `docs/foundations/motion.md#reduced-motion`',
+          ),
+        offset: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe('With `section`: the character to read on from, which a cut hit names'),
         dir: dirInput,
       },
       annotations: { readOnlyHint: true },
     },
-    ({ query, limit, dir }) => {
-      const hits = searchDocs(data<DocPage[]>('docs', dir ?? cwd), query, limit)
+    ({ query, limit, section, offset, dir }) => {
+      const pages = data<DocPage[]>('docs', dir ?? cwd)
+      if (section) {
+        const unit = findUnit(pages, section)
+        if (!unit) {
+          const page = section.split('#')[0]
+          const onPage = pages.find((p) => p.path === page)
+          return error(
+            onPage
+              ? `No section of ${page} has the id "${section}". Its sections: ${unitsOf(onPage)
+                  .map((u) => u.id)
+                  .join(', ')}.`
+              : `No page is at "${page}". Search with \`query\` to find a section's id.`,
+          )
+        }
+        if ((offset ?? 0) >= unit.text.length)
+          return error(
+            `Section "${section}" is ${unit.text.length} characters long; offset ${offset} is past its end.`,
+          )
+        return text(showHit(readUnit(unit, offset ?? 0)))
+      }
+      if (!query?.trim()) return error('Give a `query` to search, or a `section` id to read.')
+      const { hits, more } = searchDocs(pages, query, limit)
       if (!hits.length) return error(`No section matches "${query}".`)
-      return text(hits.map((h) => `From ${h.page} (${h.path}):\n\n${h.text}`).join('\n\n---\n\n'))
+      const tail = more.length
+        ? `\n\n---\n\nMore matches, left out to keep this answer short:\n${more.map((u) => `- ${u.heading}: section "${u.id}"`).join('\n')}`
+        : ''
+      return text(hits.map(showHit).join('\n\n---\n\n') + tail)
     },
   )
 

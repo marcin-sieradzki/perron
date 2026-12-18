@@ -1,6 +1,6 @@
 // list_components and get_component: Perron's components and patterns from the data
 // @mylder/perron ships, found by words, layer and category, or by name.
-import { wordsOf } from './docs.ts'
+import { stem, wordsOf } from './docs.ts'
 
 // A copy across the package boundary: scripts/lib/data.ts in the repo builds this shape.
 /** A component or pattern as the data holds it: what get_component answers. */
@@ -42,9 +42,6 @@ export const listed = (r: ComponentRecord) => ({
   ...(r.replacedBy && { replacedBy: r.replacedBy }),
   summary: r.summary,
 })
-
-/** A word as it is compared: `settings` and `setting` are one word. */
-const stem = (w: string) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)
 
 /** `LinkButton` → `link button`, so a query for "button" finds it. */
 const spaced = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
