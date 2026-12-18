@@ -17,6 +17,7 @@ import {
 import { findUnit, readUnit, searchDocs, unitsOf, type DocHit, type DocPage } from './docs.ts'
 import { getReference, LIBRARIES, type Library } from './reference.ts'
 import { packageDir } from './resolve.ts'
+import { AUDIT_CHARS, auditCode, auditSchema, LANGUAGES, type Audit } from './audit.ts'
 import { componentSchema, listedComponentSchema, page, tokenSchema } from './schemas.ts'
 import { listTokens, partialTokens, type TokenEntry } from './tokens.ts'
 
@@ -45,6 +46,29 @@ const dirInput = z
 const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   .version as string
 
+/** A rule's words ending in a full stop, as one of two in a line. */
+const sentence = (t: string) => (/[.!?)]$/.test(t) ? t : `${t}.`)
+
+/** An audit as an agent reads it: findings first, then the checks left to it. */
+function showAudit(audit: Audit, language: string) {
+  const found = audit.findings.map(
+    (f) => `${f.line ? `${f.line}:${f.column} ` : ''}${f.severity} ${f.rule}: ${f.message}`,
+  )
+  const checks = audit.checklist.map(
+    (c) => `- [ ] ${c.id} (${c.level}). Do: ${sentence(c.do)} Don't: ${sentence(c.dont)}`,
+  )
+  const head =
+    language === 'css'
+      ? `${audit.findings.length ? `${audit.findings.length} findings` : 'No findings'} against Perron's token rules.`
+      : `Uses ${audit.entries.join(', ') || 'no Perron component or pattern'}. ${audit.findings.length ? `${audit.findings.length} findings` : 'No findings'}; ${audit.checklist.length} rules only a reader can check.`
+  return [
+    head,
+    ...(found.length ? ['', ...found] : []),
+    ...(checks.length ? ['', 'Read the code against each:', ...checks] : []),
+    ...audit.notes.map((n) => `\nNote: ${n}`),
+  ].join('\n')
+}
+
 /**
  * Items as JSON lines, and, when more matched than are shown, a last line that says how many and
  * where the next page starts.
@@ -66,6 +90,7 @@ export const INSTRUCTIONS = `Perron is Mylder's design system: design tokens, co
 - One you can't name yet: list_components with what it should do, such as "turn a setting on or off", then get_component.
 - A colour, space, size, radius, duration or type style: list_tokens with words or a type. Use the CSS custom property it gives, never a raw value.
 - How something should look, move, read or behave (foundations, content design, the glossary, the component contract, a spec): search_docs.
+- Code you wrote or were given to review: audit_code, for CSS against the token rules, deprecated imports, and the rules of each Perron entry it uses to check by reading.
 - A Base UI or MUI API: get_reference, which reads the version installed in the project, before any hosted docs, which describe the latest release.
 
 A list that is cut ends with a line giving nextOffset: pass it as offset for the rest.
@@ -308,6 +333,35 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
         )
       const answer = format === 'concise' ? concise(record) : record
       return { ...text(JSON.stringify(answer)), structuredContent: { component: answer } }
+    },
+  )
+
+  server.registerTool(
+    'audit_code',
+    {
+      title: 'Audit code against Perron',
+      description:
+        "Check one file's code against Perron's rules before you hand it over. CSS goes through the stylelint config @mylder/perron ships: raw colours, lengths, durations and fonts where a --perron-* token belongs, and token rules such as no fallback in var(). TSX and JSX are read for the Perron components and patterns they import: a deprecated one is a finding, with what replaces it, and the rules of each that only a reader can check come back as a checklist, ids such as `Button/DD-4`, to read the code against. Pass the code itself, at most 200,000 characters.",
+      inputSchema: {
+        code: z.string().describe("The file's code"),
+        language: z
+          .enum(LANGUAGES)
+          .describe(
+            '`css` for a stylesheet or CSS module; `tsx`, `jsx`, `ts` or `js` for a script',
+          ),
+        dir: dirInput,
+      },
+      outputSchema: auditSchema,
+      annotations: { readOnlyHint: true },
+    },
+    async ({ code, language, dir }) => {
+      if (code.length > AUDIT_CHARS)
+        return error(
+          `The code is ${code.length} characters; audit_code takes at most ${AUDIT_CHARS}, one file. Audit it in parts.`,
+        )
+      const records = data<ComponentRecord[]>('components', dir ?? cwd)
+      const audit = await auditCode(code, language, records, dir ?? cwd)
+      return { ...text(showAudit(audit, language)), structuredContent: { ...audit } }
     },
   )
 

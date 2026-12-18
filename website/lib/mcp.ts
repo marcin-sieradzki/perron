@@ -26,6 +26,7 @@ export const EXAMPLES: Record<string, Record<string, unknown>> = {
   list_components: { query: 'setting', category: 'Inputs' },
   get_component: { name: 'Button' },
   get_reference: { library: 'base-ui', component: 'Select', part: 'Positioner' },
+  audit_code: { language: 'css', code: '.card {\n  padding: 12px;\n  color: #333;\n}' },
 }
 
 /** A JSON Schema, as far as the page reads one. */

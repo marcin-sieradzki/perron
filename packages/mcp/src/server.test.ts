@@ -58,7 +58,7 @@ describe('the Perron MCP server', () => {
 
   it('names in its instructions only tools it has, and every one of them', async () => {
     const { tools } = await (await connect()).listTools()
-    const named = new Set(INSTRUCTIONS.match(/\b(?:list|search|get)_[a-z_]+/g))
+    const named = new Set(INSTRUCTIONS.match(/\b(?:list|search|get|audit)_[a-z_]+/g))
     expect([...named].sort()).toEqual(tools.map((t) => t.name).sort())
   })
 
@@ -66,7 +66,9 @@ describe('the Perron MCP server', () => {
     const { tools } = await (await connect()).listTools()
     const names = new Set(tools.map((t) => t.name))
     const mentioned = agentDocs().flatMap((f) =>
-      [...readFileSync(f, 'utf8').matchAll(/`((?:list|search|get)_[a-z_]+)/g)].map((m) => m[1]),
+      [...readFileSync(f, 'utf8').matchAll(/`((?:list|search|get|audit)_[a-z_]+)/g)].map(
+        (m) => m[1],
+      ),
     )
     expect(mentioned.length).toBeGreaterThan(0)
     expect(mentioned.filter((n) => !names.has(n))).toEqual([])
@@ -394,6 +396,79 @@ describe('the Perron MCP server', () => {
     expect((await call('list_tokens', { query: 'worktree-only' })).isError).toBe(true)
     const { text } = await call('list_tokens', { query: 'worktree-only', dir })
     expect(JSON.parse(text).name).toBe('size.worktree-only')
+  })
+
+  it('finds raw values in CSS with the stylelint config Perron ships', async () => {
+    const code = '.card {\n  padding: 12px;\n  color: #333;\n  gap: var(--perron-space-100);\n}'
+    const { text, structured } = await call('audit_code', { code, language: 'css' })
+    expect(text).toMatch(/^2 findings against Perron's token rules\./)
+    expect(structured?.findings).toHaveLength(2)
+    expect(structured?.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ rule: 'unit-disallowed-list', line: 2 }),
+        expect.objectContaining({ rule: 'color-no-hex', line: 3, column: 10 }),
+      ]),
+    )
+  })
+
+  it('passes CSS that reads tokens', async () => {
+    const code =
+      '.card { padding: var(--perron-space-300); color: var(--perron-color-text-primary); }'
+    expect((await call('audit_code', { code, language: 'css' })).structured?.findings).toEqual([])
+  })
+
+  it('lists the review rules of the entries a script imports, each named by its entry', async () => {
+    const code = [
+      "import { Button, Select as Picker, type SelectItem } from '@mylder/perron'",
+      "import { DepartureRow } from '@mylder/perron/patterns'",
+      "import type { Tag } from '@mylder/perron'",
+    ].join('\n')
+    const { structured } = await call('audit_code', { code, language: 'tsx' })
+    expect(structured?.entries).toEqual(['Button', 'Select', 'DepartureRow'])
+    const checks = structured?.checklist as { id: string; level: string }[]
+    expect(checks).toContainEqual(expect.objectContaining({ id: 'Button/DD-4', level: 'should' }))
+    // a rule the compiler checks is not the reader's
+    expect(checks.map((c) => c.id)).not.toContain('Button/DD-5')
+    expect(checks.findIndex((c) => c.level === 'should')).toBeGreaterThan(
+      checks.findLastIndex((c) => c.level === 'must'),
+    )
+  })
+
+  it('finds a deprecated entry, with what replaces it', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'perron-mcp-'))
+    const data = join(dir, 'node_modules/@mylder/perron/data')
+    mkdirSync(data, { recursive: true })
+    writeFileSync(join(dir, 'node_modules/@mylder/perron/package.json'), '{}')
+    const own = JSON.parse(readFileSync(join(root, 'packages/perron/data/components.json'), 'utf8'))
+    const chip = {
+      ...own.find((c: { name: string }) => c.name === 'Tag'),
+      name: 'Chip',
+      status: 'deprecated',
+      replacedBy: 'Tag',
+    }
+    writeFileSync(join(data, 'components.json'), JSON.stringify([...own, chip]))
+    const code = "const a = 1\nimport { Chip } from '@mylder/perron'"
+    const { structured } = await call('audit_code', { code, language: 'tsx', dir })
+    expect(structured?.findings).toEqual([
+      {
+        rule: 'perron/deprecated',
+        severity: 'error',
+        message: 'Chip is deprecated: use Tag.',
+        line: 2,
+        column: 1,
+      },
+    ])
+  })
+
+  it('says when a namespace import hides the entries used', async () => {
+    const code = "import * as Perron from '@mylder/perron'"
+    const { text } = await call('audit_code', { code, language: 'tsx' })
+    expect(text).toMatch(/Note: `import \* as Perron/)
+  })
+
+  it('refuses more code than one file', async () => {
+    const code = 'a'.repeat(200_001)
+    expect(await call('audit_code', { code, language: 'css' })).toMatchObject({ isError: true })
   })
 
   it('says to install a library it cannot find', async () => {
