@@ -1,0 +1,10 @@
+# Written by npm run factory; never by hand.
+component: Icon
+layer: component
+deferred:
+  at: 2026-12-18T17:20:02.438Z
+stages:
+  brief:
+    status: done
+    started: 2026-12-18T17:20:04.157Z
+    ended: 2026-12-18T17:20:54.151Z

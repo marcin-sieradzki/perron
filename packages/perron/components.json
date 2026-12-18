@@ -198,6 +198,15 @@
     "dependsOn": []
   },
   {
+    "name": "Icon",
+    "layer": "component",
+    "category": "Display",
+    "status": "designing",
+    "baseUiParts": [],
+    "penpotPath": "Components/Icon",
+    "dependsOn": []
+  },
+  {
     "name": "SegmentedControl",
     "layer": "component",
     "category": "Inputs",
