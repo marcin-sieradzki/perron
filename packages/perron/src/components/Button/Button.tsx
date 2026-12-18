@@ -3,6 +3,7 @@
 // action of a screen, in the brand yellow, or, given `selected`, turns one thing on and off, with
 // `aria-pressed`. The spec is docs/components/button.md.
 import { Button as BaseButton } from '@base-ui/react/button'
+import { useState } from 'react'
 import type { CSSProperties, ReactNode, Ref } from 'react'
 import './Button.css'
 
@@ -12,6 +13,21 @@ import './Button.css'
  */
 const rendersSomething = (node: ReactNode) =>
   node != null && typeof node !== 'boolean' && node !== ''
+
+/**
+ * What `onSelectedChange` gets as its last argument, as Base UI's Toggle gives its own: the reason,
+ * the press's native event, and `cancel()`, which keeps an uncontrolled button as it was.
+ */
+export interface ButtonSelectedChangeDetails {
+  /** Why the state asks to change: `'none'`, as Base UI's Toggle says for a press. */
+  reason: 'none'
+  /** The press's native event. */
+  event: globalThis.MouseEvent
+  /** Keeps the state as it was, for a button that keeps it itself. */
+  cancel: () => void
+  /** Whether `cancel()` was called. */
+  readonly isCanceled: boolean
+}
 
 export interface ButtonProps extends Omit<
   BaseButton.Props,
@@ -48,11 +64,28 @@ export interface ButtonProps extends Omit<
    */
   fullWidth?: boolean
   /**
-   * Whether the button, a toggle such as "Follow", is on: `true` or `false` sets `aria-pressed`
-   * and draws the button on or off, and `true` sets `data-selected`. Left out, the button is no
-   * toggle and has no `aria-pressed`. The caller keeps the state and flips it in `onClick`.
+   * Whether the button, a toggle such as "Follow", is on, when the caller controls it: `true` or
+   * `false` sets `aria-pressed` and draws the button on or off, and `true` sets `data-selected`.
+   * Left out, with `defaultSelected` left out too, the button is no toggle and has no
+   * `aria-pressed`.
    */
   selected?: boolean
+  /**
+   * Whether the toggle is on at first, when Button keeps the state itself: given, the button is a
+   * toggle that a press turns on and off. Left out, with `selected` left out too, it is no toggle.
+   */
+  defaultSelected?: boolean
+  /**
+   * Called when a press, by click, Enter or Space, asks a toggle to turn on or off, with the new
+   * state as `selected`; `details.reason` is `'none'`, and `details.cancel()` keeps an
+   * uncontrolled button as it was. `event` is `details.event`. Called only for a toggle, one given
+   * `selected` or `defaultSelected`.
+   */
+  onSelectedChange?: (
+    event: globalThis.MouseEvent,
+    selected: boolean,
+    details: ButtonSelectedChangeDetails,
+  ) => void
   /**
    * An icon before the label, in reading order, so it moves to the right in right-to-left text.
    * Hidden from screen readers: the label names the button.
@@ -84,6 +117,9 @@ export function Button({
   disabled = false,
   fullWidth = false,
   selected,
+  defaultSelected,
+  onSelectedChange,
+  onClick,
   startIcon,
   endIcon,
   children,
@@ -92,6 +128,27 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
+  // CR-15: the state a toggle keeps itself, read only while `selected` is left out
+  const [kept, setKept] = useState(defaultSelected ?? false)
+  const toggle = selected !== undefined || defaultSelected !== undefined
+  const on = toggle ? (selected ?? kept) : undefined
+  const handleClick: NonNullable<BaseButton.Props['onClick']> = (event) => {
+    onClick?.(event)
+    if (!toggle) return
+    let isCanceled = false
+    const details: ButtonSelectedChangeDetails = {
+      reason: 'none',
+      event: event.nativeEvent,
+      cancel: () => {
+        isCanceled = true
+      },
+      get isCanceled() {
+        return isCanceled
+      },
+    }
+    onSelectedChange?.(event.nativeEvent, !on, details)
+    if (!isCanceled && selected === undefined) setKept(!on)
+  }
   return (
     <BaseButton
       {...rest}
@@ -103,10 +160,12 @@ export function Button({
       data-color={color}
       data-size={size}
       data-full-width={fullWidth ? '' : undefined}
-      // CR-15: a toggle only when `selected` is given, so a plain button has no aria-pressed of
-      // its own, and a caller's `aria-pressed`, spread with the rest, still reaches the root
-      {...(selected !== undefined && { 'aria-pressed': selected })}
-      data-selected={selected ? '' : undefined}
+      onClick={handleClick}
+      // CR-15: a toggle only when `selected` or `defaultSelected` is given, so a plain button has
+      // no aria-pressed of its own, and a caller's `aria-pressed`, spread with the rest, still
+      // reaches the root
+      {...(on !== undefined && { 'aria-pressed': on })}
+      data-selected={on ? '' : undefined}
     >
       {rendersSomething(startIcon) && (
         <span className="pn-Button-startIcon" aria-hidden="true">

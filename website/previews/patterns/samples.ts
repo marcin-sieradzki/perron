@@ -71,7 +71,7 @@ export const STOG_TRIP = {
 
 /** The content-design page's own disruption: a signal fault on the F line. */
 export const DISRUPTION = {
-  severity: 'delay',
+  kind: 'delay',
   lines: [{ line: 'f', name: 'F' }] satisfies DisruptionCardLine[],
   title: 'Signal fault at Danshøj',
   children: 'Trains between Flintholm and Ny Ellebjerg run slower than planned.',

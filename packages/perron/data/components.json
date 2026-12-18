@@ -81,7 +81,19 @@
         "name": "selected",
         "type": "boolean",
         "optional": true,
-        "description": "Whether the button, a toggle such as \"Follow\", is on: `true` or `false` sets `aria-pressed` and draws the button on or off, and `true` sets `data-selected`. Left out, the button is no toggle and has no `aria-pressed`. The caller keeps the state and flips it in `onClick`."
+        "description": "Whether the button, a toggle such as \"Follow\", is on, when the caller controls it: `true` or `false` sets `aria-pressed` and draws the button on or off, and `true` sets `data-selected`. Left out, with `defaultSelected` left out too, the button is no toggle and has no `aria-pressed`."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "optional": true,
+        "description": "Whether the toggle is on at first, when Button keeps the state itself: given, the button is a toggle that a press turns on and off. Left out, with `selected` left out too, it is no toggle."
+      },
+      {
+        "name": "onSelectedChange",
+        "type": "(event: MouseEvent, selected: boolean, details: ButtonSelectedChangeDetails) => void",
+        "optional": true,
+        "description": "Called when a press, by click, Enter or Space, asks a toggle to turn on or off, with the new state as `selected`; `details.reason` is `'none'`, and `details.cancel()` keeps an uncontrolled button as it was. `event` is `details.event`. Called only for a toggle, one given `selected` or `defaultSelected`."
       },
       {
         "name": "startIcon",
@@ -200,7 +212,7 @@
       {
         "id": "DD-9",
         "level": "must",
-        "do": "Give a toggle `selected`, `true` or `false`, and flip it in `onClick`; leave it out on every button that isn't one",
+        "do": "Give a toggle `selected`, `true` or `false`, and set it from `onSelectedChange`, or `defaultSelected` alone; leave both out on every button that isn't one",
         "dont": "Set `selected={false}` on a plain button: it makes the button a toggle that is off, and a screen reader says \"not pressed\"",
         "checkedBy": "review"
       },
@@ -4413,9 +4425,9 @@
       },
       {
         "name": "onItemSelect",
-        "type": "(event: React.MouseEvent<HTMLDivElement>, item: SearchFieldItem) => void",
+        "type": "(event: React.MouseEvent<HTMLDivElement>, item: SearchFieldItem, details: SearchFieldItemSelectDetails) => void",
         "optional": true,
-        "description": "Called when the person chooses a suggestion, with a press or with Enter on the highlighted row, with the item itself."
+        "description": "Called when the person chooses a suggestion, with a press or with Enter on the highlighted row, with the row's click, the item itself and the details. Enter clicks the highlighted row, so the first argument is a click either way; `details.event` is the native event that chose the item, the click or the Enter key's `keydown`."
       },
       {
         "name": "ref",
@@ -6870,9 +6882,9 @@
       },
       {
         "name": "onPausedChange",
-        "type": "(event: React.MouseEvent<HTMLButtonElement>, paused: boolean) => void",
+        "type": "(event: React.MouseEvent<HTMLButtonElement>, paused: boolean, details: MapControlsChangeDetails) => void",
         "optional": true,
-        "description": "Called when the pause button is pressed, by click, Enter or Space, with the click event and the state the press asks for: `true` while the map moves, `false` while it is paused. Given, it adds the pause button after the centre button; the screen stops or starts the map's motion and passes the new `paused`."
+        "description": "Called when the pause button is pressed, by click, Enter or Space, with the click event, the state the press asks for, `true` while the map moves and `false` while it is paused, and the details, whose `event` is the click's native event. Given, it adds the pause button after the centre button; the screen stops or starts the map's motion and passes the new `paused`."
       },
       {
         "name": "tilted",
@@ -6883,9 +6895,9 @@
       },
       {
         "name": "onTiltedChange",
-        "type": "(event: React.MouseEvent<HTMLButtonElement>, tilted: boolean) => void",
+        "type": "(event: React.MouseEvent<HTMLButtonElement>, tilted: boolean, details: MapControlsChangeDetails) => void",
         "optional": true,
-        "description": "Called when the 3D toggle is pressed, by click, Enter or Space, with the click event and the state the press asks for: `true` while the map is flat, `false` while it is tilted. Given, it adds the 3D toggle after the centre button; the screen tilts the map or lays it flat and passes the new `tilted`."
+        "description": "Called when the 3D toggle is pressed, by click, Enter or Space, with the click event, the state the press asks for, `true` while the map is flat and `false` while it is tilted, and the details, whose `event` is the click's native event. Given, it adds the 3D toggle after the centre button; the screen tilts the map or lays it flat and passes the new `tilted`."
       },
       {
         "name": "heading",
@@ -9171,45 +9183,53 @@
     ],
     "props": [
       {
+        "name": "kind",
+        "type": "'delay' | 'data' | 'diversion' | 'planned' | 'notice'",
+        "optional": true,
+        "default": "'notice'",
+        "description": "The kind of disruption: `delay` for vehicles running late, `diversion` for a changed route, `planned` for planned works, `data` for a problem with the real-time data feed, `notice` for a service notice whose message does not say which of the others it is. Left out, with `severity` left out too, it is `notice`: a kind no one gave is never guessed."
+      },
+      {
         "name": "severity",
         "type": "'delay' | 'data' | 'diversion' | 'planned' | 'notice'",
-        "optional": false,
-        "description": "The kind of disruption: `delay` for vehicles running late, `diversion` for a changed route, `planned` for planned works, `data` for a problem with the real-time data feed, `notice` for a service notice whose message does not say which of the others it is."
+        "optional": true,
+        "description": "Deprecated: use `kind` instead. The kind of disruption, as `kind`, which wins when both are given.",
+        "deprecated": "Use `kind` instead."
       },
       {
         "name": "delaysLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Delays\", the name shown for `severity='delay'`"
+        "description": "Overrides \"Delays\", the name shown for `kind='delay'`"
       },
       {
         "name": "diversionsLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Diversions\", the name shown for `severity='diversion'`"
+        "description": "Overrides \"Diversions\", the name shown for `kind='diversion'`"
       },
       {
         "name": "plannedWorksLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Planned works\", the name shown for `severity='planned'`"
+        "description": "Overrides \"Planned works\", the name shown for `kind='planned'`"
       },
       {
         "name": "dataFeedProblemsLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Data feed problems\", the name shown for `severity='data'`"
+        "description": "Overrides \"Data feed problems\", the name shown for `kind='data'`"
       },
       {
         "name": "serviceNoticeLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Service notice\", the name shown for `severity='notice'`"
+        "description": "Overrides \"Service notice\", the name shown for `kind='notice'`"
       },
       {
         "name": "ref",
@@ -9255,13 +9275,13 @@
         "id": "DD-3",
         "level": "must",
         "do": "Use Delay for how late one vehicle or departure runs.",
-        "dont": "Use SeverityLabel with `severity='delay'` for one late vehicle: it names a disruption on a line.",
+        "dont": "Use SeverityLabel with `kind='delay'` for one late vehicle: it names a disruption on a line.",
         "checkedBy": "review"
       },
       {
         "id": "DD-4",
         "level": "must",
-        "do": "Use `severity='data'` for a problem with the real-time feed across a line or the network.",
+        "do": "Use `kind='data'` for a problem with the real-time feed across a line or the network.",
         "dont": "Use it for one silent vehicle: that is the vehicle dot's \"No signal\" state, said with its own word.",
         "checkedBy": "review"
       },
@@ -9275,7 +9295,7 @@
       {
         "id": "DD-6",
         "level": "must",
-        "do": "Use `severity='notice'` for a message whose fields don't say which kind it is, and say what it is in the sentence beside it.",
+        "do": "Use `kind='notice'` for a message whose fields don't say which kind it is, and say what it is in the sentence beside it.",
         "dont": "Guess a kind from a message's words, or show an unread kind as planned works: the label would claim what the message never said.",
         "checkedBy": "review"
       },
@@ -10824,9 +10844,9 @@
       },
       {
         "name": "onSortChange",
-        "type": "(event: MouseEvent<HTMLButtonElement>, sort: VehicleTableSort) => void",
+        "type": "(event: MouseEvent<HTMLButtonElement>, sort: VehicleTableSort, details: VehicleTableSortChangeDetails) => void",
         "optional": true,
-        "description": "Called when a column's header is pressed, with the press's event and the sort it asks for: that column ascending, or the other way when `sort` already names it. Given, every header is a button and says its sort state; the caller sorts `vehicles` and passes the new `sort` (CR-10)."
+        "description": "Called when a column's header is pressed, with the press's event, the sort it asks for, that column ascending or the other way when `sort` already names it, and the details, whose `event` is the press's native event. Given, every header is a button and says its sort state; the caller sorts `vehicles` and passes the new `sort` (CR-10)."
       },
       {
         "name": "delayColumnHidden",
@@ -12021,10 +12041,18 @@
     ],
     "props": [
       {
+        "name": "kind",
+        "type": "'delay' | 'data' | 'diversion' | 'planned' | 'notice'",
+        "optional": true,
+        "default": "'notice'",
+        "description": "The kind of disruption, shown by the SeverityLabel in the card's header: `delay` for vehicles running late, `diversion` for a changed route, `planned` for planned works, `data` for a problem with the real-time data feed, `notice` for a service notice whose message does not say which of the others it is. Left out, with `severity` left out too, it is `notice`: a kind no one gave is never guessed."
+      },
+      {
         "name": "severity",
         "type": "'delay' | 'data' | 'diversion' | 'planned' | 'notice'",
-        "optional": false,
-        "description": "The kind of disruption, shown by the SeverityLabel in the card's header: `delay` for vehicles running late, `diversion` for a changed route, `planned` for planned works, `data` for a problem with the real-time data feed, `notice` for a service notice whose message does not say which of the others it is."
+        "optional": true,
+        "description": "Deprecated: use `kind` instead. The kind of disruption, as `kind`, which wins when both are given.",
+        "deprecated": "Use `kind` instead."
       },
       {
         "name": "lines",
@@ -12243,7 +12271,7 @@
       {
         "id": "DD-7",
         "level": "must",
-        "do": "Give `severity='notice'` to a message whose fields don't say which kind it is.",
+        "do": "Give `kind='notice'` to a message whose fields don't say which kind it is.",
         "dont": "Show an unread kind as planned works, or guess one from the message's words.",
         "checkedBy": "review"
       },

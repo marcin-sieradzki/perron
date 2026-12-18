@@ -307,7 +307,10 @@ export const Open: Story = {
     await step('Enter chooses the row, fills the box and closes the list', async () => {
       await userEvent.keyboard('{Enter}')
       await expect(args.onItemSelect).toHaveBeenCalledTimes(1)
-      await expect(args.onItemSelect).toHaveBeenCalledWith(expect.anything(), ITEMS[1])
+      await expect(args.onItemSelect).toHaveBeenCalledWith(expect.anything(), ITEMS[1], {
+        reason: 'item-press',
+        event: expect.objectContaining({ type: 'keydown', key: 'Enter' }),
+      })
       await expect(input).toHaveValue('Nørrebro St.')
       await expect(args.onChange).toHaveBeenLastCalledWith(
         expect.anything(),
@@ -325,6 +328,20 @@ export const Open: Story = {
       await expect(canvasElement.querySelector('.pn-SearchField-label')).not.toHaveAttribute(
         'aria-hidden',
       )
+      input.blur()
+    })
+    await step('a press on a row chooses it, with the click as its details event', async () => {
+      input.focus()
+      await userEvent.clear(input)
+      await userEvent.type(input, 'Nørre')
+      const row = within(await listbox()).getAllByRole('option')[0]
+      await userEvent.click(row)
+      await expect(args.onItemSelect).toHaveBeenCalledTimes(2)
+      await expect(args.onItemSelect).toHaveBeenLastCalledWith(expect.anything(), ITEMS[0], {
+        reason: 'item-press',
+        event: expect.objectContaining({ type: 'click' }),
+      })
+      await closed(LIST)
       input.blur()
     })
   },

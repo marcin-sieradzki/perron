@@ -27,7 +27,7 @@ export function UsePattern() {
         <Keyword>import</Keyword> {'{ DisruptionCard }'} <Keyword>from</Keyword> &apos;{ENTRY}&apos;
         {'\n\n<'}
         <Keyword>DisruptionCard</Keyword>
-        {`\n  severity="${DISRUPTION.severity}"`}
+        {`\n  kind="${DISRUPTION.kind}"`}
         {`\n  lines={[${lines}]}`}
         {`\n  title="${DISRUPTION.title}"`}
         {`\n>\n  ${DISRUPTION.children}\n</`}

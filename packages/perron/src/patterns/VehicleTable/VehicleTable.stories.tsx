@@ -776,8 +776,10 @@ export const Sorted: Story = {
       for (const [index, header] of headers.entries()) {
         await userEvent.click(within(header).getByRole('button'))
         await expect(args.onSortChange).toHaveBeenCalledTimes(index + 1)
-        const [event, sort] = (args.onSortChange as ReturnType<typeof fn>).mock.lastCall!
+        const [event, sort, details] = (args.onSortChange as ReturnType<typeof fn>).mock.lastCall!
         await expect((event as { type: string }).type).toBe('click')
+        await expect(details).toEqual({ reason: 'none', event: expect.any(MouseEvent) })
+        await expect(details.event).toBe((event as { nativeEvent: Event }).nativeEvent)
         const [column, direction] = asked[index]
         await expect(sort).toEqual({ column, direction })
       }

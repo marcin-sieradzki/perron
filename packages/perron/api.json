@@ -261,6 +261,12 @@
           "\"neutral\""
         ]
       },
+      "defaultSelected": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "disabled": {
         "optional": true,
         "type": [
@@ -277,6 +283,12 @@
         "optional": true,
         "type": [
           "boolean"
+        ]
+      },
+      "onSelectedChange": {
+        "optional": true,
+        "type": [
+          "(event: MouseEvent, selected: boolean, details: ButtonSelectedChangeDetails) => void"
         ]
       },
       "ref": {
@@ -1356,6 +1368,16 @@
           "string"
         ]
       },
+      "kind": {
+        "optional": true,
+        "type": [
+          "\"data\"",
+          "\"delay\"",
+          "\"diversion\"",
+          "\"notice\"",
+          "\"planned\""
+        ]
+      },
       "lines": {
         "optional": true,
         "type": [
@@ -1375,14 +1397,15 @@
         ]
       },
       "severity": {
-        "optional": false,
+        "optional": true,
         "type": [
           "\"data\"",
           "\"delay\"",
           "\"diversion\"",
           "\"notice\"",
           "\"planned\""
-        ]
+        ],
+        "deprecated": "Use `kind` instead."
       },
       "slotProps": {
         "optional": true,
@@ -2059,7 +2082,7 @@
       "onPausedChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean, details: MapControlsChangeDetails) => void"
         ]
       },
       "onResetNorth": {
@@ -2071,7 +2094,7 @@
       "onTiltedChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, tilted: boolean) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, tilted: boolean, details: MapControlsChangeDetails) => void"
         ]
       },
       "onZoomIn": {
@@ -2928,7 +2951,7 @@
       "onItemSelect": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLDivElement, MouseEvent>, item: SearchFieldItem) => void"
+          "(event: MouseEvent<HTMLDivElement, MouseEvent>, item: SearchFieldItem, details: SearchFieldItemSelectDetails) => void"
         ]
       },
       "onOpen": {
@@ -3227,6 +3250,16 @@
           "string"
         ]
       },
+      "kind": {
+        "optional": true,
+        "type": [
+          "\"data\"",
+          "\"delay\"",
+          "\"diversion\"",
+          "\"notice\"",
+          "\"planned\""
+        ]
+      },
       "plannedWorksLabel": {
         "optional": true,
         "type": [
@@ -3246,14 +3279,15 @@
         ]
       },
       "severity": {
-        "optional": false,
+        "optional": true,
         "type": [
           "\"data\"",
           "\"delay\"",
           "\"diversion\"",
           "\"notice\"",
           "\"planned\""
-        ]
+        ],
+        "deprecated": "Use `kind` instead."
       }
     }
   },
@@ -4838,7 +4872,7 @@
       "onSortChange": {
         "optional": true,
         "type": [
-          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, sort: VehicleTableSort) => void"
+          "(event: MouseEvent<HTMLButtonElement, MouseEvent>, sort: VehicleTableSort, details: VehicleTableSortChangeDetails) => void"
         ]
       },
       "onTimeLabel": {

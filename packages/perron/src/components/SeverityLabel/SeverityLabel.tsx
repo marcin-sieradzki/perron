@@ -10,11 +10,16 @@ import type { OwnedStringKey } from '../../locale/index.ts'
 import './SeverityLabel.css'
 
 /** The kinds of disruption, named as the `color.transit.severity.*` tokens. */
-export type SeverityLabelSeverity = 'delay' | 'data' | 'diversion' | 'planned' | 'notice'
+export type SeverityLabelKind = 'delay' | 'data' | 'diversion' | 'planned' | 'notice'
 
-/** What SeverityLabel's root writes as data attributes: `data-severity`. */
+/** @deprecated Use `SeverityLabelKind` instead. */
+export type SeverityLabelSeverity = SeverityLabelKind
+
+/** What SeverityLabel's root writes as data attributes: `data-kind`, and `data-severity` as before. */
 export interface SeverityLabelState extends Record<string, unknown> {
-  severity: SeverityLabelSeverity
+  kind: SeverityLabelKind
+  /** @deprecated Use `kind` instead. */
+  severity: SeverityLabelKind
 }
 
 export interface SeverityLabelProps extends Omit<
@@ -24,35 +29,42 @@ export interface SeverityLabelProps extends Omit<
   /**
    * The kind of disruption: `delay` for vehicles running late, `diversion` for a changed route,
    * `planned` for planned works, `data` for a problem with the real-time data feed, `notice` for a
-   * service notice whose message does not say which of the others it is.
+   * service notice whose message does not say which of the others it is. Left out, with
+   * `severity` left out too, it is `notice`: a kind no one gave is never guessed.
+   * @default 'notice'
    */
-  severity: SeverityLabelSeverity
+  kind?: SeverityLabelKind
   /**
-   * Overrides "Delays", the name shown for `severity='delay'`.
+   * The kind of disruption, as `kind`, which wins when both are given.
+   * @deprecated Use `kind` instead.
+   */
+  severity?: SeverityLabelKind
+  /**
+   * Overrides "Delays", the name shown for `kind='delay'`.
    *
    * @default The locale's
    */
   delaysLabel?: string
   /**
-   * Overrides "Diversions", the name shown for `severity='diversion'`.
+   * Overrides "Diversions", the name shown for `kind='diversion'`.
    *
    * @default The locale's
    */
   diversionsLabel?: string
   /**
-   * Overrides "Planned works", the name shown for `severity='planned'`.
+   * Overrides "Planned works", the name shown for `kind='planned'`.
    *
    * @default The locale's
    */
   plannedWorksLabel?: string
   /**
-   * Overrides "Data feed problems", the name shown for `severity='data'`.
+   * Overrides "Data feed problems", the name shown for `kind='data'`.
    *
    * @default The locale's
    */
   dataFeedProblemsLabel?: string
   /**
-   * Overrides "Service notice", the name shown for `severity='notice'`.
+   * Overrides "Service notice", the name shown for `kind='notice'`.
    *
    * @default The locale's
    */
@@ -76,7 +88,7 @@ const ICON = {
 // CR-3: each icon is its file in packages/perron/icons/, inlined unchanged but for width and height,
 // but for the service notice's, which is the IntentIcon part's info drawing, since the contract
 // keeps that icon in the part's folder. CR-1: one icon, one word per kind.
-const KINDS: Record<SeverityLabelSeverity, { icon: ReactElement; word: OwnedStringKey }> = {
+const KINDS: Record<SeverityLabelKind, { icon: ReactElement; word: OwnedStringKey }> = {
   // icons/warning.svg
   delay: {
     word: 'delays',
@@ -131,6 +143,7 @@ const KINDS: Record<SeverityLabelSeverity, { icon: ReactElement; word: OwnedStri
  * card or a row in a list of disruptions.
  */
 export function SeverityLabel({
+  kind: kindProp,
   severity,
   render,
   ref,
@@ -149,13 +162,16 @@ export function SeverityLabel({
     dataFeedProblems: dataFeedProblemsLabel,
     serviceNotice: serviceNoticeLabel,
   })
-  const { icon, word } = KINDS[severity]
-  // CR-2: useRender writes data-severity from the state, and passes the state to a render function.
-  // CR-6: SeverityLabel's own props win over the caller's, data-severity among them, since
-  // useRender lets props overwrite the attributes it writes from the state.
+  // CR-1: `kind`, then the deprecated `severity`, then the kind no one guessed
+  const kind = kindProp ?? severity ?? 'notice'
+  const { icon, word } = KINDS[kind]
+  // CR-2: useRender writes data-kind and data-severity from the state, and passes the state to a
+  // render function. CR-6: SeverityLabel's own props win over the caller's, the data attributes
+  // among them, since useRender lets props overwrite the attributes it writes from the state.
   const own = {
     className: 'pn-SeverityLabel',
-    'data-severity': severity,
+    'data-kind': kind,
+    'data-severity': kind,
     children: (
       <>
         {icon}
@@ -167,7 +183,7 @@ export function SeverityLabel({
     defaultTagName: 'span',
     render,
     ref,
-    state: { severity },
+    state: { kind, severity: kind },
     props: mergeProps<'span'>(rest, own),
   })
 }

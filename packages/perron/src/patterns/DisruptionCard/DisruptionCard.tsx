@@ -11,7 +11,7 @@ import type { LineBadgeProps } from '../../components/LineBadge/LineBadge.tsx'
 import { SeverityLabel } from '../../components/SeverityLabel/SeverityLabel.tsx'
 import type {
   SeverityLabelProps,
-  SeverityLabelSeverity,
+  SeverityLabelKind,
 } from '../../components/SeverityLabel/SeverityLabel.tsx'
 import { Surface } from '../../components/Surface/Surface.tsx'
 import type { SurfaceProps } from '../../components/Surface/Surface.tsx'
@@ -54,9 +54,16 @@ export interface DisruptionCardProps extends Omit<SurfaceProps, 'variant' | 'chi
    * The kind of disruption, shown by the SeverityLabel in the card's header: `delay` for vehicles
    * running late, `diversion` for a changed route, `planned` for planned works, `data` for a
    * problem with the real-time data feed, `notice` for a service notice whose message does not say
-   * which of the others it is.
+   * which of the others it is. Left out, with `severity` left out too, it is `notice`: a kind no
+   * one gave is never guessed.
+   * @default 'notice'
    */
-  severity: SeverityLabelSeverity
+  kind?: SeverityLabelKind
+  /**
+   * The kind of disruption, as `kind`, which wins when both are given.
+   * @deprecated Use `kind` instead.
+   */
+  severity?: SeverityLabelKind
   /**
    * The lines the disruption touches, in the order to show them, each as a LineBadge: `line` gives
    * its colours and `name` the short name riders know, "M2", "5C". Leave it out, or pass an empty
@@ -217,6 +224,7 @@ function timeText(time: DisruptionCardTime | undefined, strings: OwnedStrings): 
  * action.
  */
 export function DisruptionCard({
+  kind: kindProp,
   severity,
   lines,
   title,
@@ -247,6 +255,8 @@ export function DisruptionCard({
     untilTime: untilTimeLabel,
     timeRange: timeRangeLabel,
   })
+  // `kind`, then the deprecated `severity`, then the kind no one guessed, as SeverityLabel's
+  const kind = kindProp ?? severity ?? 'notice'
   const header = slotProps?.header
   const label = slotProps?.severity
   const list = slotProps?.lines
@@ -265,13 +275,14 @@ export function DisruptionCard({
       variant="raised"
       className={classes('pn-DisruptionCard', className)}
       // CR-2: after the caller's, so a list can select on it; the CSS sets no colour from it
-      data-severity={severity}
+      data-kind={kind}
+      data-severity={kind}
     >
       <div {...header} className={classes('pn-DisruptionCard-header', header?.className)}>
         <SeverityLabel
           {...label}
           className={classes('pn-DisruptionCard-severity', label?.className)}
-          severity={severity}
+          kind={kind}
         />
         {/* CR-4: no list for no lines, so no empty list is announced. The list has no name of its
             own: "Affected lines" is said just before it, so a card made a link keeps the badges'

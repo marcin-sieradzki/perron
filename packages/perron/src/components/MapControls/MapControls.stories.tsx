@@ -26,6 +26,8 @@ import { MapControls, type MapControlsProps } from './MapControls.tsx'
 const onZoomIn = fn()
 const onZoomOut = fn()
 const onCenterMap = fn()
+/** The details a press passes last to `onPausedChange` and `onTiltedChange`. */
+const PRESS = { reason: 'none', event: expect.any(MouseEvent) }
 const onPausedChange = fn()
 const onTiltedChange = fn()
 const onResetNorth = fn()
@@ -161,8 +163,8 @@ function PausableMap(args: MapControlsProps) {
     <MapControls
       {...args}
       paused={paused}
-      onPausedChange={(event, next) => {
-        args.onPausedChange?.(event, next)
+      onPausedChange={(event, next, details) => {
+        args.onPausedChange?.(event, next, details)
         setPaused(next)
       }}
     />
@@ -179,8 +181,8 @@ function TiltableMap(args: MapControlsProps) {
     <MapControls
       {...args}
       tilted={tilted}
-      onTiltedChange={(event, next) => {
-        args.onTiltedChange?.(event, next)
+      onTiltedChange={(event, next, details) => {
+        args.onTiltedChange?.(event, next, details)
         setTilted(next)
       }}
     />
@@ -327,7 +329,7 @@ const paused = {
     await step('a click asks to resume; the name waits for the screen to pass paused', async () => {
       await userEvent.click(resume.button)
       await expect(onPausedChange).toHaveBeenCalledTimes(1)
-      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), false)
+      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), false, PRESS)
       await expect(resume.button).toHaveAccessibleName('Resume')
     })
     await step('Shift+Tab leaves the bar in one step', () => leave(canvasElement))
@@ -380,7 +382,7 @@ const tilted = {
     await step('a click asks to lay it flat; the toggle waits for the screen', async () => {
       await userEvent.click(tilt)
       await expect(onTiltedChange).toHaveBeenCalledTimes(1)
-      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), false)
+      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), false, PRESS)
       await expect(tilt).toHaveAttribute('aria-pressed', 'true')
     })
     await step('in forced colours, the on toggle keeps a Highlight fill', async () => {
@@ -682,8 +684,8 @@ export const AllControls: Story = {
         for (const [other, handler] of handlers.entries())
           await expect(handler).toHaveBeenCalledTimes(other <= index ? 1 : 0)
       }
-      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), true)
-      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), true)
+      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), true, PRESS)
+      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), true, PRESS)
     })
     await step('Shift+Tab leaves the bar in one step', () => leave(canvasElement))
   },
@@ -823,7 +825,7 @@ export const Pausable: Story = {
       async () => {
         await userEvent.keyboard('{Enter}')
         await expect(onPausedChange).toHaveBeenCalledTimes(1)
-        await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), true)
+        await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), true, PRESS)
         const resume = pauseButton(canvasElement, 'Resume')
         await expect(resume.button).toBe(pause.button)
         await expect(resume.path).toBe(PLAY_PATH)
@@ -835,7 +837,7 @@ export const Pausable: Story = {
     await step('Space asks to resume; the button is Pause again', async () => {
       await userEvent.keyboard(' ')
       await expect(onPausedChange).toHaveBeenCalledTimes(2)
-      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), false)
+      await expect(onPausedChange).toHaveBeenLastCalledWith(expect.anything(), false, PRESS)
       const again = pauseButton(canvasElement, 'Pause')
       await expect(again.path).toBe(PAUSE_PATH)
       await expect(again.button).toHaveFocus()
@@ -890,7 +892,7 @@ export const Tiltable: Story = {
       async () => {
         await userEvent.keyboard('{Enter}')
         await expect(onTiltedChange).toHaveBeenCalledTimes(1)
-        await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), true)
+        await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), true, PRESS)
         await expect(tilt).toHaveAttribute('aria-pressed', 'true')
         await expect(tilt).toHaveAttribute('data-selected')
         await expect(tilt).toHaveAccessibleName('3D view')
@@ -902,7 +904,7 @@ export const Tiltable: Story = {
     await step('Space asks to lay it flat; the toggle is off again', async () => {
       await userEvent.keyboard(' ')
       await expect(onTiltedChange).toHaveBeenCalledTimes(2)
-      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), false)
+      await expect(onTiltedChange).toHaveBeenLastCalledWith(expect.anything(), false, PRESS)
       await expect(tilt).toHaveAttribute('aria-pressed', 'false')
       await expect(tilt).not.toHaveAttribute('data-selected')
       await expect(tilt).toHaveFocus()

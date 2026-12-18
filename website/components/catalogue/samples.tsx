@@ -47,7 +47,7 @@ const SAMPLES: Record<string, PreviewProps[]> = {
     { variant: 'estimated', line: 'bus' },
   ],
   Delay: [{ minutes: 4 }, { minutes: 0 }, { minutes: -1 }],
-  SeverityLabel: [{ severity: 'delay' }, { severity: 'diversion' }, { severity: 'planned' }],
+  SeverityLabel: [{ kind: 'delay' }, { kind: 'diversion' }, { kind: 'planned' }],
   // three segments, as the card has room for
   SegmentedControl: [
     {
