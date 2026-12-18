@@ -1,5 +1,20 @@
 # @mylder/perron-mcp
 
+## 0.4.0
+
+### Minor Changes
+
+- f6d61f8: A new tool, `audit_code`, checks one file's code against Perron's rules. CSS goes through the stylelint config `@mylder/perron` ships, so raw colours, lengths, durations and fonts come back as findings with their lines. TSX and JSX are read for the Perron components and patterns they import: a deprecated one is a finding, with what replaces it, and each entry's `review` rules come back as a checklist with ids such as `Button/DD-4`. The server now depends on `stylelint`.
+- 125fdf7: Shorter answers, and data beside them. `list_tokens`, `list_components` and `get_component` send `structuredContent` to an `outputSchema`, and `get_component` answers in compact JSON. `get_component` takes `format: concise` for an entry already chosen: status, import, props without descriptions, `must` rules, the mistakes and the docs page, about half the size. `list_tokens` answers 50 at a time and `list_components` 10 for a query, both with `limit` and `offset` and a last line naming `nextOffset` when there are more. A token query that no token holds whole answers with the tokens that hold at least two of its rarer words, marked partial, and points to `search_docs`.
+- 22c1ae8: The server sends instructions when a client connects: what Perron is, which tool answers which question, never to invent a token, prop or component, and to pass `dir` so the answers match the project's installed Perron. With tool search, as in Claude Code, they are what an agent reads before it picks a tool.
+- 86e52a5: `search_docs` finds the section about a query before the long specs that mention it, and its answers fit an agent's context. It ranks with BM25 and whole words, reads a long section in parts of at most 4,000 characters, keeps an answer to about 12,000, and names the matches it leaves out. Each hit ends with its section id, and the new `section` and `offset` inputs read a section, or the rest of a cut one, by that id. "focus ring" now answers with Semantic spacing's Focus ring section in about 3,000 characters, where it gave 109,000 characters of Menu's tables.
+- c864075: get_component answers for the parts an entry is used with, such as Segment, and for other exports such as PerronProvider, and lists an entry's parts. audit_code reads JSX for missing, deprecated and unknown props and raw values in inline styles, and says to keep a viewport length behind a disable comment instead of pointing at a token that doesn't exist. A `limit` past the maximum is capped rather than refused.
+
+### Patch Changes
+
+- Updated dependencies [a82d5ce]
+  - @mylder/perron@0.12.0
+
 ## 0.3.0
 
 ### Minor Changes

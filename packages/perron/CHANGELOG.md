@@ -1,5 +1,11 @@
 # @mylder/perron
 
+## 0.12.0
+
+### Minor Changes
+
+- a82d5ce: Adds `Skeleton`, and the token `duration.skeleton-pulse`, the loop its shape pulses on while its content loads.
+
 ## 0.11.0
 
 ### Minor Changes
