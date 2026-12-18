@@ -5,5 +5,19 @@ deferred:
   at: 2026-12-18T18:37:32.868Z
 stages:
   brief:
-    status: running
+    status: pending
     started: 2026-12-18T18:37:42.469Z
+    ended: 2026-12-18T18:41:06.034Z
+notes:
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: "No ROADMAP line names Skeleton: it joined the registry under Feedback with no design and no prototype reachable, so its whole look rests on this spec's recommendations."
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: DataStatePanel's spec rejects skeletons because they draw rows the data may not have; this spec keeps that for whole data views and narrows Skeleton to one piece of content whose shape is known before its data. The maintainer should confirm Skeleton belongs in the brand on those terms.
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    direction: No duration.* token gives a skeleton loop; the pulse needs a new token, duration.skeleton-pulse, through the design-tokens skill.
+  - stage: brief
+    at: 2026-12-18T18:41:06.034Z
+    questions: '1. variant text|rounded|circular, text default, no rectangular: yes. 2. omit children: yes. 3. no width/height/animation props: yes. 4. fill color.surface.inset: yes. 5. text line scaleY(0.6): yes. 6. rounded radius.md default: yes. 7. pulse 1 to 0.5 over new duration.skeleton-pulse 1600ms, easing.standard, stopped under reduced motion: yes. 8. forced colours GrayText outline border.width.025: yes. 9. always aria-hidden, caller sets aria-busy and one polite status: yes.'
