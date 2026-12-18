@@ -28,12 +28,15 @@ const GENERATED = `// Generated from packages/perron/components.json: change the
 // npm run registry. Its fixed lines live in scripts/lib/registry.ts.`
 
 /** The main barrel's hand-written exports, ahead of the components. */
-const HEAD = `// The entry point of @mylder/perron: PerronProvider, the owned-strings hook, the locale types and
-// every component past designing.
+const HEAD = `// The entry point of @mylder/perron: PerronProvider, its hooks and the locale types, the primitives
+// an app would otherwise copy (VisuallyHidden and tokenValue), and every component past designing.
 ${GENERATED}
-export { PerronProvider, useOwnedStrings } from './PerronProvider.tsx'
+export { PerronProvider, useLocale, useOwnedStrings } from './PerronProvider.tsx'
 export type { PerronProviderProps } from './PerronProvider.tsx'
-export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'`
+export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'
+export { VisuallyHidden } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export type { VisuallyHiddenProps } from './parts/VisuallyHidden/VisuallyHidden.tsx'
+export { tokenValue } from './internal/tokens.ts'`
 
 const reexports = (list: Entry[]) =>
   list.map((e) => `export * from './${folderOf(e.layer)}/${e.name}/${e.name}.tsx'\n`).join('')

@@ -178,8 +178,12 @@ describe('buildRegistry', () => {
     const index = out['packages/perron/src/index.ts']
     expect(index).toMatch(/^\/\/ [\s\S]*npm run registry/)
     expect(index).toContain(
-      "export { PerronProvider, useOwnedStrings } from './PerronProvider.tsx'\n",
+      "export { PerronProvider, useLocale, useOwnedStrings } from './PerronProvider.tsx'\n",
     )
+    expect(index).toContain(
+      "export { VisuallyHidden } from './parts/VisuallyHidden/VisuallyHidden.tsx'\n",
+    )
+    expect(index).toContain("export { tokenValue } from './internal/tokens.ts'\n")
     expect(index).toContain(
       "export type { Locale, OwnedStringKey, OwnedStrings } from './locale/index.ts'\n",
     )

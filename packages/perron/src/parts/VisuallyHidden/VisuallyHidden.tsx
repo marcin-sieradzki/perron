@@ -1,5 +1,6 @@
-// The VisuallyHidden shared part: text for screen readers only. Internal: composed by components,
-// never registered or exported. Its class and its hiding declarations live only in this folder.
+// The VisuallyHidden shared part: text for screen readers only. Composed by components, and the one
+// part the root barrel exports, so an app never copies it; never registered. Its class and its
+// hiding declarations live only in this folder (styles/base.css's .perron-visually-hidden aside).
 import type { ComponentProps } from 'react'
 import './VisuallyHidden.css'
 
