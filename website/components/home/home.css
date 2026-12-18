@@ -353,7 +353,7 @@
 
 .home-theme {
   inline-size: var(--perron-size-badge);
-  block-size: calc(2 * var(--perron-size-control));
+  block-size: calc(2 * var(--perron-size-control-height-md));
   border: var(--perron-border-width-025) solid var(--perron-color-border-strong);
   border-radius: var(--perron-radius-xs);
   background: var(--perron-color-surface-default);
@@ -395,7 +395,7 @@
 .home-resource {
   display: inline-flex;
   align-items: center;
-  block-size: var(--perron-size-button);
+  block-size: var(--perron-size-control-height-md);
   padding-inline: var(--perron-space-300);
   border-radius: var(--perron-radius-md);
   font: var(--perron-typography-label);
@@ -528,7 +528,7 @@
     display: flex;
     align-items: center;
     gap: var(--perron-space-300);
-    min-block-size: calc(var(--perron-size-button) + 5 * var(--perron-space-100));
+    min-block-size: calc(var(--perron-size-control-height-md) + 5 * var(--perron-space-100));
     padding: var(--perron-space-200) var(--perron-space-300);
     color: inherit;
     text-decoration: none;

@@ -5,14 +5,8 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { useState } from 'react'
 import type { CSSProperties, ReactNode, Ref } from 'react'
+import { ButtonFace } from '../../parts/ButtonFace/ButtonFace.tsx'
 import './Button.css'
-
-/**
- * Whether an icon prop renders anything: `false`, `true`, `null`, `undefined` and `''` leave no
- * icon span.
- */
-const rendersSomething = (node: ReactNode) =>
-  node != null && typeof node !== 'boolean' && node !== ''
 
 /**
  * What `onSelectedChange` gets as its last argument, as Base UI's Toggle gives its own: the reason,
@@ -46,8 +40,9 @@ export interface ButtonProps extends Omit<
    */
   color?: 'neutral' | 'brand'
   /**
-   * The button's height: `medium` is `size.button`, `small` is `size.button-sm`, for dense rows
-   * and panels.
+   * The button's height, a step of the control-height scale it shares with every control in its
+   * row: `medium` is `size.control-height.md`; `small` is `size.control-height.sm`, for dense rows
+   * and panels. Its icons are `icon.size.400` in both.
    * @default 'medium'
    */
   size?: 'small' | 'medium'
@@ -167,17 +162,9 @@ export function Button({
       {...(on !== undefined && { 'aria-pressed': on })}
       data-selected={on ? '' : undefined}
     >
-      {rendersSomething(startIcon) && (
-        <span className="pn-Button-startIcon" aria-hidden="true">
-          {startIcon}
-        </span>
-      )}
-      <span className="pn-Button-label">{children}</span>
-      {rendersSomething(endIcon) && (
-        <span className="pn-Button-endIcon" aria-hidden="true">
-          {endIcon}
-        </span>
-      )}
+      <ButtonFace root="pn-Button" startIcon={startIcon} endIcon={endIcon}>
+        {children}
+      </ButtonFace>
     </BaseButton>
   )
 }

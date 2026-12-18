@@ -55,7 +55,7 @@
 .patterns-action {
   display: inline-flex;
   align-items: center;
-  block-size: var(--perron-size-button-sm);
+  block-size: var(--perron-size-control-height-sm);
   padding-inline: var(--perron-space-300);
   border-radius: var(--perron-radius-md);
   font: var(--perron-typography-label);
@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--perron-space-200);
-  min-block-size: var(--perron-size-segment);
+  min-block-size: var(--perron-size-control-height-sm);
   padding-inline: var(--perron-space-300);
   border-radius: var(--perron-radius-md);
   font: var(--perron-typography-body-sm);

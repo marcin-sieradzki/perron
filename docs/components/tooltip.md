@@ -136,7 +136,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the popup leaves the document when it closes, and Base UI makes the positioner `inert` while it is closed.
 - [ ] Native semantics first: the trigger is the caller's native `<button>` or Base UI button, and the popup a plain `<div>` for words, with no role.
 - [ ] Focus moves in reading order and returns on close: the popup never takes focus, so opening and closing it leaves focus on the trigger.
-- [ ] Every target is at least `size.target-min` square: the trigger, the caller's control, such as IconButton's `size.control` square; the popup takes no press.
+- [ ] Every target is at least `size.target-min` square: the trigger, the caller's control, such as IconButton's `size.control-height.md` square; the popup takes no press.
 - [ ] Loops stop when the system asks for less motion: none here; the popup has no loop and no transition.
 
 ## Owned strings

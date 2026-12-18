@@ -1,7 +1,8 @@
 // A spec page's data: the spec's intro and the sections the page shows, its props table in MUI's
 // layout (rows from api.json, defaults and descriptions from the spec), the variant and colour
 // values its matrix crosses, the state styles the matrix forces from the component's own
-// stylesheet, the sizes' tokens, and the lines of its install strip. Server-only: it reads the repo.
+// stylesheet and the shared parts' that select its root, the sizes' tokens, and the lines of its install strip. Server-only: it reads the repo.
+import { readdirSync } from 'node:fs'
 import postcss, { type AtRule, type ChildNode, type Container, type Rule } from 'postcss'
 import { folderOf, type Layer } from '../../scripts/lib/entry.ts'
 import { SITE } from '../../scripts/lib/site.ts'
@@ -18,7 +19,7 @@ import {
 import { markdownHeadings, slug, type Heading } from './anchors.ts'
 import type { ComponentApi } from './api.ts'
 import type { RegistryEntry } from './registry.ts'
-import { readRepoFile, repoFileExists } from './repo.ts'
+import { readRepoFile, repoFileExists, repoPath } from './repo.ts'
 import { readTokenData } from './tokens.ts'
 
 /* The spec's prose */
@@ -271,10 +272,32 @@ const BASE_CSS = 'packages/perron/styles/base.css'
 export const shippedCss = (name: string, layer: Layer) =>
   `packages/perron/dist/${folderOf(layer)}/${name}/${name}.css`
 
-/** The entry's stylesheet as the package ships it, or empty for an entry with none. */
+/** Where the package ships the shared parts' stylesheets, one folder each. */
+const SHIPPED_PARTS = 'packages/perron/dist/parts'
+
+/**
+ * The shared parts' stylesheets, as the package ships them, that select the entry's root, such as
+ * ButtonFace's, which draws Button's and LinkButton's box: what the entry's own stylesheet leaves
+ * to a part it shares with a sibling.
+ */
+export function sharedCss(name: string, dir = SHIPPED_PARTS) {
+  if (!repoFileExists(dir)) return []
+  const root = new RegExp(`\\.pn-${name}(?![\\w-])`)
+  return readdirSync(repoPath(dir))
+    .map((part) => `${dir}/${part}/${part}.css`)
+    .filter(repoFileExists)
+    .map(readRepoFile)
+    .filter((css) => root.test(css))
+}
+
+/**
+ * The entry's stylesheet as the package ships it, after the stylesheets of the shared parts that
+ * select its root, or empty for an entry with none.
+ */
 export function readShippedCss(entry: Pick<RegistryEntry, 'name' | 'layer'>) {
   const path = shippedCss(entry.name, entry.layer)
-  return repoFileExists(path) ? readRepoFile(path) : ''
+  const own = repoFileExists(path) ? readRepoFile(path) : ''
+  return [...sharedCss(entry.name), own].filter(Boolean).join('\n')
 }
 
 /**

@@ -4,11 +4,11 @@
    (CR-8); the page's :focus-visible rule draws the ring round the input. */
 
 /* The box takes the frame's width (CR-11), one line of words that scrolls in it, as a native input
-   does (CR-7), centred in size.input by the input itself. */
+   does (CR-7), centred in size.control-height.md by the input itself. */
 .pn-TextField {
   box-sizing: border-box;
   inline-size: 100%;
-  block-size: var(--perron-size-input);
+  block-size: var(--perron-size-control-height-md);
   margin: 0;
   padding-block: 0;
   padding-inline: var(--perron-space-300);

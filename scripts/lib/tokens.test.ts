@@ -107,6 +107,18 @@ describe('token sources', () => {
     expect(() => buildAll(s)).not.toThrow()
   })
 
+  it("leads a deprecated token's description with what to use instead", () => {
+    const button = tokens.base.find((t) => t.name === 'size.button')
+    expect(button?.deprecated).toBe('Use size.control-height.md.')
+    expect(button?.description).toMatch(/^Deprecated: Use size\.control-height\.md\. \S/)
+    expect(tokens.base.find((t) => t.name === 'size.control-height.md')?.deprecated).toBeUndefined()
+  })
+
+  it('keeps each deprecated token an alias of the token that replaces it', () => {
+    for (const t of tokens.base.filter((x) => x.deprecated))
+      expect(t.value, `${t.name} points at its replacement`).toMatch(/^\{[^{}]+\}$/)
+  })
+
   it('reports unknown references and cycles', () => {
     const map = tokenMap(tokens, 'light')
     expect(() => resolveValue('{color.nope}', map)).toThrow(/Unknown reference/)

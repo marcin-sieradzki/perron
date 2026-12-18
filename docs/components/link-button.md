@@ -17,7 +17,7 @@ Use LinkButton for a link shaped like a button, which takes the reader to anothe
 
 ## Anatomy
 
-Penpot page `Components/LinkButton`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`, and LinkButton wears Button's treatment). Shared parts: none.
+Penpot page `Components/LinkButton`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`, and LinkButton wears Button's treatment). Shared parts: `ButtonFace`, which renders the icons and the label and draws what LinkButton shares with Button: the box at each size, the label, the icons, and the `neutral` colour of each variant with its hover and pressed fills. `LinkButton.css` adds only the undecorated text.
 
 LinkButton has no Base UI part: the registry gives it none, and Base UI's only candidate, `Button`, would give the link a button's role. Its root renders through Base UI's `useRender` hook (`@base-ui/react/use-render`), which gives it the `render` prop, as Delay's does, and its inner parts are plain elements. The layers are the ones the drawing will name, Button's own.
 
@@ -57,7 +57,7 @@ LinkButton declares `href` itself, optional, with its own JSDoc, so the docs pag
 | -------------------- | ------------------------ | ---------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `href`               | `string`                 | none       | none                 | Where the link goes: a URL or a path. Give it on every LinkButton, unless `render` gives a router's link that brings its own destination.                                                 |
 | `variant`            | `'solid' \| 'outline'`   | `'solid'`  | none                 | How much the link stands out: `solid` is filled, for the main place a panel leads to; `outline` is an edge only, for the links and actions beside it.                                     |
-| `size`               | `'small' \| 'medium'`    | `'medium'` | none                 | The link's height: `medium` is `size.button`, `small` is `size.button-sm`, for dense rows and panels.                                                                                     |
+| `size`               | `'small' \| 'medium'`    | `'medium'` | none                 | The link's height: `medium` is `size.control-height.md`, `small` is `size.control-height.sm`, for dense rows and panels.                                                                  |
 | `fullWidth`          | `boolean`                | `false`    | none                 | Whether the link fills the width of its container, such as a bottom sheet's main link. Sets `data-full-width`.                                                                            |
 | `startIcon`          | `ReactNode`              | none       | none                 | An icon before the label, in reading order, so it moves to the right in right-to-left text. Hidden from screen readers: the label names the link.                                         |
 | `endIcon`            | `ReactNode`              | none       | none                 | An icon after the label, in reading order. Hidden from screen readers: the label names the link.                                                                                          |
@@ -76,10 +76,10 @@ All variants:
 
 | Part                   | State | Property                    | Token                                                                                                                            |
 | ---------------------- | ----- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `root`, medium         | rest  | `height`                    | `size.button`                                                                                                                    |
+| `root`, medium         | rest  | `height`                    | `size.control-height.md`                                                                                                         |
 | `root`, medium         | rest  | `padding-inline`            | `space.400`                                                                                                                      |
 | `root`, medium         | rest  | `gap`                       | `space.200`                                                                                                                      |
-| `root`, small          | rest  | `height`                    | `size.button-sm`                                                                                                                 |
+| `root`, small          | rest  | `height`                    | `size.control-height.sm`                                                                                                         |
 | `root`, small          | rest  | `padding-inline`            | `space.300`                                                                                                                      |
 | `root`, small          | rest  | `gap`                       | `space.150`                                                                                                                      |
 | `root`                 | rest  | `border-radius`             | `radius.md`                                                                                                                      |
@@ -137,7 +137,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; LinkButton keeps no hidden copy and collapses nothing.
 - [ ] Native semantics first: a native `<a href>`, never `role="button"` and never Base UI's `Button` (CR-1); a `render` element renders an `<a>` too.
 - [ ] Focus moves in reading order and returns on close: the link is one tab stop in document order, and opens nothing of its own to return from.
-- [ ] Every target is at least `size.target-min` square: the smallest target is a small LinkButton, `size.button-sm` (30 px) tall, and at least that wide with its `space.300` padding on each side and a word between.
+- [ ] Every target is at least `size.target-min` square: the smallest target is a small LinkButton, `size.control-height.sm` (32 px) tall, and at least that wide with its `space.300` padding on each side and a word between.
 - [ ] Loops stop when the system asks for less motion: none here; LinkButton has no loop and no transition.
 
 ## Owned strings
@@ -152,7 +152,7 @@ Rules for this component alone, numbered so the build and the review can cite th
 
 - **CR-1.** The root is a native `<a>` through `useRender` with `defaultTagName: 'a'`, never Base UI's `Button` or Perron's `Button` with `render={<a />}`: Base UI's `Button` gives a non-button element `role="button"` and Space activation, which tell a screen reader a link is a button.
 - **CR-2.** The root always carries `data-variant` and `data-size`, defaults included, and `data-full-width` when `fullWidth`; the CSS selects on them, one class then attributes: `.pn-LinkButton[data-variant='outline'][data-size='small']`.
-- **CR-3.** LinkButton's CSS sets, for each `variant` and `size`, the tokens Button's sets for the same `variant` and `size` in its `neutral` colour (see Tokens), so a LinkButton and a Button side by side share their height, padding, gap, radius, border, font and colours in every state. A change to Button's tokens changes LinkButton's in the same PR.
+- **CR-3.** LinkButton's look comes from the `ButtonFace` part's stylesheet, the one Button's comes from, whose every rule selects both roots, so it sets, for each `variant` and `size`, the tokens Button's sets for the same `variant` and `size` in its `neutral` colour (see Tokens), so a LinkButton and a Button side by side share their height, padding, gap, radius, border, font and colours in every state. A change to Button's tokens changes LinkButton's in the same PR.
 - **CR-4.** LinkButton adds no keyboard handling: Enter follows the link through the browser, Space does nothing to it, and modifier clicks open it in a new tab or window, as on every link.
 - **CR-5.** The states keep the link's geometry: hover, pressed and focus change colours only, never the height, padding, gap, border width or radius, so nothing moves when the state changes. Hover is read inside `@media (hover: hover)`; pressed (`:active`) takes the pressed row's tokens, a step past hover, outside it.
 - **CR-6.** The root resets the browser's link styles: `text-decoration: none` in every state, and its `color` from the tokens in every state, `:visited` included, so a visited LinkButton looks as it did before. Its shape marks it as something to press, as Button's does.
@@ -160,7 +160,7 @@ Rules for this component alone, numbered so the build and the review can cite th
 - **CR-8.** The colour is set on the root's `color`; the label and the icons take it, the icons through `currentColor`. No rule sets a colour on an icon.
 - **CR-9.** The icon spans are `aria-hidden="true"`, rendered only when their prop renders something (`false`, `true`, `null`, `undefined` and `''` leave no span, as in Button), and set `--perron-icon-size` to `icon.size.400` in both sizes.
 - **CR-10.** Every variant draws a `border.width.025` border, `transparent` on a solid link, so both looks share one box and Windows' forced colours draw an edge round every LinkButton, as Button's CR-11 does.
-- **CR-11.** The label stays on one line (`white-space: nowrap`), the link growing with it, rather than wrapping inside the fixed `size.button` height, as Button's CR-12 does.
+- **CR-11.** The label stays on one line (`white-space: nowrap`), the link growing with it, rather than wrapping inside the fixed `size.control-height.md` height, as Button's CR-12 does.
 - **CR-12.** Changes of state are immediate: no `duration.*` token fits the change, so the CSS has no transition.
 - **CR-13.** The caller's props reach the root through `mergeProps`, the component's own last, so the component's class, data attributes and children win, and `variant`, `size`, `fullWidth`, `startIcon` and `endIcon` are taken out first, so none reaches the DOM. `className` is merged after `pn-LinkButton`.
 - **CR-14.** LinkButton takes no `color` and no `disabled`: it is always ink, Button's `neutral`, and has no disabled state. Its props type is the `<a>` element's with React's non-standard `color` attribute omitted, so `color="brand"` is a type error rather than an attribute on the DOM; the `<a>` element's type already has no `disabled`.

@@ -112,7 +112,7 @@ No `variant`, `size` or `color`: Tabs has one look, ink and an underline, as the
 
 One row per part, state and property. States are the contract's design states: rest is no selector, hover is `:hover` inside `@media (hover: hover)`, pressed is `:active`, focus is `:focus-visible`, disabled is `[data-disabled]`, and selected is Base UI's `[data-active]` on the tab (Tabs sets no `data-selected`). Every `color` row on `tab` sets the tab's `color`, which the label takes.
 
-A tab is `size.button` tall, as its least height, with no new `size.tab` token. `size.button` (36 px) is the height of a button of label text, which a tab is, and it clears `size.target-min`; `size.control` (34 px) is for icon buttons and chips, and `size.segment` (32 px) is the segmented control's, which a tab should not be mistaken for.
+A tab is `size.control-height.md` tall, as its least height, with no new `size.tab` token. `size.control-height.md` (36 px) is the height of a button of label text, which a tab is, and of every medium control a tab may share a row with, and it clears `size.target-min`.
 
 The tabs are underline tabs: no fill but the `color.surface.hover` a press lays behind the label, the label `color.text.secondary` at rest and `color.text.primary` on hover, pressed and selected, the selected tab marked by a `border.width.050` underline in `color.text.primary`, on a `border.width.025` hairline in `color.border.subtle` under the whole list. [Semantic spacing](../foundations/semantic-spacing.md#border-widths) gives `border.width.050` to "the selected state of a control"; `color.text.primary` is the neutral intent's mark and reaches 17:1, past the 3:1 a state mark needs, where the hairline only decorates; a fill would read as the segmented control's selected segment; and the selected tab is told by its underline, not by its colour alone.
 
@@ -123,7 +123,7 @@ The tabs are underline tabs: no fill but the `color.surface.hover` a press lays 
 | `indicator`           | rest     | `border-block-end`          | `border.width.050` in `color.text.primary`                                                               |
 | `indicator`           | rest     | `left`, `width`             | Base UI's `--active-tab-left` and `--active-tab-width`                                                   |
 | `indicator`           | rest     | `inset-block-start`         | Base UI's `--active-tab-top` plus `--active-tab-height`, plus `border.width.025` less `border.width.050` |
-| `tab`                 | rest     | `min-block-size`            | `size.button`                                                                                            |
+| `tab`                 | rest     | `min-block-size`            | `size.control-height.md`                                                                                 |
 | `tab`                 | rest     | `padding-inline`            | `space.300`                                                                                              |
 | `tab`                 | rest     | `gap`                       | `space.150`                                                                                              |
 | `tab`                 | rest     | `background-color`          | `transparent`                                                                                            |
@@ -180,7 +180,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: a hidden panel is unmounted, or with `keepMounted` kept `hidden` and `inert` by Base UI; Tabs keeps no copy for animation.
 - [ ] Native semantics first: native `<button>`s from `Tabs.Tab`, and Base UI's `tablist`, `tab` and `tabpanel` roles with `aria-selected`, `aria-controls` and `aria-labelledby`, with ARIA from the caller only for the list's name.
 - [ ] Focus moves in reading order and returns on close: Tab goes from the selected tab to its panel, and the arrow keys move through the tabs in document order; Tabs opens and closes nothing, and focus stays on the tab it selects.
-- [ ] Every target is at least `size.target-min` square: the smallest target is a tab with a one-word label, `size.button` (36 px) tall and its label plus `space.300` on each side wide.
+- [ ] Every target is at least `size.target-min` square: the smallest target is a tab with a one-word label, `size.control-height.md` (36 px) tall and its label plus `space.300` on each side wide.
 - [ ] Loops stop when the system asks for less motion: none here; Tabs has no loop and no transition.
 
 ## Owned strings

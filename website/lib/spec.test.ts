@@ -11,6 +11,7 @@ import {
   deprecationNotice,
   importLine,
   propRows,
+  sharedCss,
   sizeSpecs,
   specBody,
   specHeadings,
@@ -24,7 +25,11 @@ import {
 } from './spec.ts'
 
 const BUTTON_SPEC = readRepoFile('docs/components/button.md')
-const BUTTON_CSS = readRepoFile('packages/perron/src/components/Button/Button.css')
+/** Button's rules as a spec page reads them: the ButtonFace part's it shares with LinkButton, then its own. */
+const BUTTON_CSS = [
+  ...sharedCss('Button', 'packages/perron/src/parts'),
+  readRepoFile('packages/perron/src/components/Button/Button.css'),
+].join('\n')
 const BASE_CSS = readRepoFile('packages/perron/styles/base.css')
 const css = (name: string, folder = 'components') =>
   readRepoFile(`packages/perron/src/${folder}/${name}/${name}.css`)
@@ -129,7 +134,7 @@ describe('stateStyles', () => {
     expect(styles.styled).toBe(true)
     expect(styles.css).not.toMatch(/:hover|:active|:focus-visible/)
     expect(styles.css).toContain(
-      `.spec-states .pn-Button[data-variant='solid'][data-color='neutral'][data-site-state="hover"]:not([data-disabled])`,
+      `.spec-states .pn-Button[data-variant='solid'][data-site-state="hover"]:not([data-disabled])`,
     )
     expect(styles.css).toMatch(
       /\[data-site-state="pressed"\][^{]*\{\s*background-color: var\(--perron-color-surface-inverse-pressed\)/,
@@ -150,11 +155,20 @@ describe('stateStyles', () => {
   })
 })
 
+describe('sharedCss', () => {
+  it("reads the shared parts' stylesheets that select a root, and none that don't", () => {
+    expect(sharedCss('LinkButton', 'packages/perron/src/parts').join('\n')).toMatch(
+      /\.pn-LinkButton\[data-size='small'\]/,
+    )
+    expect(sharedCss('Tag', 'packages/perron/src/parts')).toEqual([])
+  })
+})
+
 describe('sizeSpecs', () => {
   it("gives each of Button's sizes the token its stylesheet sets", () => {
     expect(sizeSpecs(BUTTON_CSS, 'Button', ['small', 'medium'], 'medium')).toEqual([
-      { value: 'small', token: 'size.button-sm', measure: '30 px' },
-      { value: 'medium', token: 'size.button', measure: '36 px' },
+      { value: 'small', token: 'size.control-height.sm', measure: '32 px' },
+      { value: 'medium', token: 'size.control-height.md', measure: '36 px' },
     ])
   })
 })

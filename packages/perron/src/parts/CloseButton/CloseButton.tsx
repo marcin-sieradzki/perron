@@ -10,7 +10,7 @@ export interface CloseButtonProps extends Omit<ComponentProps<'button'>, 'childr
   label: string
 }
 
-/** A `size.control` square button with the `close` icon, named by `label`. */
+/** A `size.control-height.sm` square button with the `close` icon, named by `label`. */
 export function CloseButton({ label, className, type = 'button', ...rest }: CloseButtonProps) {
   return (
     <button

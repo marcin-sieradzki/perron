@@ -12,6 +12,11 @@ import { Segment, SegmentedControl, type SegmentedControlProps } from './Segment
 /** The spy every story's control reports to; a play that asserts on it clears it first. */
 const onChange = fn()
 
+/** A one-line segment's height: the track's, size.control-height.md, less its space.100 padding. */
+const oneLineSegment = () =>
+  parseFloat(rendered('size-control-height-md', 'height')) -
+  2 * parseFloat(rendered('space-100', 'height'))
+
 /** A stop's departures by mode: four segments, "All" first. */
 const modes = (
   <>
@@ -268,9 +273,7 @@ export const LongLabels: Story = {
     await expect(container.scrollWidth).toBe(container.clientWidth)
     await expect(control.scrollWidth).toBe(control.clientWidth)
     const longest = canvas.getByRole('button', { name: 'Data feed problems' })
-    await expect(longest.getBoundingClientRect().height).toBeGreaterThan(
-      parseFloat(rendered('size-segment', 'height')),
-    )
+    await expect(longest.getBoundingClientRect().height).toBeGreaterThan(oneLineSegment())
   },
 }
 
@@ -306,9 +309,7 @@ export const LabelShapes: Story = {
       )
     }
     const list = canvas.getByRole('button', { name: 'Data feed problems' })
-    await expect(list.getBoundingClientRect().height).toBeGreaterThan(
-      parseFloat(rendered('size-segment', 'height')),
-    )
+    await expect(list.getBoundingClientRect().height).toBeGreaterThan(oneLineSegment())
     // the element wraps with the text before it, whole, on a line below that text's first line: its
     // one box starts at or below the bottom of the box the text's first line gives
     const element = within(list).getByText('problems')

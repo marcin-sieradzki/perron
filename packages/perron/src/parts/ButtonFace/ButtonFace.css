@@ -1,0 +1,96 @@
+/* ButtonFace: what Button and LinkButton draw alike, written once for both roots, so the two can't
+   drift (docs/components/README.md, Shared parts). Each rule selects both: the box at each size, the
+   label, the icons, and the neutral colours of each variant with their hover and pressed fills.
+   Button.css adds the brand colour, the toggle and the disabled look; LinkButton.css what a link
+   adds. Every state changes colours only, at once, and the colour is set on the root, which the
+   label and the icons take. */
+
+/* The box: a step of the control-height scale, the medium one by default. Every variant draws the
+   edge, transparent where it shows none, so all share one box. The pointer a <button> lacks, and
+   the one an <a href> keeps when a render element drops the href. */
+.pn-Button,
+.pn-LinkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--perron-space-200);
+  block-size: var(--perron-size-control-height-md);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--perron-space-400);
+  border: var(--perron-border-width-025) solid transparent;
+  border-radius: var(--perron-radius-md);
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.pn-Button[data-size='small'],
+.pn-LinkButton[data-size='small'] {
+  gap: var(--perron-space-150);
+  block-size: var(--perron-size-control-height-sm);
+  padding-inline: var(--perron-space-300);
+}
+
+.pn-Button[data-full-width],
+.pn-LinkButton[data-full-width] {
+  inline-size: 100%;
+}
+
+.pn-Button-label,
+.pn-LinkButton-label {
+  font: var(--perron-typography-label);
+  letter-spacing: var(--perron-typography-label-tracking);
+}
+
+/* The icon step follows the size: icon.size.400 in small and medium. */
+.pn-Button-startIcon,
+.pn-Button-endIcon,
+.pn-LinkButton-startIcon,
+.pn-LinkButton-endIcon {
+  display: inline-flex;
+  flex: none;
+  --perron-icon-size: var(--perron-icon-size-400);
+}
+
+/* solid, in ink. Button's brand colour and its toggle, more specific, come after in Button.css. */
+
+.pn-Button[data-variant='solid'],
+.pn-LinkButton[data-variant='solid'] {
+  border-color: transparent;
+  background-color: var(--perron-color-surface-inverse);
+  color: var(--perron-color-text-inverse);
+}
+
+@media (hover: hover) {
+  .pn-Button[data-variant='solid']:hover:not([data-disabled]),
+  .pn-LinkButton[data-variant='solid']:hover:not([data-disabled]) {
+    background-color: var(--perron-color-surface-inverse-hover);
+  }
+}
+
+.pn-Button[data-variant='solid']:active:not([data-disabled]),
+.pn-LinkButton[data-variant='solid']:active:not([data-disabled]) {
+  background-color: var(--perron-color-surface-inverse-pressed);
+}
+
+/* outline, in ink, and the hover and pressed layers every quiet control shares, in either colour */
+
+.pn-Button[data-variant='outline'],
+.pn-LinkButton[data-variant='outline'] {
+  border-color: var(--perron-color-border-control);
+  background-color: transparent;
+  color: var(--perron-color-text-primary);
+}
+
+@media (hover: hover) {
+  .pn-Button[data-variant='outline']:hover:not([data-disabled]),
+  .pn-LinkButton[data-variant='outline']:hover:not([data-disabled]) {
+    background-color: var(--perron-color-surface-hover);
+  }
+}
+
+.pn-Button[data-variant='outline']:active:not([data-disabled]),
+.pn-LinkButton[data-variant='outline']:active:not([data-disabled]) {
+  background-color: var(--perron-color-surface-selected);
+}

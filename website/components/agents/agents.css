@@ -25,7 +25,7 @@
 .agents-nav-link {
   display: flex;
   align-items: center;
-  min-block-size: var(--perron-size-segment);
+  min-block-size: var(--perron-size-control-height-sm);
   padding-inline: var(--perron-space-200);
   border-radius: var(--perron-radius-md);
   font: var(--perron-typography-body-sm);

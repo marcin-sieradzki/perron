@@ -4,24 +4,27 @@ The spacing, radius and border tokens.
 
 ## Space
 
-Every padding, margin and gap comes from the spacing scale: nine steps from 2 to 32 px on a 4 px base. The number divided by 100 is the count of 4 px units, so `space.300` is 12 px.
+Every padding, margin and gap comes from the spacing scale: twelve steps from 2 to 96 px on a 4 px base. The number divided by 100 is the count of 4 px units, so `space.300` is 12 px. The steps up to 32 px space a component and a panel; 48, 64 and 96 px space a page: its sections, and the room round its hero block.
 
 - Parts of a detail panel sit 12 px apart (`space.300`), and blocks of a pane 24 px apart (`space.600`).
 - Panels sit 12 px from the screen edge and from each other (`size.panel-gap`, on [Layout](layout.md)).
 
 <!-- tokens: space.* -->
 
-| Token       | Value  |
-| ----------- | ------ |
-| `space.050` | `2px`  |
-| `space.100` | `4px`  |
-| `space.150` | `6px`  |
-| `space.200` | `8px`  |
-| `space.300` | `12px` |
-| `space.400` | `16px` |
-| `space.500` | `20px` |
-| `space.600` | `24px` |
-| `space.800` | `32px` |
+| Token        | Value  | Use                                                                                             |
+| ------------ | ------ | ----------------------------------------------------------------------------------------------- |
+| `space.050`  | `2px`  | The finest gap: a pill's block padding, a wrapped segment's lines kept off its fill             |
+| `space.100`  | `4px`  | Tight padding: a segmented control's track, a popup round its rows, the top bar above and below |
+| `space.150`  | `6px`  | Between an icon and its label in a small button or a chip                                       |
+| `space.200`  | `8px`  | Between an icon and its label in a button, and between the items of a row                       |
+| `space.300`  | `12px` | Between the parts of a detail panel; the side padding of a small button, a segment or a chip    |
+| `space.400`  | `16px` | The side padding of a button and of the top bar                                                 |
+| `space.500`  | `20px` | The padding of a roomy panel or card, between a button's padding and a pane's block gap         |
+| `space.600`  | `24px` | Between the blocks of a pane                                                                    |
+| `space.800`  | `32px` | Between the sections of a panel or a long page                                                  |
+| `space.1200` | `48px` | Between the sections of a page, such as the docs site's home                                    |
+| `space.1600` | `64px` | Above and below a page's hero block, and between its largest regions                            |
+| `space.2400` | `96px` | Round a wide page's hero block: the largest gap on a screen                                     |
 
 <!-- /tokens -->
 

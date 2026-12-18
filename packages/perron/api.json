@@ -1810,7 +1810,8 @@
         "optional": true,
         "type": [
           "\"large\"",
-          "\"medium\""
+          "\"medium\"",
+          "\"small\""
         ]
       },
       "style": {

@@ -10,7 +10,13 @@ export interface Token {
   name: string
   type: string
   value: unknown
+  /**
+   * What the token is for. A deprecated token's opens with "Deprecated:" and its `$deprecated`
+   * text, so every table, data file and design file that shows the description shows that too.
+   */
   description?: string
+  /** `$deprecated`: `true`, or what to use instead */
+  deprecated?: true | string
   extensions?: Json
 }
 
@@ -44,6 +50,18 @@ export const MODIFIER_MEDIA: Record<string, Record<string, string>> = {
 const REF = /^\{([^{}]+)\}$/
 const isObject = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v)
 
+/** A token's description and deprecation, the deprecation leading the description when there is one. */
+function described(node: Json): Pick<Token, 'description' | 'deprecated'> {
+  const description = node.$description as string | undefined
+  const deprecated = node.$deprecated as boolean | string | undefined
+  if (!deprecated) return { description }
+  const instead = deprecated === true ? '' : deprecated
+  return {
+    description: ['Deprecated:', instead, description].filter(Boolean).join(' '),
+    deprecated: deprecated === true ? true : deprecated,
+  }
+}
+
 function flatten(tree: Json, inheritedType: string | undefined, path: string[], out: Token[]) {
   const groupType = (tree.$type as string | undefined) ?? inheritedType
   for (const [key, node] of Object.entries(tree)) {
@@ -58,7 +76,7 @@ function flatten(tree: Json, inheritedType: string | undefined, path: string[], 
         name: here.join('.'),
         type,
         value: node.$value,
-        description: node.$description as string | undefined,
+        ...described(node),
         extensions: node.$extensions as Json | undefined,
       })
     } else flatten(node, groupType, here, out)

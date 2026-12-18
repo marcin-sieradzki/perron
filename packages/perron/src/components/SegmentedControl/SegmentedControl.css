@@ -4,11 +4,15 @@
 
 /* As wide as its segments, never wider than its container (CR-9). The padding is focus.offset plus
    focus.width, so a focused segment's ring reaches the track's edge and is never clipped (CR-7);
-   the segments stretch to the tallest, so a wrapped label keeps every segment one height. */
+   the segments stretch to the tallest, so a wrapped label keeps every segment one height. The track
+   is size.control-height.md tall, padding included, like every control it shares a row with; its
+   segments fill what the padding leaves. */
 .pn-SegmentedControl {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: stretch;
   max-inline-size: 100%;
+  min-block-size: var(--perron-size-control-height-md);
   gap: var(--perron-space-100);
   padding: var(--perron-space-100);
   border-radius: var(--perron-radius-lg);
@@ -20,15 +24,14 @@
    evenly, so in a narrow track a label narrower than its share keeps its whole width and a longer
    one wraps, breaking a word only when the word is wider than the share, where shrinking each in
    proportion to its label would break a short word mid-word. The
-   block padding keeps a wrapped label's lines off the raised fill's edges; a one-line segment stays
-   size.segment tall. */
+   block padding keeps a wrapped label's lines off the raised fill's edges; a one-line segment
+   stretches to the track's height less its padding. */
 .pn-Segment {
   display: inline-flex;
   flex: 1 1 0;
   max-inline-size: max-content;
   align-items: center;
   justify-content: center;
-  min-block-size: var(--perron-size-segment);
   margin: 0;
   padding-block: var(--perron-space-050);
   padding-inline: var(--perron-space-300);

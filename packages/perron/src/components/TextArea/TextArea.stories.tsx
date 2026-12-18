@@ -54,8 +54,8 @@ type StoryArgs = Parameters<NonNullable<Story['render']>>[0]
 const boxIn = (scope: HTMLElement, name: string | RegExp = LABEL) =>
   within(scope).getByRole<HTMLTextAreaElement>('textbox', { name })
 
-/** `size.input` in pixels, as it renders on a block size. */
-const inputHeight = () => Number.parseFloat(rendered('size-input', 'block-size'))
+/** `size.control-height.md` in pixels, as it renders on a block size. */
+const inputHeight = () => Number.parseFloat(rendered('size-control-height-md', 'block-size'))
 
 /** Renders `args` in `locale` on the server, as the owned-strings check reads a render. */
 const markup = (args: TextAreaProps, locale: Locale) =>

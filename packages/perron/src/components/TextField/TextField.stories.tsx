@@ -381,8 +381,10 @@ export const LongWords: Story = {
     }
     const input = canvasElement.querySelector<HTMLInputElement>('.pn-TextField')!
     const box = input.getBoundingClientRect()
-    // one line that scrolls inside the box, which keeps size.input and the frame's width
-    await expect(box.height).toBe(Number.parseFloat(rendered('size-input', 'block-size')))
+    // one line that scrolls inside the box, which keeps size.control-height.md and the frame's width
+    await expect(box.height).toBe(
+      Number.parseFloat(rendered('size-control-height-md', 'block-size')),
+    )
     await expect(box.right).toBeLessThanOrEqual(bounds.right + 0.5)
     await expect(input.scrollWidth).toBeGreaterThan(input.clientWidth)
     await expect(frame.scrollWidth).toBeLessThanOrEqual(frame.clientWidth)

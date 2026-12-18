@@ -57,18 +57,18 @@ Sizes come from one scale, numbered like the spacing scale: the number divided b
 
 <!-- tokens: font.size.* -->
 
-| Token            | Value  |
-| ---------------- | ------ |
-| `font.size.275`  | `11px` |
-| `font.size.300`  | `12px` |
-| `font.size.325`  | `13px` |
-| `font.size.350`  | `14px` |
-| `font.size.400`  | `16px` |
-| `font.size.500`  | `20px` |
-| `font.size.600`  | `24px` |
-| `font.size.700`  | `28px` |
-| `font.size.800`  | `32px` |
-| `font.size.1200` | `48px` |
+| Token            | Value  | Use                                                                      |
+| ---------------- | ------ | ------------------------------------------------------------------------ |
+| `font.size.275`  | `11px` | Overlines and tags, counts in chips and tabs, chart axes                 |
+| `font.size.300`  | `12px` | Captions, small labels, line badges and figures in lists and tables      |
+| `font.size.325`  | `13px` | Labels of buttons, tabs, chips and list rows, and supporting sentences   |
+| `font.size.350`  | `14px` | Body text in panels and dialogs, text typed into fields, and card titles |
+| `font.size.400`  | `16px` | Page intros, the top bar clock and departure countdowns                  |
+| `font.size.500`  | `20px` | Panel titles, such as a stop, and the wordmark                           |
+| `font.size.600`  | `24px` | Dialog and page titles, and a stat's figure on phones                    |
+| `font.size.700`  | `28px` | A stat's key figure                                                      |
+| `font.size.800`  | `32px` | The hero headline and the kiosk clock on phones                          |
+| `font.size.1200` | `48px` | The hero headline and the kiosk clock                                    |
 
 <!-- /tokens -->
 

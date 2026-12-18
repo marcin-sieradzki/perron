@@ -6,13 +6,15 @@
 /* The box takes the frame's width (CR-11) and the height its rows and padding give it, never less
    than a text field's; its words wrap, a word longer than its line breaks (CR-7), and they scroll
    inside it, the person dragging it taller, never wider (CR-14). The block padding is half of what
-   size.input leaves round one line inside the edge, so one row is a text field's height. */
+   size.control-height.md leaves round one line inside the edge, so one row is a text field's height. */
 .pn-TextArea {
   box-sizing: border-box;
   inline-size: 100%;
-  min-block-size: var(--perron-size-input);
+  min-block-size: var(--perron-size-control-height-md);
   margin: 0;
-  padding-block: calc((var(--perron-size-input) - 1lh - 2 * var(--perron-border-width-025)) / 2);
+  padding-block: calc(
+    (var(--perron-size-control-height-md) - 1lh - 2 * var(--perron-border-width-025)) / 2
+  );
   padding-inline: var(--perron-space-300);
   border: var(--perron-border-width-025) solid var(--perron-color-border-control);
   border-radius: var(--perron-radius-md);

@@ -1,15 +1,15 @@
 /* The components index (Components.dc.html): a glass sidebar over the map beside the sections of
    cards, which stack under it when the column is too narrow for both. Tokens only; the few
-   measures with no token of their own are counted in control heights, size.control. */
+   measures with no token of their own are counted in control heights, size.control-height.md. */
 
 .catalogue {
   /* about the mockup's 220 px sidebar and 560 px column, in control heights, the sidebar a card
      wide so that four columns of cards fit beside it in the site's width */
-  --catalogue-sidebar: calc(6 * var(--perron-size-control));
-  --catalogue-column: calc(16 * var(--perron-size-control));
+  --catalogue-sidebar: calc(6 * var(--perron-size-control-height-md));
+  --catalogue-column: calc(16 * var(--perron-size-control-height-md));
   /* a card's narrowest width and its preview's least height, as the mockup's 208 by 196 px card */
-  --catalogue-card-min: calc(6 * var(--perron-size-control));
-  --catalogue-preview-min: calc(4 * var(--perron-size-control));
+  --catalogue-card-min: calc(6 * var(--perron-size-control-height-md));
+  --catalogue-preview-min: calc(4 * var(--perron-size-control-height-md));
 
   display: flex;
   flex-wrap: wrap;
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--perron-space-200);
-  min-block-size: var(--perron-size-segment);
+  min-block-size: var(--perron-size-control-height-sm);
   padding-inline: var(--perron-space-300);
   border-radius: var(--perron-radius-md);
   font: var(--perron-typography-body-sm);

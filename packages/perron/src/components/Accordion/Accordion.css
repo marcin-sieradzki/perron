@@ -19,16 +19,16 @@
 }
 
 /* a flex row as wide as the header: the title grows and wraps, the chevron keeps its size, level
-   with the title's first line, and one line of title makes the row size.button tall (CR-7). Its
+   with the title's first line, and one line of title makes the row size.control-height.md tall (CR-7). Its
    words break anywhere, as the row takes its container's width. */
 .pn-AccordionItem-trigger {
   display: flex;
   align-items: flex-start;
   gap: var(--perron-space-200);
   inline-size: 100%;
-  min-block-size: var(--perron-size-button);
+  min-block-size: var(--perron-size-control-height-md);
   margin: 0;
-  padding-block: calc((var(--perron-size-button) - 1lh) / 2);
+  padding-block: calc((var(--perron-size-control-height-md) - 1lh) / 2);
   padding-inline: var(--perron-space-300);
   border: 0;
   border-radius: 0;

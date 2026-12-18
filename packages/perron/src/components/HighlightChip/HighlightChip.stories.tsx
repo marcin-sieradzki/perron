@@ -89,7 +89,7 @@ const _default = {
     // narrowed to a few characters' width, the chip wraps inside itself, grows taller and stays
     // inside the canvas (CR-7); then the canvas is restored
     const oneLine = chip.getBoundingClientRect().height
-    canvasElement.style.inlineSize = '4ch'
+    canvasElement.style.inlineSize = '5ch'
     try {
       const box = chip.getBoundingClientRect()
       const canvas = canvasElement.getBoundingClientRect()

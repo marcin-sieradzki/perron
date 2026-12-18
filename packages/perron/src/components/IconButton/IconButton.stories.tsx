@@ -92,18 +92,23 @@ const disabledSkipped: Play = async ({ args, canvasElement }) => {
   await expect(args.onClick).not.toHaveBeenCalled()
 }
 
-/** The root is a `size.control` square, as in `medium`, and the icon renders at `icon.size.450`. */
-const largeSquare: Play = async ({ args, canvasElement }) => {
-  const button = within(canvasElement).getByRole('button', { name: args.label })
-  const control = Number.parseFloat(resolve('width', 'var(--perron-size-control)'))
-  const box = button.getBoundingClientRect()
-  await expect(box.width).toBe(control)
-  await expect(box.height).toBe(control)
-  const svg = button.querySelector('svg')!.getBoundingClientRect()
-  const step = Number.parseFloat(resolve('width', 'var(--perron-icon-size-450)'))
-  await expect(svg.width).toBe(step)
-  await expect(svg.height).toBe(step)
-}
+/**
+ * The root is a square of the control height its `size` names, and the icon renders at the step
+ * that height takes.
+ */
+const square =
+  (height: 'sm' | 'md' | 'lg', step: '400' | '450'): Play =>
+  async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: args.label })
+    const side = Number.parseFloat(resolve('width', `var(--perron-size-control-height-${height})`))
+    const box = button.getBoundingClientRect()
+    await expect(box.width).toBe(side)
+    await expect(box.height).toBe(side)
+    const svg = button.querySelector('svg')!.getBoundingClientRect()
+    const glyph = Number.parseFloat(resolve('width', `var(--perron-icon-size-${step})`))
+    await expect(svg.width).toBe(glyph)
+    await expect(svg.height).toBe(glyph)
+  }
 
 /** The disabled brand button has the `color.surface.inset` fill and a transparent edge. */
 const brandDisabled: Play = async ({ args, canvasElement }) => {
@@ -115,9 +120,23 @@ const brandDisabled: Play = async ({ args, canvasElement }) => {
   await expect(style.borderColor).toBe(resolve('borderColor', 'transparent'))
 }
 
+const neutralSmallDefault = {
+  args: { color: 'neutral', size: 'small' },
+  play: square('sm', '400'),
+} satisfies Story
+
+const neutralSmallDisabled = {
+  args: { color: 'neutral', size: 'small', disabled: true },
+} satisfies Story
+
 const neutralMediumDefault = {
   args: { color: 'neutral', size: 'medium', onClick: fn() },
   play: activates,
+} satisfies Story
+
+const neutralMediumSquare = {
+  args: { color: 'neutral', size: 'medium' },
+  play: square('md', '400'),
 } satisfies Story
 
 const neutralMediumHover = {
@@ -137,7 +156,7 @@ const neutralMediumDisabled = {
 
 const neutralLargeDefault = {
   args: { ...help, color: 'neutral', size: 'large' },
-  play: largeSquare,
+  play: square('lg', '450'),
 } satisfies Story
 
 const neutralLargeDisabled = {
@@ -158,6 +177,14 @@ const brandMediumDisabled = {
   play: brandDisabled,
 } satisfies Story
 
+const brandSmallDefault = {
+  args: { color: 'brand', size: 'small' },
+} satisfies Story
+
+const brandSmallDisabled = {
+  args: { color: 'brand', size: 'small', disabled: true },
+} satisfies Story
+
 const brandLargeDefault = {
   args: { ...help, color: 'brand', size: 'large' },
 } satisfies Story
@@ -172,6 +199,7 @@ export const Default: Story = {
   play: async (context) => {
     await neutralMediumDefault.play(context)
     await neutralMediumFocus.play(context)
+    await neutralMediumSquare.play(context)
   },
 }
 
@@ -179,8 +207,10 @@ export const Default: Story = {
 export const Variants: Story = {
   ...showcase<StoryArgs>(
     [
+      { label: 'Neutral, small', story: neutralSmallDefault },
       { label: 'Neutral, medium', story: neutralMediumHover },
       { label: 'Neutral, large', story: neutralLargeDefault },
+      { label: 'Brand, small', story: brandSmallDefault },
       { label: 'Brand, medium', story: brandMediumHover },
       { label: 'Brand, large', story: brandLargeDefault },
     ],
@@ -192,8 +222,10 @@ export const Variants: Story = {
 export const Disabled: Story = {
   ...showcase<StoryArgs>(
     [
+      { label: 'Neutral, small', story: neutralSmallDisabled },
       { label: 'Neutral, medium', story: neutralMediumDisabled },
       { label: 'Neutral, large', story: neutralLargeDisabled },
+      { label: 'Brand, small', story: brandSmallDisabled },
       { label: 'Brand, medium', story: brandMediumDisabled },
       { label: 'Brand, large', story: brandLargeDisabled },
     ],

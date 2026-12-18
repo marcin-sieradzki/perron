@@ -60,8 +60,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--perron-space-150);
-  block-size: var(--perron-size-control);
-  min-inline-size: var(--perron-size-control);
+  block-size: var(--perron-size-control-height-md);
+  min-inline-size: var(--perron-size-control-height-md);
   margin: 0;
   padding-block: 0;
   padding-inline: var(--perron-space-300);
@@ -75,7 +75,7 @@
 
 /* Square both ways, so a vertical toolbar's stretch can't widen it beside a labelled button. */
 .pn-ToolbarButton[data-icon-only] {
-  inline-size: var(--perron-size-control);
+  inline-size: var(--perron-size-control-height-md);
   padding-inline: 0;
 }
 

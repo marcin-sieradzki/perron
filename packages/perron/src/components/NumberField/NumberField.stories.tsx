@@ -650,8 +650,10 @@ export const LongWords: Story = {
     const input = canvasElement.querySelector<HTMLInputElement>('.pn-NumberField-input')!
     const group = groupOf(input)
     const box = group.getBoundingClientRect()
-    // one line that scrolls inside the box, which keeps size.input and the frame's width
-    await expect(box.height).toBe(Number.parseFloat(rendered('size-input', 'block-size')))
+    // one line that scrolls inside the box, which keeps size.control-height.md and the frame's width
+    await expect(box.height).toBe(
+      Number.parseFloat(rendered('size-control-height-md', 'block-size')),
+    )
     await expect(box.right).toBeLessThanOrEqual(bounds.right + 0.5)
     await expect(input.scrollWidth).toBeGreaterThan(input.clientWidth)
     for (const button of group.querySelectorAll('button')) {
@@ -676,7 +678,7 @@ export const Steppers: Story = {
         await expect(getComputedStyle(button).color).toBe(colour('--perron-color-text-secondary'))
         await expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
         const box = button.getBoundingClientRect()
-        const control = Number.parseFloat(rendered('size-control', 'block-size'))
+        const control = Number.parseFloat(rendered('size-control-height-sm', 'block-size'))
         await expect(box.width).toBe(control)
         await expect(box.height).toBe(control)
       }

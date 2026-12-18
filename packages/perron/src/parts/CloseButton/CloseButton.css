@@ -1,4 +1,4 @@
-/* The close button: the close icon in a size.control square, secondary ink at rest, primary on the
+/* The close button: the close icon in a size.control-height.sm square, secondary ink at rest, primary on the
    hover surface, and the selected surface while pressed. Focus is the ring perron.css draws. */
 .pn-CloseButton {
   --perron-icon-size: var(--perron-icon-size-400);
@@ -6,8 +6,8 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  inline-size: var(--perron-size-control);
-  block-size: var(--perron-size-control);
+  inline-size: var(--perron-size-control-height-sm);
+  block-size: var(--perron-size-control-height-sm);
   margin: 0;
   padding: 0;
   border: 0;

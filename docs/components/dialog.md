@@ -23,7 +23,7 @@ Penpot page `Components/Dialog`. Family: Panels (the contract's [Families](READM
 
 Dialog is one component that takes its words and controls as props, `title`, `description`, `children`, `actions` and `trigger`, and renders every Base UI part itself, with the popup as its root, the element `ref`, `className`, `style` and the rest props reach: the registry gives Dialog one entry for all eight parts, `Dialog.Root` renders no element of its own, and the popup is the one element a caller would style or measure, while a compound would need the Toolbar spec's exception to "one component per folder" with no part a caller needs to place.
 
-The close button is the `CloseButton` shared part, in `packages/perron/src/parts/CloseButton/`, rendered through `Dialog.Close`'s `render`, its `label` the dialog's owned "Close" or `closeLabel`. The part is a `<button>` in a `size.control` square with `radius.md`, the `close` icon at `icon.size.400` in `color.text.secondary`, `color.text.primary` on `color.surface.hover`, `color.surface.selected` while pressed, its label in the `VisuallyHidden` part. Dialog takes no dependency on IconButton: one part, drawn once, serves Dialog, Sheet, Popover and Toast.
+The close button is the `CloseButton` shared part, in `packages/perron/src/parts/CloseButton/`, rendered through `Dialog.Close`'s `render`, its `label` the dialog's owned "Close" or `closeLabel`. The part is a `<button>` in a `size.control-height.sm` square with `radius.md`, the `close` icon at `icon.size.400` in `color.text.secondary`, `color.text.primary` on `color.surface.hover`, `color.surface.selected` while pressed, its label in the `VisuallyHidden` part. Dialog takes no dependency on IconButton: one part, drawn once, serves Dialog, Sheet, Popover and Toast.
 
 | Part (Penpot layer) | What it is                                                                                                                                                                           | Base UI part                                  | Class                   | `slotProps` key |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ----------------------- | --------------- |
@@ -124,7 +124,7 @@ The popup is padded `space.600`, its parts `space.300` apart, with the actions a
 | `title`               | rest    | `color`                     | `color.text.primary`                                                          |
 | `close`               | rest    | `margin-block`              | `calc(-1 * space.100)`                                                        |
 | `close`               | rest    | `margin-inline-end`         | `calc(-1 * space.200)`                                                        |
-| `close`               | rest    | `inline-size`, `block-size` | `size.control`, from the `CloseButton` part                                   |
+| `close`               | rest    | `inline-size`, `block-size` | `size.control-height.sm`, from the `CloseButton` part                         |
 | `close`               | rest    | `--perron-icon-size`        | `icon.size.400`, from the `CloseButton` part                                  |
 | `close`               | rest    | `background-color`          | `transparent`, from the `CloseButton` part                                    |
 | `close`               | rest    | `color`                     | `color.text.secondary`, from the `CloseButton` part                           |
@@ -179,7 +179,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the closed dialog renders nothing, and Base UI hides the page behind the open one with `aria-hidden`.
 - [ ] Native semantics first: Base UI's `dialog` role, a native `<h2>` for the title, native `<button>`s for the trigger and the close button, and no ARIA of Perron's own.
 - [ ] Focus moves in reading order and returns on close: the header comes first in the DOM, then the description, the content and the actions, as on screen; opening moves focus into the popup and closing, by any reason, returns it to the trigger, also for a dialog open at first render (CR-5).
-- [ ] Every target is at least `size.target-min` square: the close button, `size.control` (34 px) square.
+- [ ] Every target is at least `size.target-min` square: the close button, `size.control-height.sm` (32 px) square.
 - [ ] Loops stop when the system asks for less motion: none here; the dialog has no loop and no transition (CR-10).
 
 ## Owned strings

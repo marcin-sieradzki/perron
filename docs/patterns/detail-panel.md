@@ -145,7 +145,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; a closed panel is unmounted, or `hidden` when `slotProps.portal.keepMounted` keeps it, as the Sheet does.
 - [ ] Native semantics first: the `h2` from DetailHeader, `<button>` for the close button and the trigger, and Base UI's `dialog` role on the root; the panel adds only `aria-labelledby`.
 - [ ] Focus moves in reading order and returns on close: the popup, then the header's action, under the title it acts on, then the close button, the last control of the header as the Sheet places it in every sheet, then the body; Base UI returns focus to the trigger or to the element focused before.
-- [ ] Every target is at least `size.target-min` square: the close button, `size.control`; the action's controls keep their own sizes.
+- [ ] Every target is at least `size.target-min` square: the close button, `size.control-height.sm`; the action's controls keep their own sizes.
 - [ ] Loops stop when the system asks for less motion: none here; the slide reads `duration.sheet`, which the tokens shorten to 0.01 ms.
 
 ## Owned strings

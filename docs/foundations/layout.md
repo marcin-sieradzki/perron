@@ -65,25 +65,47 @@ From lowest to highest: map controls, the overview sheet, the highlight chip, th
 
 <!-- /tokens -->
 
+## Control heights
+
+Every control that can share a row with another takes its height from one scale, so a button, an icon button, a segmented control, a chip and a field side by side line up. A control's `size` prop is its box height, and the icon inside follows: `small` is `size.control-height.sm`, `medium` is `md` and `large` is `lg`. A field has no `size` and is `md`; a button inside a field, such as a stepper or a clear button, is `sm`, so it fits the field's box.
+
+| Step | Icon inside     | Controls                                                                                                                                                                                               |
+| ---- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sm` | `icon.size.400` | Small Button, LinkButton and IconButton, FilterChip, the close button (CloseButton), NumberField's steppers                                                                                            |
+| `md` | `icon.size.400` | Button, LinkButton and IconButton by default, SegmentedControl's track, ToolbarButton, HighlightChip, a tab, an accordion header, TextField, SearchField, NumberField, Select, TextArea's least height |
+| `lg` | `icon.size.450` | Large IconButton, for an icon drawn on the 18 px grid                                                                                                                                                  |
+
+A dense row, such as the top bar's filters and its language link, takes `sm`.
+
+<!-- tokens: size.control-height.* -->
+
+| Token                    | Value  | Use                                                                                                                                                                                                                  |
+| ------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size.control-height.sm` | `32px` | Dense rows, such as the top bar's filters: a small button, link button or icon button, a filter chip, and a button inside a field (a stepper, the clear and close buttons)                                           |
+| `size.control-height.md` | `36px` | The default: a button, link button, icon button, a segmented control's track, a toolbar, a highlight chip, a tab, an accordion header, and every field: text, search, number, select, and a text area's least height |
+| `size.control-height.lg` | `40px` | A large icon button, round an icon drawn on the 18 px grid, such as the top bar's About                                                                                                                              |
+
+<!-- /tokens -->
+
 ## Other layout properties
 
 A measure lives here when two places must agree on it, such as a component and the list that virtualises its rows. A measure only one component's CSS reads stays in that CSS.
 
 <!-- tokens: size.control size.button size.button-sm size.input size.segment size.badge size.badge-lg size.meter-track size.checkbox size.dialog-width size.vehicle-row size.target-min -->
 
-| Token               | Value   | Use                                                                      |
-| ------------------- | ------- | ------------------------------------------------------------------------ |
-| `size.control`      | `34px`  | Icon buttons and filter chips                                            |
-| `size.button`       | `36px`  | Height of a button, a link button, a tab and an accordion header         |
-| `size.button-sm`    | `30px`  | Height of a small button or link button                                  |
-| `size.input`        | `38px`  | Height of text, number and search fields and of selects                  |
-| `size.segment`      | `32px`  | Height of an item in a segmented control                                 |
-| `size.badge`        | `22px`  | Height of a line badge; a disruption card header is at least this tall   |
-| `size.badge-lg`     | `34px`  | Large line badge height                                                  |
-| `size.meter-track`  | `6px`   | Height of a meter's, a progress bar's or a slider's track                |
-| `size.checkbox`     | `16px`  | The box of a checkbox, and of a menu's checkbox item                     |
-| `size.dialog-width` | `440px` | Widest a dialog or alert dialog gets: about 60 characters of body a line |
-| `size.vehicle-row`  | `52px`  | Vehicle table row height (virtualised list relies on it)                 |
-| `size.target-min`   | `24px`  | Smallest touch or pointer target, from WCAG 2.2 target size (minimum)    |
+| Token               | Value                           | Use                                                                                                                                                 |
+| ------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size.control`      | `36px` (size.control-height.md) | Deprecated: Use size.control-height.md, or size.control-height.sm for a filter chip or a button inside a field. The old icon button and chip square |
+| `size.button`       | `36px` (size.control-height.md) | Deprecated: Use size.control-height.md. The old medium button height                                                                                |
+| `size.button-sm`    | `32px` (size.control-height.sm) | Deprecated: Use size.control-height.sm. The old small button height, 30 px before                                                                   |
+| `size.input`        | `36px` (size.control-height.md) | Deprecated: Use size.control-height.md. The old field height, 38 px before                                                                          |
+| `size.segment`      | `32px` (size.control-height.sm) | Deprecated: Use size.control-height.md for the segmented control's track; its segments fill it. The old segment height                              |
+| `size.badge`        | `22px`                          | Height of a line badge; a disruption card header is at least this tall                                                                              |
+| `size.badge-lg`     | `34px`                          | Large line badge height                                                                                                                             |
+| `size.meter-track`  | `6px`                           | Height of a meter's, a progress bar's or a slider's track                                                                                           |
+| `size.checkbox`     | `16px`                          | The box of a checkbox, and of a menu's checkbox item                                                                                                |
+| `size.dialog-width` | `440px`                         | Widest a dialog or alert dialog gets: about 60 characters of body a line                                                                            |
+| `size.vehicle-row`  | `52px`                          | Vehicle table row height (virtualised list relies on it)                                                                                            |
+| `size.target-min`   | `24px`                          | Smallest touch or pointer target, from WCAG 2.2 target size (minimum)                                                                               |
 
 <!-- /tokens -->

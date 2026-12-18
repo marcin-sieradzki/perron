@@ -41,7 +41,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--perron-space-150);
-  min-block-size: var(--perron-size-button);
+  min-block-size: var(--perron-size-control-height-md);
   margin: 0;
   padding-block: 0;
   padding-inline: var(--perron-space-300);

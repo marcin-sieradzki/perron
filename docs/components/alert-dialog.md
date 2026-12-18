@@ -159,7 +159,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the closed alert dialog renders nothing, and Base UI hides the page behind the open one with `aria-hidden`.
 - [ ] Native semantics first: Base UI's `alertdialog` role, a native `<h2>` for the title, native `<button>`s for the trigger and the caller's Buttons in `actions`, and no ARIA of Perron's own.
 - [ ] Focus moves in reading order and returns on close: the title comes first in the DOM, then the description and the buttons in `actions`, Cancel first, as on screen; opening moves focus to Cancel, the answer that changes nothing, and closing, by Esc or by the caller's `open`, returns it to the trigger, also for an alert dialog open at first render (CR-5). After a press on the backdrop, Base UI moves focus to `<body>`, and the next Tab lands on the last button in `actions`, not on Cancel, and Shift+Tab reaches the page's tabbable elements before the portal, each `aria-hidden` but focusable and operable, the trigger among them (Keyboard and ARIA).
-- [ ] Every target is at least `size.target-min` square: the buttons in `actions` are the caller's, and a [Button](button.md) at its `medium` size is `size.button` (36 px) tall and wider than tall.
+- [ ] Every target is at least `size.target-min` square: the buttons in `actions` are the caller's, and a [Button](button.md) at its `medium` size is `size.control-height.md` (36 px) tall and wider than tall.
 - [ ] Loops stop when the system asks for less motion: none here; the alert dialog has no loop and no transition (CR-10).
 
 ## Owned strings
