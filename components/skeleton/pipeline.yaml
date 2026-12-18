@@ -1,0 +1,9 @@
+# Written by npm run factory; never by hand.
+component: Skeleton
+layer: component
+deferred:
+  at: 2026-12-18T18:37:32.868Z
+stages:
+  brief:
+    status: running
+    started: 2026-12-18T18:37:42.469Z

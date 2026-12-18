@@ -90,6 +90,15 @@
     "dependsOn": []
   },
   {
+    "name": "Skeleton",
+    "layer": "component",
+    "category": "Feedback",
+    "status": "designing",
+    "baseUiParts": [],
+    "penpotPath": "Components/Skeleton",
+    "dependsOn": []
+  },
+  {
     "name": "VehicleDot",
     "layer": "component",
     "category": "Transit",
