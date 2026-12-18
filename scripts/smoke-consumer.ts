@@ -136,7 +136,15 @@ createRoot(document.getElementById('app')!).render(
   if (answer.isError || !first?.text?.includes(warning))
     fail('the MCP server did not answer list_tokens')
   const [button] = (component.content ?? []) as { text?: string }[]
-  if (component.isError || !button?.text?.includes(`"import": "import { Button }`))
+  // the answer is compact JSON: read it, rather than match its spacing
+  const record = (() => {
+    try {
+      return JSON.parse(button?.text ?? '') as { import?: string }
+    } catch {
+      return undefined
+    }
+  })()
+  if (component.isError || !record?.import?.startsWith('import { Button }'))
     fail('the MCP server did not answer get_component from the installed data')
   rmSync(app, { recursive: true, force: true })
   console.log(`smoke-consumer: ${[...packs.keys()].join(' and ')} install, build and answer`)
