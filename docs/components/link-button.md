@@ -17,7 +17,7 @@ Use LinkButton for a link shaped like a button, which takes the reader to anothe
 
 ## Anatomy
 
-Penpot page `Components/LinkButton`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`, and LinkButton wears Button's treatment). Shared parts: none.
+Penpot page `Components/LinkButton`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`, and LinkButton wears Button's treatment). Shared parts: `ButtonFace`, which renders the icons and the label and draws what LinkButton shares with Button: the box at each size, the label, the icons, and the `neutral` colour of each variant with its hover and pressed fills. `LinkButton.css` adds only the undecorated text.
 
 LinkButton has no Base UI part: the registry gives it none, and Base UI's only candidate, `Button`, would give the link a button's role. Its root renders through Base UI's `useRender` hook (`@base-ui/react/use-render`), which gives it the `render` prop, as Delay's does, and its inner parts are plain elements. The layers are the ones the drawing will name, Button's own.
 
@@ -152,7 +152,7 @@ Rules for this component alone, numbered so the build and the review can cite th
 
 - **CR-1.** The root is a native `<a>` through `useRender` with `defaultTagName: 'a'`, never Base UI's `Button` or Perron's `Button` with `render={<a />}`: Base UI's `Button` gives a non-button element `role="button"` and Space activation, which tell a screen reader a link is a button.
 - **CR-2.** The root always carries `data-variant` and `data-size`, defaults included, and `data-full-width` when `fullWidth`; the CSS selects on them, one class then attributes: `.pn-LinkButton[data-variant='outline'][data-size='small']`.
-- **CR-3.** LinkButton's CSS sets, for each `variant` and `size`, the tokens Button's sets for the same `variant` and `size` in its `neutral` colour (see Tokens), so a LinkButton and a Button side by side share their height, padding, gap, radius, border, font and colours in every state. A change to Button's tokens changes LinkButton's in the same PR.
+- **CR-3.** LinkButton's look comes from the `ButtonFace` part's stylesheet, the one Button's comes from, whose every rule selects both roots, so it sets, for each `variant` and `size`, the tokens Button's sets for the same `variant` and `size` in its `neutral` colour (see Tokens), so a LinkButton and a Button side by side share their height, padding, gap, radius, border, font and colours in every state. A change to Button's tokens changes LinkButton's in the same PR.
 - **CR-4.** LinkButton adds no keyboard handling: Enter follows the link through the browser, Space does nothing to it, and modifier clicks open it in a new tab or window, as on every link.
 - **CR-5.** The states keep the link's geometry: hover, pressed and focus change colours only, never the height, padding, gap, border width or radius, so nothing moves when the state changes. Hover is read inside `@media (hover: hover)`; pressed (`:active`) takes the pressed row's tokens, a step past hover, outside it.
 - **CR-6.** The root resets the browser's link styles: `text-decoration: none` in every state, and its `color` from the tokens in every state, `:visited` included, so a visited LinkButton looks as it did before. Its shape marks it as something to press, as Button's does.

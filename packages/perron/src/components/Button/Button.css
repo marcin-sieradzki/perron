@@ -1,64 +1,16 @@
-/* Button, from docs/components/button.md. Every state changes colours only (CR-3), at once (CR-8),
-   and the colour is set on the root, which the label and the icons take (CR-6). Pressed is a step
-   past hover (CR-13), and the cursor is a pointer until the button is disabled (CR-14). A toggle is
-   drawn by its aria-pressed: off is its colour's outline look and on its solid look, whatever the
-   variant (CR-15). */
+/* Button, from docs/components/button.md. The box, its sizes, the label, the icons and the ink
+   colours of each variant are the ButtonFace part's, shared with LinkButton
+   (packages/perron/src/parts/ButtonFace/ButtonFace.css); this file adds what only a Button has: the
+   brand colour, the toggle and the disabled look. Every state changes colours only (CR-3), at once
+   (CR-8), and the colour is set on the root, which the label and the icons take (CR-6). Pressed is
+   a step past hover (CR-13), and the cursor is a pointer until the button is disabled (CR-14). A
+   toggle is drawn by its aria-pressed: off is its colour's outline look and on its solid look,
+   whatever the variant (CR-15). */
 
+/* The pointer its brand and toggle hovers need, beside ButtonFace's, until the button is disabled
+   (CR-14) */
 .pn-Button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--perron-space-200);
-  block-size: var(--perron-size-control-height-md);
-  margin: 0;
-  padding-block: 0;
-  padding-inline: var(--perron-space-400);
-  /* every variant has the edge, transparent where it shows none, so all four share one box (CR-11) */
-  border: var(--perron-border-width-025) solid transparent;
-  border-radius: var(--perron-radius-md);
-  white-space: nowrap;
-  vertical-align: middle;
   cursor: pointer;
-}
-
-.pn-Button[data-size='small'] {
-  gap: var(--perron-space-150);
-  block-size: var(--perron-size-control-height-sm);
-  padding-inline: var(--perron-space-300);
-}
-
-.pn-Button[data-full-width] {
-  inline-size: 100%;
-}
-
-.pn-Button-label {
-  font: var(--perron-typography-label);
-  letter-spacing: var(--perron-typography-label-tracking);
-}
-
-.pn-Button-startIcon,
-.pn-Button-endIcon {
-  display: inline-flex;
-  flex: none;
-  --perron-icon-size: var(--perron-icon-size-400);
-}
-
-/* solid, neutral */
-
-.pn-Button[data-variant='solid'][data-color='neutral'] {
-  border-color: transparent;
-  background-color: var(--perron-color-surface-inverse);
-  color: var(--perron-color-text-inverse);
-}
-
-@media (hover: hover) {
-  .pn-Button[data-variant='solid'][data-color='neutral']:hover:not([data-disabled]) {
-    background-color: var(--perron-color-surface-inverse-hover);
-  }
-}
-
-.pn-Button[data-variant='solid'][data-color='neutral']:active:not([data-disabled]) {
-  background-color: var(--perron-color-surface-inverse-pressed);
 }
 
 /* solid, brand: the edge stays at rest, on hover and pressed (CR-10) */
@@ -79,32 +31,12 @@
   background-color: var(--perron-color-surface-brand-pressed);
 }
 
-/* outline, neutral */
-
-.pn-Button[data-variant='outline'][data-color='neutral'] {
-  border-color: var(--perron-color-border-control);
-  background-color: transparent;
-  color: var(--perron-color-text-primary);
-}
-
 /* outline, brand */
 
 .pn-Button[data-variant='outline'][data-color='brand'] {
   border-color: var(--perron-color-border-brand);
   background-color: transparent;
   color: var(--perron-color-text-brand);
-}
-
-/* outline, both colours: the hover and pressed layers every quiet control shares */
-
-@media (hover: hover) {
-  .pn-Button[data-variant='outline']:hover:not([data-disabled]) {
-    background-color: var(--perron-color-surface-hover);
-  }
-}
-
-.pn-Button[data-variant='outline']:active:not([data-disabled]) {
-  background-color: var(--perron-color-surface-selected);
 }
 
 /* a toggle, off: its colour's outline look, in either variant, with the outline's hover and pressed

@@ -4,14 +4,8 @@
 import type { CSSProperties, ReactNode, Ref } from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
+import { ButtonFace } from '../../parts/ButtonFace/ButtonFace.tsx'
 import './LinkButton.css'
-
-/**
- * Whether an icon prop renders anything: `false`, `true`, `null`, `undefined` and `''` leave no
- * icon span (CR-9).
- */
-const rendersSomething = (node: ReactNode) =>
-  node != null && typeof node !== 'boolean' && node !== ''
 
 // The <a> element's props and Base UI's `render`, inherited as it is, without React's non-standard
 // `color` attribute, so `color="brand"` is a type error (CR-14); the <a> element's type already has
@@ -93,19 +87,9 @@ export function LinkButton({
     'data-size': size,
     'data-full-width': fullWidth ? '' : undefined,
     children: (
-      <>
-        {rendersSomething(startIcon) && (
-          <span className="pn-LinkButton-startIcon" aria-hidden="true">
-            {startIcon}
-          </span>
-        )}
-        <span className="pn-LinkButton-label">{children}</span>
-        {rendersSomething(endIcon) && (
-          <span className="pn-LinkButton-endIcon" aria-hidden="true">
-            {endIcon}
-          </span>
-        )}
-      </>
+      <ButtonFace root="pn-LinkButton" startIcon={startIcon} endIcon={endIcon}>
+        {children}
+      </ButtonFace>
     ),
   }
   // A native <a>, never Base UI's Button, which would give it role="button" (CR-1)

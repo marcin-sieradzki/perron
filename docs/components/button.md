@@ -23,7 +23,7 @@ Use Button for an action that runs on the screen it sits on and is named in word
 
 ## Anatomy
 
-Penpot page `Components/Button`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`). Shared parts: none.
+Penpot page `Components/Button`. Family: none (the contract's [Families](README.md#families) give buttons only their text, `typography.label`). Shared parts: `ButtonFace`, which renders the icons and the label and draws what Button shares with LinkButton: the box at each size, the label, the icons, and the `neutral` colour of each variant with its hover and pressed fills. `Button.css` adds the brand colour, the toggle and the disabled look.
 
 | Part (Penpot layer) | What it is                                                                                                                                                  | Base UI part                                           | Class                 | `slotProps` key |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------- | --------------- |
