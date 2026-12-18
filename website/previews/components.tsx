@@ -64,6 +64,8 @@ import {
   ToolbarSeparator,
   Tooltip,
   VehicleDot,
+  VehicleDotLabel,
+  VehicleDotLegend,
   type StationIconProps,
   type VehicleDotProps,
 } from '@mylder/perron'
@@ -170,6 +172,8 @@ export const componentPreviews: Previews = {
       </span>
     )
   }),
+  VehicleDotLabel: drawn(VehicleDotLabel, { variant: 'live', line: 'm1' }),
+  VehicleDotLegend: drawn(VehicleDotLegend, { 'aria-label': 'Data states' }),
   Delay: drawn(Delay, { minutes: 0 }),
   SeverityLabel: drawn(SeverityLabel, { severity: 'delay' }),
   NormalService: drawn(NormalService),

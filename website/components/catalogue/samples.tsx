@@ -40,6 +40,12 @@ const SAMPLES: Record<string, PreviewProps[]> = {
     { variant: 'timetable-only' },
     { variant: 'no-signal' },
   ],
+  // a few lines' vehicles, each in another state, as a table's rows show them
+  VehicleDotLabel: [
+    { variant: 'live', line: 'm1' },
+    { variant: 'ageing', line: 'a' },
+    { variant: 'estimated', line: 'bus' },
+  ],
   Delay: [{ minutes: 4 }, { minutes: 0 }, { minutes: -1 }],
   SeverityLabel: [{ severity: 'delay' }, { severity: 'diversion' }, { severity: 'planned' }],
   // three segments, as the card has room for
@@ -115,6 +121,7 @@ const COLUMN = new Set([
   'Text',
   'FilterChip',
   'VehicleDot',
+  'VehicleDotLabel',
 ])
 
 /** Cards whose preview takes the card's width, as it takes its container's in a panel. */
