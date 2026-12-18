@@ -74,6 +74,16 @@ describe('the @mylder/perron tarball', () => {
     expect(missing).toEqual([])
   })
 
+  it('ships every component stylesheet in the perron.components layer, above perron.base', () => {
+    const css = files.filter((f) => f.startsWith('dist/') && f.endsWith('.css'))
+    expect(css.length).toBeGreaterThan(0)
+    const order = '@layer perron.base, perron.components;\n@layer perron.components {\n'
+    expect(css.filter((f) => !readFileSync(join(dir, f), 'utf8').startsWith(order))).toEqual([])
+    expect(readFileSync(join(dir, 'styles/perron.css'), 'utf8')).toMatch(
+      /^@layer perron\.base, perron\.components;$[\s\S]*@import '\.\/base\.css' layer\(perron\.base\);/m,
+    )
+  })
+
   it('carries every file perron.css imports, and theirs', () => {
     const local = (css: string) => [...css.matchAll(/@import '(\.[^']+)'/g)].map((m) => m[1])
     const seen: string[] = []
