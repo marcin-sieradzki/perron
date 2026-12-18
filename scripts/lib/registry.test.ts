@@ -226,6 +226,8 @@ describe('buildRegistry', () => {
       './icons/*',
       './logos/*',
       './data/*.json',
+      './media.css',
+      './stylelint',
       './Button',
       './IconButton',
       './Alert',

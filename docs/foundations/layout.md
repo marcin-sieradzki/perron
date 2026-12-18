@@ -22,6 +22,8 @@ Each breakpoint is the width below which the screen changes.
 
 <!-- /tokens -->
 
+In script, `tokens.ts` has each breakpoint as a string (`base['breakpoint.phone']`, `'760px'`) and in pixels (`numeric['breakpoint.phone']`, `760`). A media query can't read a custom property, so an app's CSS imports `@mylder/perron/media.css`, which defines each breakpoint as two `@custom-media` queries: `--perron-below-<name>`, the width under it (its value less 0.02 px), and `--perron-from-<name>`, from it up. No browser reads `@custom-media` yet, so the app's CSS build compiles them: Lightning CSS with its `customMedia` draft, or `postcss-custom-media`. Perron's own CSS ships unbuilt, so it writes the query out, as [Media queries](../components/README.md#media-queries) says.
+
 ## Page shell
 
 The map fills the screen, and the page shell floats over it.
