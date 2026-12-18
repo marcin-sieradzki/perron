@@ -5,9 +5,9 @@ deferred:
   at: 2026-12-18T18:37:32.868Z
 stages:
   brief:
-    status: pending
-    started: 2026-12-18T18:37:42.469Z
-    ended: 2026-12-18T18:41:06.034Z
+    status: done
+    started: 2026-12-18T18:41:09.404Z
+    ended: 2026-12-18T18:42:02.731Z
 notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
