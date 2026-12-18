@@ -123,3 +123,27 @@ export function nearestNames(records: ComponentRecord[], name: string, count = 5
     .slice(0, count)
     .map((x) => x.name)
 }
+
+/**
+ * A record cut to what using an entry already chosen needs: what it is and its status, its import
+ * line and docs page, its props without their descriptions, its `must` rules, and the mistakes
+ * agents have made with it. When to use it, the alternatives and the `should` rules are in the
+ * whole record.
+ */
+export const concise = (r: ComponentRecord) => ({
+  name: r.name,
+  status: r.status,
+  ...(r.replacedBy && { replacedBy: r.replacedBy }),
+  summary: r.summary,
+  import: r.import,
+  props: r.props.map((p) => ({
+    name: p.name,
+    type: p.type,
+    optional: p.optional,
+    ...(p.default !== undefined && { default: p.default }),
+    ...(p.deprecated && { deprecated: p.deprecated }),
+  })),
+  rules: r.rules.filter((x) => x.level === 'must'),
+  agentNotes: r.agentNotes,
+  docs: r.docs,
+})

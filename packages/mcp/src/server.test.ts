@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { describe, expect, it } from 'vitest'
+import { componentSchema, tokenSchema } from './schemas.ts'
 import { createServer, INSTRUCTIONS, type Options } from './server.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -22,7 +23,11 @@ async function connect(options: Options = { cwd: root }) {
 async function call(name: string, args: Record<string, unknown>, options?: Options) {
   const result = await (await connect(options)).callTool({ name, arguments: args })
   const [first] = result.content as { text: string }[]
-  return { text: first.text, isError: Boolean(result.isError) }
+  return {
+    text: first.text,
+    isError: Boolean(result.isError),
+    structured: result.structuredContent as Record<string, unknown> | undefined,
+  }
 }
 
 /** Every Markdown file an agent reads in the repo, outside node_modules and the roadmap. */
@@ -114,6 +119,44 @@ describe('the Perron MCP server', () => {
 
   it('says so when no token matches', async () => {
     expect(await call('list_tokens', { query: 'no such token' })).toMatchObject({ isError: true })
+  })
+
+  it('offers the tokens that hold some of the words when none holds them all', async () => {
+    const { text, isError, structured } = await call('list_tokens', { query: 'gap between cards' })
+    expect(isError).toBe(false)
+    expect(text).toMatch(/^No token holds every word of "gap between cards"\..*search_docs/)
+    expect(structured).toMatchObject({ match: 'partial' })
+    expect(structured?.items).toContainEqual(expect.objectContaining({ name: 'space.500' }))
+  })
+
+  it('points to the docs when no token holds enough of the words', async () => {
+    const { text } = await call('list_tokens', { query: 'hovercraft' })
+    expect(text).toContain('search_docs')
+  })
+
+  it('pages tokens, with a last line that says where the next page starts', async () => {
+    const first = await call('list_tokens', { type: 'color', limit: 5 })
+    const rows = first.text.split('\n').map((l) => JSON.parse(l))
+    expect(rows).toHaveLength(6)
+    expect(rows[5]).toMatchObject({ shown: '1-5', nextOffset: 5 })
+    expect(first.structured).toMatchObject({ offset: 0, nextOffset: 5 })
+    const second = await call('list_tokens', { type: 'color', limit: 5, offset: 5 })
+    const six = await call('list_tokens', { type: 'color', limit: 6 })
+    expect(JSON.parse(second.text.split('\n')[0]).name).toBe(
+      JSON.parse(six.text.split('\n')[5]).name,
+    )
+  })
+
+  it('sends tokens and components as structured content that matches its schema', async () => {
+    const tokens = await call('list_tokens', { query: 'surface' })
+    for (const t of (tokens.structured?.items ?? []) as unknown[]) tokenSchema.parse(t)
+    const components = JSON.parse(
+      readFileSync(join(root, 'packages/perron/data/components.json'), 'utf8'),
+    ) as { name: string }[]
+    for (const c of components) {
+      const { structured } = await call('get_component', { name: c.name })
+      expect(componentSchema.parse(structured?.component)).toMatchObject({ name: c.name })
+    }
   })
 
   it('finds the rule in the docs', async () => {
@@ -281,6 +324,27 @@ describe('the Perron MCP server', () => {
     expect(button.rules).toContainEqual(
       expect.objectContaining({ id: 'DD-5', level: 'must', checkedBy: 'types' }),
     )
+  })
+
+  it('gives a concise record of what using a chosen component needs', async () => {
+    const { text, structured } = await call('get_component', { name: 'Button', format: 'concise' })
+    const button = JSON.parse(text)
+    expect(structured?.component).toEqual(button)
+    expect(button).toMatchObject({ name: 'Button', status: 'stable', import: expect.any(String) })
+    expect(button).not.toHaveProperty('whenToUse')
+    expect(button.rules.every((r: { level: string }) => r.level === 'must')).toBe(true)
+    expect(button.props.every((p: object) => !('description' in p))).toBe(true)
+    expect(text.length).toBeLessThan(
+      ((await call('get_component', { name: 'Button' })).text.length * 2) / 3,
+    )
+  })
+
+  it('answers a query with the best 10 entries, and says where the rest start', async () => {
+    const { text, structured } = await call('list_components', { query: 'show a list' })
+    const rows = text.split('\n').map((l) => JSON.parse(l))
+    expect(rows.filter((r) => r.name)).toHaveLength(10)
+    expect(rows.at(-1)).toMatchObject({ nextOffset: 10 })
+    expect(structured).toMatchObject({ offset: 0, nextOffset: 10 })
   })
 
   it('finds a component named in kebab case or lower case', async () => {
