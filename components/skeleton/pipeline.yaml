@@ -10,19 +10,19 @@ stages:
     ended: 2026-12-18T18:42:02.731Z
   build:
     runs: 2
-    status: done
-    started: 2026-12-18T18:59:38.727Z
-    begun: 2e4227fd3871c77eb14fcd83f182bd085d63199e5dade3726396efbe8d77ef0d
-    spec: eab7c512749c5fe8b7995c96aa10deee5a7c90f5cc36c54b03964904c018058e
-    ended: 2026-12-18T19:06:47.556Z
+    failing: review round 2 found 1 P2 (components/skeleton/review.md)
   review:
-    rounds: 1
-    sentBack: 1
-    reviewed: f368b67d2c7a0f750a6e425021a646bf29d223ad
+    rounds: 2
+    sentBack: 2
+    reviewed: b64e10c9915cd4597d89a71d955a395e6fc44a44
     findings:
       p1: 0
-      p2: 2
+      p2: 1
       p3: 4
+    status: failed
+    started: 2026-12-18T19:06:51.286Z
+    ended: 2026-12-18T19:11:17.785Z
+    failing: review round 2 found 1 P2 (components/skeleton/review.md)
 notes:
   - stage: brief
     at: 2026-12-18T18:41:06.034Z
