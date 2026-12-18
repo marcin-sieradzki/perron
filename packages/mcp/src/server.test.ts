@@ -8,7 +8,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { describe, expect, it } from 'vitest'
 import { componentSchema, tokenSchema } from './schemas.ts'
-import { createServer, type Options } from './server.ts'
+import { createServer, INSTRUCTIONS, type Options } from './server.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -46,6 +46,20 @@ describe('the Perron MCP server', () => {
     const readme = readFileSync(join(root, 'packages/mcp/README.md'), 'utf8')
     const documented = [...readme.matchAll(/^### `(\w+)`/gm)].map((m) => m[1])
     expect(tools.map((t) => t.name).sort()).toEqual(documented.sort())
+  })
+
+  it('tells an agent when to use it, in words that fit before any tool is read', async () => {
+    const client = await connect()
+    expect(client.getInstructions()).toBe(INSTRUCTIONS)
+    // Claude Code cuts server instructions past 4,096 characters
+    expect(INSTRUCTIONS.length).toBeLessThan(4096)
+    expect(INSTRUCTIONS.slice(0, 200)).toMatch(/design system.*tokens.*components/s)
+  })
+
+  it('names in its instructions only tools it has, and every one of them', async () => {
+    const { tools } = await (await connect()).listTools()
+    const named = new Set(INSTRUCTIONS.match(/\b(?:list|search|get)_[a-z_]+/g))
+    expect([...named].sort()).toEqual(tools.map((t) => t.name).sort())
   })
 
   it('is the only source of the Perron tool names the docs mention', async () => {

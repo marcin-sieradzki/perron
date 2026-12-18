@@ -56,6 +56,24 @@ function lines(items: unknown[], total: number, offset: number, next: number | u
     : `${body}\n${JSON.stringify({ shown: `${offset + 1}-${offset + items.length}`, total, nextOffset: next })}`
 }
 
+/**
+ * What the server tells an agent at the start, before it has read a tool: with tool search, the
+ * only text besides the tool names, so the words an agent would search for come first.
+ */
+export const INSTRUCTIONS = `Perron is Mylder's design system: design tokens, components and patterns on Base UI with MUI-shaped APIs, and guidelines for colour, type, space, icons, motion, accessibility and wording. Use these tools whenever you write or review UI in a project that uses @mylder/perron, and before you guess a component, prop, token or CSS value.
+
+- A component or pattern you can name: get_component, for its import line, props, rules and the mistakes agents have made with it; format "concise" when you need only the import, props and rules.
+- One you can't name yet: list_components with what it should do, such as "turn a setting on or off", then get_component.
+- A colour, space, size, radius, duration or type style: list_tokens with words or a type. Use the CSS custom property it gives, never a raw value.
+- How something should look, move, read or behave (foundations, content design, the glossary, the component contract, a spec): search_docs.
+- A Base UI or MUI API: get_reference, which reads the version installed in the project, before any hosted docs, which describe the latest release.
+
+A list that is cut ends with a line giving nextOffset: pass it as offset for the rest.
+
+Never invent a token, prop or component. When nothing fits, say so and name the nearest, rather than writing a value or a component of your own.
+
+Every tool takes dir, the absolute path of the project you work in, such as a git worktree. Pass it: the answers then come from that project's installed @mylder/perron, so they match what it ships; without it they come from the server's own project.`
+
 /** A hit as an agent reads it: where it is from, its text, and how to read the rest of it. */
 function showHit(hit: DocHit) {
   const notes = [
@@ -81,7 +99,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
   data<TokenEntry[]>('tokens', cwd)
   data<DocPage[]>('docs', cwd)
   data<ComponentRecord[]>('components', cwd)
-  const server = new McpServer({ name: 'perron', version })
+  const server = new McpServer({ name: 'perron', version }, { instructions: INSTRUCTIONS })
 
   server.registerTool(
     'list_tokens',
