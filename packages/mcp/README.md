@@ -14,6 +14,10 @@ It runs over stdio. In a project's `.mcp.json`:
 
 The tokens, docs and components come from the data that `@mylder/perron` ships in `data/`, so they match the installed Perron. The references come from the docs bundled inside `@base-ui/react` and `@mui/material` in the project's `node_modules`.
 
+## Instructions
+
+The server sends instructions when a client connects: what Perron is, which tool answers which question, never to invent a token, prop or component, and to pass `dir`. With tool search, as in Claude Code, they and the tool names are all an agent reads before it picks a tool, so they lead with the words it would search for. They are `INSTRUCTIONS` in `src/server.ts`, and a test holds them under the 4,096 characters Claude Code keeps and to the tools the server has.
+
 ## Tools
 
 Each tool takes `dir`, the project folder to read from as an absolute path, such as a git worktree an agent works in while the server runs from another checkout; the server's own project is the default. The data is read again when it changes, so a token rebuilt mid-session shows.
