@@ -134,14 +134,19 @@ export const Default: Story = {
         await expect(heard(host)).toBe('')
       },
     )
+    // CR-3: a function render gets the class, data-variant, aria-hidden and ref in its props
+    const functionRef = createRef<HTMLElement>()
     await mounted(
       canvasElement,
-      <Skeleton variant="rounded" render={(props) => <div {...props} />} />,
+      <Skeleton ref={functionRef} variant="rounded" render={(props) => <div {...props} />} />,
       async (host) => {
         const swapped = await waitFor(() => skeletonIn(host))
         await expect(swapped.tagName).toBe('DIV')
+        await expect(swapped.className).toBe('pn-Skeleton')
         await expect(swapped).toHaveAttribute('data-variant', 'rounded')
         await expect(swapped).toHaveAttribute('aria-hidden', 'true')
+        await expect(functionRef.current).toBe(swapped)
+        await expect(heard(host)).toBe('')
       },
     )
     // CR-5: a rule for .pn-Skeleton inside (prefers-reduced-motion: reduce) stops the loop
