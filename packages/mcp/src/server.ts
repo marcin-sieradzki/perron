@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import {
+  concise,
   findComponent,
   listComponents,
   listed,
@@ -16,7 +17,8 @@ import {
 import { searchDocs, type DocPage } from './docs.ts'
 import { getReference, LIBRARIES, type Library } from './reference.ts'
 import { packageDir } from './resolve.ts'
-import { listTokens, type TokenEntry } from './tokens.ts'
+import { componentSchema, listedComponentSchema, page, tokenSchema } from './schemas.ts'
+import { listTokens, partialTokens, type TokenEntry } from './tokens.ts'
 
 const require = createRequire(import.meta.url)
 const read = new Map<string, { mtime: number; value: unknown }>()
@@ -43,6 +45,17 @@ const dirInput = z
 const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   .version as string
 
+/**
+ * Items as JSON lines, and, when more matched than are shown, a last line that says how many and
+ * where the next page starts.
+ */
+function lines(items: unknown[], total: number, offset: number, next: number | undefined) {
+  const body = items.map((i) => JSON.stringify(i)).join('\n')
+  return next === undefined
+    ? body
+    : `${body}\n${JSON.stringify({ shown: `${offset + 1}-${offset + items.length}`, total, nextOffset: next })}`
+}
+
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const error = (t: string) => ({ ...text(t), isError: true })
 
@@ -63,7 +76,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'List Perron tokens',
       description:
-        "Perron's design tokens: name, type, CSS custom property, value in each theme (light, dark), the token it aliases, reduced-motion overrides and what it is for. Filter by words in the name, CSS property or description, such as `surface warning`, and by type, such as `color`; with no filter it lists the names only.",
+        "Perron's design tokens: name, type, CSS custom property, value in each theme (light, dark), the token it aliases, reduced-motion overrides and what it is for. Filter by words in the name, CSS property or description, such as `surface warning`, and by type, such as `color`; with no filter it lists the names only. A query no token holds every word of answers with the tokens that hold some, marked partial. One JSON line per token, 50 at a time: a last line with `nextOffset` says there are more.",
       inputSchema: {
         query: z
           .string()
@@ -73,22 +86,52 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .string()
           .optional()
           .describe('A DTCG type: color, dimension, duration, typography…'),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(300)
+          .optional()
+          .describe('Tokens to return, 50 by default'),
+        offset: z.number().int().min(0).optional().describe('Tokens to skip, for the next page'),
         dir: dirInput,
       },
+      outputSchema: page(tokenSchema),
       annotations: { readOnlyHint: true },
     },
-    ({ query, type, dir }) => {
-      const found = listTokens(data<TokenEntry[]>('tokens', dir ?? cwd), query, type)
-      // Unfiltered, the whole set is names only: the values of 245 tokens would flood the context.
+    ({ query, type, limit = 50, offset = 0, dir }) => {
+      const tokens = data<TokenEntry[]>('tokens', dir ?? cwd)
+      const found = listTokens(tokens, query, type)
+      // Unfiltered, the whole set is names only: the values of every token would flood the context.
       if (!query && !type)
-        return text(
-          `${found.length} tokens. Filter by words or type for their values.\n\n${found.map((t) => `${t.name} (${t.type})`).join('\n')}`,
-        )
-      if (!found.length)
+        return {
+          ...text(
+            `${found.length} tokens. Filter by words or type for their values.\n\n${found.map((t) => `${t.name} (${t.type})`).join('\n')}`,
+          ),
+          structuredContent: { items: [], total: found.length, offset: 0 },
+        }
+      const partial = !found.length && query ? partialTokens(tokens, query, type).slice(0, 10) : []
+      const matched = found.length ? found : partial
+      if (!matched.length)
         return error(
-          `No token matches${query ? ` "${query}"` : ''}${type ? ` of type ${type}` : ''}.`,
+          `No token matches${query ? ` "${query}"` : ''}${type ? ` of type ${type}` : ''}. For which token a use takes, search_docs${query ? `({ query: "${query}" })` : ''} reads the foundation pages.`,
         )
-      return text(found.map((t) => JSON.stringify(t)).join('\n'))
+      const shown = matched.slice(offset, offset + limit)
+      const next = offset + shown.length < matched.length ? offset + shown.length : undefined
+      const match = partial.length ? ('partial' as const) : ('all' as const)
+      const lead = partial.length
+        ? `No token holds every word of "${query}". These hold some of them: check their descriptions, and search_docs({ query: "${query}" }) for the rule on which to use.\n`
+        : ''
+      return {
+        ...text(lead + lines(shown, matched.length, offset, next)),
+        structuredContent: {
+          items: shown,
+          total: matched.length,
+          offset,
+          ...(next !== undefined && { nextOffset: next }),
+          match,
+        },
+      }
     },
   )
 
@@ -123,7 +166,7 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'List Perron components',
       description:
-        "Perron's components and patterns, one JSON line each: name, layer, category, status, its successor when deprecated, and what it is in one sentence. Filter by words, such as `turn a setting on or off`, which keeps the entries that hold any of them, ranked by how well they match, and by layer and category, such as `Inputs`. Then ask `get_component` for the one to use.",
+        "Perron's components and patterns, one JSON line each: name, layer, category, status, its successor when deprecated, and what it is in one sentence. Filter by words, such as `turn a setting on or off`, which keeps the entries that hold any of them, ranked by how well they match, and by layer and category, such as `Inputs`. A query answers with the best 10, every entry without one; a last line with `nextOffset` says there are more. Then ask `get_component` for the one to use.",
       inputSchema: {
         query: z
           .string()
@@ -134,18 +177,37 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
           .string()
           .optional()
           .describe('A category, such as Actions, Inputs or Overlays for a component'),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe('Entries to return: 10 with a query, all of them without'),
+        offset: z.number().int().min(0).optional().describe('Entries to skip, for the next page'),
         dir: dirInput,
       },
+      outputSchema: page(listedComponentSchema),
       annotations: { readOnlyHint: true },
     },
-    ({ query, layer, category, dir }) => {
+    ({ query, layer, category, limit, offset = 0, dir }) => {
       const records = data<ComponentRecord[]>('components', dir ?? cwd)
       const found = listComponents(records, query, layer, category)
       if (!found.length)
         return error(
           `No ${layer ?? 'component or pattern'}${category ? ` in ${category}` : ''} matches${query ? ` "${query}"` : ''}.`,
         )
-      return text(found.map((r) => JSON.stringify(listed(r))).join('\n'))
+      const shown = found.slice(offset, offset + (limit ?? (query ? 10 : found.length))).map(listed)
+      const next = offset + shown.length < found.length ? offset + shown.length : undefined
+      return {
+        ...text(lines(shown, found.length, offset, next)),
+        structuredContent: {
+          items: shown,
+          total: found.length,
+          offset,
+          ...(next !== undefined && { nextOffset: next }),
+        },
+      }
     },
   )
 
@@ -154,21 +216,29 @@ export function createServer({ cwd = process.cwd() }: Options = {}) {
     {
       title: 'Get a Perron component',
       description:
-        "Everything a caller needs to use a Perron component or pattern, as JSON: what it is, its import line, when to use it and which entries to use instead, its props with their types, defaults, descriptions and deprecations, the rules of its Do and don't, each with an id such as `DD-2`, a level (`must`, or `should`, which a reason may break) and what checks it (`types`, the compiler, or `review`, nothing but you), the mistakes agents have made with it, and its docs page.",
+        "Everything a caller needs to use a Perron component or pattern, as JSON: what it is, its import line, when to use it and which entries to use instead, its props with their types, defaults, descriptions and deprecations, the rules of its Do and don't, each with an id such as `DD-2`, a level (`must`, or `should`, which a reason may break) and what checks it (`types`, the compiler, or `review`, nothing but you), the mistakes agents have made with it, and its docs page. `format: concise` gives only what using one already chosen needs: status, import, props without descriptions, `must` rules, the mistakes and the docs page.",
       inputSchema: {
         name: z.string().describe('The component or pattern, such as `Button` or `DepartureRow`'),
+        format: z
+          .enum(['full', 'concise'])
+          .optional()
+          .describe(
+            '`full` by default; `concise` for status, import, props, `must` rules and notes',
+          ),
         dir: dirInput,
       },
+      outputSchema: { component: componentSchema },
       annotations: { readOnlyHint: true },
     },
-    ({ name, dir }) => {
+    ({ name, format = 'full', dir }) => {
       const records = data<ComponentRecord[]>('components', dir ?? cwd)
       const record = findComponent(records, name)
       if (!record)
         return error(
           `No component or pattern is named "${name}". The nearest: ${nearestNames(records, name).join(', ')}.`,
         )
-      return text(JSON.stringify(record, null, 2))
+      const answer = format === 'concise' ? concise(record) : record
+      return { ...text(JSON.stringify(answer)), structuredContent: { component: answer } }
     },
   )
 

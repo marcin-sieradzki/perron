@@ -18,9 +18,11 @@ The tokens, docs and components come from the data that `@mylder/perron` ships i
 
 Each tool takes `dir`, the project folder to read from as an absolute path, such as a git worktree an agent works in while the server runs from another checkout; the server's own project is the default. The data is read again when it changes, so a token rebuilt mid-session shows.
 
+`list_tokens`, `list_components` and `get_component` also send their answer as `structuredContent`, to the `outputSchema` each lists (`src/schemas.ts`), for a client that reads data rather than text. Their text is compact JSON.
+
 ### `list_tokens`
 
-Every token's name, type, CSS custom property, value in each theme, the token it aliases, its reduced-motion value and what it is for. `query` keeps the tokens whose name or description holds all its words (`surface warning`); `type` keeps one DTCG type (`color`).
+Every token's name, type, CSS custom property, value in each theme, the token it aliases, its reduced-motion value and what it is for, one JSON line each. `query` keeps the tokens whose name or description holds all its words (`surface warning`); `type` keeps one DTCG type (`color`); with neither it lists the names only. A query no token holds every word of answers with the tokens that hold at least two of its rarer words, marked partial and with a pointer to `search_docs`; one that matches nothing says to search the docs. It answers 50 at a time, `limit` and `offset` page, and a last line with `nextOffset` says there are more.
 
 ### `search_docs`
 
@@ -28,11 +30,11 @@ The sections of the foundation pages, content design, the glossary and the compo
 
 ### `list_components`
 
-Every component and pattern, one JSON line each: its name, layer, category, status, the entry that replaces it when it is deprecated, and what it is in one sentence. `query` keeps the entries that hold any of its words (`turn a setting on or off`), ranked by how well they match: a word few entries hold counts for more than a common one, and a word of the name breaks a tie; `layer` keeps `component` or `pattern`, and `category` one category (`Inputs`).
+Every component and pattern, one JSON line each: its name, layer, category, status, the entry that replaces it when it is deprecated, and what it is in one sentence. `query` keeps the entries that hold any of its words (`turn a setting on or off`), ranked by how well they match: a word few entries hold counts for more than a common one, and a word of the name breaks a tie; `layer` keeps `component` or `pattern`, and `category` one category (`Inputs`). A query answers with the best 10 and no query with every entry; `limit` and `offset` page, and a last line with `nextOffset` says there are more.
 
 ### `get_component`
 
-One component or pattern by `name` (`Button`, or `link-button`), as JSON: its summary and import line; when to use it, and the entries to use instead, each with when; its props, each with its type, default, description and `@deprecated` text; its rules, the rows of its spec's Do and don't, each with an id (`DD-2`), a level (`must`, never broken, or `should`, broken only with a reason) and what checks it (`types`, the compiler, or `review`, which nothing catches, so check those yourself); the mistakes agents have made with it; and its docs page. An unknown name answers with the nearest names.
+One component or pattern by `name` (`Button`, or `link-button`), as JSON: its summary and import line; when to use it, and the entries to use instead, each with when; its props, each with its type, default, description and `@deprecated` text; its rules, the rows of its spec's Do and don't, each with an id (`DD-2`), a level (`must`, never broken, or `should`, broken only with a reason) and what checks it (`types`, the compiler, or `review`, which nothing catches, so check those yourself); the mistakes agents have made with it; and its docs page. `format: concise` answers with what using an entry already chosen needs, about half the size: its status, import line, props without descriptions, `must` rules, the mistakes and the docs page. An unknown name answers with the nearest names.
 
 ### `get_reference`
 
