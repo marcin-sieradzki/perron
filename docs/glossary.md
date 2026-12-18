@@ -5,7 +5,7 @@ The words used to talk about Perron, Mylder's design system. The words Mylder sh
 ## Layers
 
 **Component**:
-A reusable piece of interface built on Base UI, with MUI-shaped props and no knowledge of transit.
+A reusable piece of interface built on Base UI, with MUI-shaped props. One may be a piece of Mylder's vocabulary or map, such as a line badge or a vehicle dot.
 _Avoid_: Widget, primitive
 
 **Pattern**:
