@@ -122,7 +122,7 @@ A component or pattern is deprecated in the registry: its `status` becomes `depr
 
 `packages/perron/api.json` is the props API of every `stable` or `deprecated` component: each member its props type declares, whether it is optional, its type, its `@deprecated` text when it has one, and what the type extends. That text reaches the Perron MCP, so an agent learns the replacement of a deprecated prop. `npm run api` writes it from the code, and `npm run check` fails while it is stale.
 
-Against `api.json` at the last release tag, `@mylder/perron@<version>`, the API only grows: a new optional prop, a prop made optional, a wider union, a new base, an object type such as `slotProps` gaining optional members. A prop removed, narrowed or made required, a new required prop, a base dropped or a component removed is a break. A prop's `@deprecated` text, added or taken away, changes nothing a caller can write, so it is neither.
+Against `api.json` at the last release tag, `@mylder/perron@<version>`, the API only grows: a new optional prop, a prop made optional, a wider union, a new base, an object type such as `slotProps` gaining optional members, a callback passing a new argument after the ones it passed, such as a `details` last. A prop removed, narrowed or made required, a new required prop, a base dropped or a component removed is a break. A prop's `@deprecated` text, added or taken away, changes nothing a caller can write, so it is neither.
 
 ### Breaking changes
 

@@ -42,6 +42,28 @@ describe('compareApi', () => {
     ).toEqual([])
   })
 
+  it('lets a callback gain arguments after its own, and names one whose arguments change', () => {
+    const api = (type: string) => ({
+      MapControls: { extends: [], props: { onPausedChange: { optional: true, type: [type] } } },
+    })
+    const release = '(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean) => void'
+    expect(
+      compareApi(
+        api(release),
+        api(
+          '(event: MouseEvent<HTMLButtonElement, MouseEvent>, value: boolean, details: D) => void',
+        ),
+      ),
+    ).toEqual([])
+    for (const changed of [
+      '(event: Event, paused: boolean, details: D) => void',
+      '(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void',
+      '(paused: boolean, event: MouseEvent<HTMLButtonElement, MouseEvent>) => void',
+      '(event: MouseEvent<HTMLButtonElement, MouseEvent>, paused: boolean) => boolean',
+    ])
+      expect(compareApi(api(release), api(changed))).toHaveLength(1)
+  })
+
   it('lets an object type such as slotProps gain optional members, and names one that shrinks', () => {
     const api = (type: string) => ({
       Card: { extends: [], props: { slotProps: { optional: true, type: [type] } } },
