@@ -1,5 +1,5 @@
 // Brand's stories: the brand with every prop a control, each variant, each as a link, and the brand
-// name overridden.
+// name overridden, and another app's own mark and name.
 import { createRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { showcase } from '../../testing/Showcase.tsx'
@@ -184,5 +184,44 @@ export const BrandNameLabel: Story = {
     await expect(getComputedStyle(wordmark!).textTransform).toBe('lowercase')
     await expect(mark).toHaveAttribute('data-variant', 'mark')
     await expect(mark).toHaveTextContent(/^Perron$/)
+  },
+}
+
+/** Another app's brand: its own `mark` and `name`, in both variants, each as a link. */
+export const OwnBrand: Story = {
+  args: {
+    name: 'Fjord',
+    mark: (
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="6" fill="currentColor" />
+      </svg>
+    ),
+    render: <a href="/" />,
+  },
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--perron-space-300)' }}>
+      <Brand {...args} variant="full" />
+      <Brand {...args} variant="mark" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const links = canvas.getAllByRole('link', { name: /^Fjord$/ })
+    await expect(links).toHaveLength(2)
+    await expect(canvas.queryByRole('link', { name: /mylder/i })).toBeNull()
+    const [full, mark] = links
+    // the caller's mark in place of Mylder's, hidden, so the name is heard once
+    for (const link of links) {
+      const box = link.querySelector('.pn-Brand-mark')
+      await expect(box).toHaveAttribute('aria-hidden', 'true')
+      await expect(box?.querySelector('rect')).not.toBeNull()
+      await expect(link.querySelector('circle')).toBeNull()
+    }
+    // the caller's name as given, not lowercased
+    const wordmark = full.querySelector<HTMLElement>('.pn-Brand-wordmark')
+    await expect(wordmark).toHaveTextContent(/^Fjord$/)
+    await expect(getComputedStyle(wordmark!).textTransform).toBe('none')
+    await expect(mark.querySelector('.pn-Brand-wordmark')).toBeNull()
+    await expect(mark).toHaveTextContent(/^Fjord$/)
   },
 }

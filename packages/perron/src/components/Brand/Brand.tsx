@@ -1,9 +1,11 @@
 'use client'
-// Brand: the Mylder mark beside the wordmark "mylder", drawn inline so its colours come from the
-// tokens and follow the theme. Spec: docs/components/brand.md.
-import type { CSSProperties, Ref } from 'react'
+// Brand: a mark beside a wordmark. By default the Mylder mark beside "mylder", drawn inline so its
+// colours come from the tokens and follow the theme; an app that isn't Mylder gives its own `mark`
+// and `name`. Spec: docs/components/brand.md.
+import type { CSSProperties, ReactNode, Ref } from 'react'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
+import { given } from '../../internal/nodes.ts'
 import { VisuallyHidden } from '../../parts/VisuallyHidden/VisuallyHidden.tsx'
 import { useOwnedStrings } from '../../PerronProvider.tsx'
 import './Brand.css'
@@ -16,8 +18,20 @@ export interface BrandProps extends Omit<useRender.ComponentProps<'span'>, 'chil
    */
   variant?: 'full' | 'mark'
   /**
+   * The brand's mark, drawn before the name and hidden from screen readers, such as an app's own
+   * logo as an `<svg>` or `<img alt="">`. Left out, the Mylder mark, in the theme's colours.
+   * @default The Mylder mark
+   */
+  mark?: ReactNode
+  /**
+   * The brand's name, for an app that isn't Mylder: seen as given in the wordmark with
+   * `variant='full'`, and heard alone with `variant='mark'`. Wins over `brandNameLabel`.
+   * @default The locale's brand name, shown lowercase
+   */
+  name?: string
+  /**
    * Overrides "Mylder", the brand name seen in the wordmark, shown lowercase, with
-   * `variant='full'`, and heard alone with `variant='mark'`.
+   * `variant='full'`, and heard alone with `variant='mark'`. `name` wins over it.
    * @default The locale's
    */
   brandNameLabel?: string
@@ -50,18 +64,43 @@ const MARK = (
   </svg>
 )
 
-/** The Mylder brand for the brand slot of a top bar or a kiosk bar: the mark and the wordmark. */
-export function Brand({ variant = 'full', brandNameLabel, render, ref, ...rest }: BrandProps) {
+/**
+ * The brand for the brand slot of a top bar or a kiosk bar: the mark and the wordmark, Mylder's
+ * unless the caller gives its own `mark` and `name`.
+ */
+export function Brand({
+  variant = 'full',
+  mark,
+  name,
+  brandNameLabel,
+  render,
+  ref,
+  ...rest
+}: BrandProps) {
   const strings = useOwnedStrings({ brandName: brandNameLabel })
+  // the caller's name as given, or the owned string, shown lowercase as Mylder's wordmark (CR-8)
+  const brandName = name ?? strings.brandName
+
+  // the Mylder mark, or the caller's, hidden in a box of its own so the name is heard once (CR-4, CR-8)
+  const drawn =
+    mark === undefined ? (
+      MARK
+    ) : given(mark) ? (
+      <span className="pn-Brand-mark" aria-hidden="true">
+        {mark}
+      </span>
+    ) : null
 
   // the mark, then the wordmark, or with the mark alone the name for screen readers only (CR-2)
   const children = (
     <>
-      {MARK}
+      {drawn}
       {variant === 'full' ? (
-        <span className="pn-Brand-wordmark">{strings.brandName}</span>
+        <span className="pn-Brand-wordmark" data-name={name === undefined ? undefined : ''}>
+          {brandName}
+        </span>
       ) : (
-        <VisuallyHidden>{strings.brandName}</VisuallyHidden>
+        <VisuallyHidden>{brandName}</VisuallyHidden>
       )}
     </>
   )

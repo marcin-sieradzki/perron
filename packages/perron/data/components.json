@@ -715,7 +715,7 @@
     "status": "stable",
     "summary": "The Mylder mark beside the wordmark \"mylder\", drawn in both themes from the tokens, for the brand slot of a top bar or a kiosk bar.",
     "import": "import { Brand } from '@mylder/perron'",
-    "whenToUse": "Use Brand wherever the Mylder brand appears in an interface, such as the brand slot of a top bar or a kiosk bar, so the mark follows the theme.",
+    "whenToUse": "Use Brand wherever the app's brand appears in an interface, such as the brand slot of a top bar or a kiosk bar: Mylder's by default, so the mark follows the theme, or another app's through `mark` and `name`.",
     "alternatives": [],
     "props": [
       {
@@ -726,11 +726,25 @@
         "description": "`full` sets the mark beside the wordmark, as the brand appears by default; `mark` shows the mark alone, for where space is tight, with the brand name read to screen readers."
       },
       {
+        "name": "mark",
+        "type": "ReactNode",
+        "optional": true,
+        "default": "The Mylder mark",
+        "description": "The brand's mark, drawn before the name and hidden from screen readers, such as an app's own logo as an `<svg>` or `<img alt=\"\">`. Left out, the Mylder mark, in the theme's colours."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "optional": true,
+        "default": "The locale's brand name, shown lowercase",
+        "description": "The brand's name, for an app that isn't Mylder: seen as given in the wordmark with `variant='full'`, and heard alone with `variant='mark'`. Wins over `brandNameLabel`."
+      },
+      {
         "name": "brandNameLabel",
         "type": "string",
         "optional": true,
         "default": "The locale's",
-        "description": "Overrides \"Mylder\", the brand name seen in the wordmark, shown lowercase, with `variant='full'`, and heard alone with `variant='mark'`."
+        "description": "Overrides \"Mylder\", the brand name seen in the wordmark, shown lowercase, with `variant='full'`, and heard alone with `variant='mark'`. `name` wins over it."
       },
       {
         "name": "className",
@@ -763,6 +777,13 @@
         "level": "must",
         "do": "Use Brand wherever the Mylder brand appears in an interface, so the mark follows the theme",
         "dont": "Put `mylder-mark.svg` in an `<img>` on a themed ground: a file can't follow the theme, so the ring disappears in dark",
+        "checkedBy": "review"
+      },
+      {
+        "id": "DD-6",
+        "level": "must",
+        "do": "For an app that isn't Mylder, give Brand its own `mark` and `name`, with the mark drawn decorative (`alt=\"\"` on an `<img>`)",
+        "dont": "Rename Mylder with `brandNameLabel` beside Mylder's mark, or give the caller's mark its own accessible name, which says the brand twice",
         "checkedBy": "review"
       },
       {
@@ -12488,7 +12509,7 @@
         "name": "slotProps.brand",
         "type": "Omit<BrandProps, 'brandNameLabel' | 'render'>",
         "optional": true,
-        "description": "Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, and a `className`"
+        "description": "Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, an app's own `mark` and `name` in place of Mylder's, and a `className`"
       },
       {
         "name": "slotProps.stats",
@@ -12700,7 +12721,7 @@
         "name": "slotProps.brand",
         "type": "Omit<BrandProps, 'brandNameLabel' | 'render'>",
         "optional": true,
-        "description": "Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, and a `className`"
+        "description": "Props for the `brand` part, the Brand: its `variant`, `'mark'` where the bar is tight, an app's own `mark` and `name` in place of Mylder's, and a `className`"
       },
       {
         "name": "slotProps.status",

@@ -65,4 +65,28 @@ describe('Brand', () => {
     expect(mark).not.toContain('pn-Brand-wordmark')
     expect(mark).toMatch(/<\/svg><span [^>]*>Perron<\/span><\/span>$/)
   })
+
+  it("draws a caller's mark in place of Mylder's, hidden in the mark's box (CR-8)", () => {
+    const own = renderToStaticMarkup(
+      <Brand mark={<img src="/acme.svg" alt="" width={24} height={24} />} name="Acme" />,
+    )
+    expect(own).not.toContain('<circle')
+    expect(own).toMatch(
+      /<span class="pn-Brand" data-variant="full"><span class="pn-Brand-mark" aria-hidden="true"><img /,
+    )
+  })
+
+  it("shows a caller's name as given, marked so it keeps its case, over brandNameLabel (CR-8)", () => {
+    expect(renderToStaticMarkup(<Brand name="Acme" brandNameLabel="Perron" />)).toContain(
+      '<span class="pn-Brand-wordmark" data-name="">Acme</span>',
+    )
+    const mark = renderToStaticMarkup(<Brand variant="mark" name="Acme" />)
+    expect(mark).toMatch(/<\/svg><span [^>]*>Acme<\/span><\/span>$/)
+  })
+
+  it('draws no mark when the caller gives one that renders nothing (CR-8)', () => {
+    const none = renderToStaticMarkup(<Brand mark={null} name="Acme" />)
+    expect(none).not.toContain('pn-Brand-mark')
+    expect(none).toContain('>Acme</span>')
+  })
 })

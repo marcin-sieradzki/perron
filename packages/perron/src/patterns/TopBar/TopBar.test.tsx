@@ -66,4 +66,18 @@ describe('TopBar', () => {
     const markup = renderToStaticMarkup(<TopBar time={time} />)
     expect(markup).toContain('<time class="pn-TopBar-time">Updated —</time>')
   })
+
+  it("passes an app's own mark and name to the Brand through slotProps.brand", () => {
+    const markup = renderToStaticMarkup(
+      <TopBar
+        time="08:14:05"
+        slotProps={{ brand: { name: 'Fjord', mark: <svg className="fjord-mark" /> } }}
+      />,
+    )
+    expect(markup).toContain(
+      '<span class="pn-Brand-mark" aria-hidden="true"><svg class="fjord-mark">',
+    )
+    expect(markup).toContain('<span class="pn-Brand-wordmark" data-name="">Fjord</span>')
+    expect(markup).not.toContain('Mylder')
+  })
 })

@@ -216,6 +216,18 @@
           "string"
         ]
       },
+      "mark": {
+        "optional": true,
+        "type": [
+          "ReactNode"
+        ]
+      },
+      "name": {
+        "optional": true,
+        "type": [
+          "string"
+        ]
+      },
       "ref": {
         "optional": true,
         "type": [
