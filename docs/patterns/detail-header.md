@@ -126,7 +126,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; nothing animates or collapses. The `mark` is `aria-hidden` because the title repeats it, not for animation.
 - [ ] Native semantics first: an `h2` for the title, plain `div`s for the rest, and the caller's own `button` or `a href` in the action; no ARIA but `aria-hidden` on the mark.
 - [ ] Focus moves in reading order and returns on close: the action follows the title and subheader in the DOM and on screen; DetailHeader never moves focus, and the Sheet around it returns focus on close.
-- [ ] Every target is at least `size.target-min` square: DetailHeader has no target of its own; the action's controls keep their own sizes, `size.control` for an icon button.
+- [ ] Every target is at least `size.target-min` square: DetailHeader has no target of its own; the action's controls keep their own sizes, `size.control-height.md` for an icon button.
 - [ ] Loops stop when the system asks for less motion: none here; nothing moves.
 
 ## Owned strings

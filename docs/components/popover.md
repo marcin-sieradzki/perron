@@ -27,7 +27,7 @@ Popover is one component in Dialog's shape: it takes `title`, `description`, `ch
 
 The popover leaves out Base UI's `Popover.Arrow`, and the build takes it out of the entry's `baseUiParts`. The Popups family draws no arrow, so a popover would be the one popup with a pointer while menus and select lists have none; a glass arrow needs its own `backdrop-filter` and border so it doesn't show the shadow through it; and the `sideOffset` gap already ties the panel to its trigger.
 
-The close button is the `CloseButton` shared part, in `packages/perron/src/parts/CloseButton/`, rendered through `Popover.Close`'s `render`, its `label` the popover's owned "Close" or `closeLabel`. The part is a `<button>` in a `size.control` square with `radius.md`, the `close` icon at `icon.size.400` in `color.text.secondary`, `color.text.primary` on `color.surface.hover`, `color.surface.selected` while pressed, its label in the `VisuallyHidden` part.
+The close button is the `CloseButton` shared part, in `packages/perron/src/parts/CloseButton/`, rendered through `Popover.Close`'s `render`, its `label` the popover's owned "Close" or `closeLabel`. The part is a `<button>` in a `size.control-height.sm` square with `radius.md`, the `close` icon at `icon.size.400` in `color.text.secondary`, `color.text.primary` on `color.surface.hover`, `color.surface.selected` while pressed, its label in the `VisuallyHidden` part.
 
 | Part (Penpot layer) | What it is                                                                                                                                                          | Base UI part                                   | Class                    | `slotProps` key |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------ | --------------- |
@@ -107,7 +107,7 @@ The title is in `typography.heading-sm`, the description in `typography.body-sm`
 
 The popup's width follows its content, capped at the smaller of 320 px, written in `Popover.css` as a raw length under a `perron-allow(component-css)` comment that gives the reason, and Base UI's `--available-width`; its height is capped at `--available-height` and scrolls as a whole. [Layout](../foundations/layout.md) and the `design-tokens` skill keep a measure only one component's CSS reads in that CSS; 320 px less the `space.400` padding holds about 45 characters of `typography.body` a line, a popover's short sentences, and the variables keep it inside the viewport on a 320 px screen and on whichever side Base UI flips it to.
 
-The close button is pulled `space.200` up, down and towards the end, so its 34 px square takes no more height than the title's first line of `heading-sm` and its icon lines up with the padding's edge.
+The close button is pulled `space.200` up, down and towards the end, so its 32 px square takes no more height than the title's first line of `heading-sm` and its icon lines up with the padding's edge.
 
 | Part                  | State   | Property                    | Token                                                                         |
 | --------------------- | ------- | --------------------------- | ----------------------------------------------------------------------------- |
@@ -130,7 +130,7 @@ The close button is pulled `space.200` up, down and towards the end, so its 34 p
 | `title`               | rest    | `color`                     | `color.text.primary`                                                          |
 | `close`               | rest    | `margin-block`              | `calc(-1 * space.200)`                                                        |
 | `close`               | rest    | `margin-inline-end`         | `calc(-1 * space.200)`                                                        |
-| `close`               | rest    | `inline-size`, `block-size` | `size.control`, from the `CloseButton` part                                   |
+| `close`               | rest    | `inline-size`, `block-size` | `size.control-height.sm`, from the `CloseButton` part                         |
 | `close`               | rest    | `--perron-icon-size`        | `icon.size.400`, from the `CloseButton` part                                  |
 | `close`               | rest    | `background-color`          | `transparent`, from the `CloseButton` part                                    |
 | `close`               | rest    | `color`                     | `color.text.secondary`, from the `CloseButton` part                           |
@@ -189,7 +189,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the closed popover renders nothing, and Base UI makes the positioner `inert` while it closes.
 - [ ] Native semantics first: Base UI's `dialog` role, a native `<h2>` for the title, native `<button>`s for the trigger and the close button, and no ARIA of Perron's own.
 - [ ] Focus moves in reading order and returns on close: the header comes first in the DOM, then the description and the content, as on screen; Base UI puts the popup in the tab order right after the trigger; opening moves focus into the popup, and closing by Esc or the close button returns it to the trigger, also for a popover open at first render (CR-5).
-- [ ] Every target is at least `size.target-min` square: the close button, `size.control` (34 px) square.
+- [ ] Every target is at least `size.target-min` square: the close button, `size.control-height.sm` (32 px) square.
 - [ ] Loops stop when the system asks for less motion: none here; the popover has no loop and no transition (CR-10).
 
 ## Owned strings

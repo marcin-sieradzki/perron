@@ -134,7 +134,7 @@ MapControls sets no token of its own: every value below is Toolbar's and Toolbar
 | `separator`, `angleSeparator`, `pauseSeparator`, in a vertical bar   | rest     | `margin-inline`             | `space.100`                                                                                               |
 | `separator`, `angleSeparator`, `pauseSeparator`, in a horizontal bar | rest     | `border-inline-start`       | `border.width.025` in `color.border.subtle`                                                               |
 | `separator`, `angleSeparator`, `pauseSeparator`, in a horizontal bar | rest     | `margin-block`              | `space.100`                                                                                               |
-| `zoomIn`, `zoomOut`, `centerMap`, `tilt`, `compass`, `pause`         | rest     | `width`, `height`           | `size.control`                                                                                            |
+| `zoomIn`, `zoomOut`, `centerMap`, `tilt`, `compass`, `pause`         | rest     | `width`, `height`           | `size.control-height.md`                                                                                  |
 | `zoomIn`, `zoomOut`, `centerMap`, `tilt`, `compass`, `pause`         | rest     | `padding-inline`            | 0, as icon-only buttons                                                                                   |
 | `zoomIn`, `zoomOut`, `centerMap`, `tilt`, `compass`, `pause`         | rest     | `border-radius`             | `radius.md`                                                                                               |
 | `zoomIn`, `zoomOut`, `centerMap`, `tilt`, `compass`, `pause`         | rest     | `border-width`              | `border.width.025`                                                                                        |
@@ -221,7 +221,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the controls keep no hidden copy and collapse nothing.
 - [ ] Native semantics first: native `<button>`s from `Toolbar.Button`, Base UI's `toolbar` and `separator` roles, with ARIA only for the names an icon can't give.
 - [ ] Focus moves in reading order and returns on close: the arrow keys move zoom in, zoom out, centre, then the 3D toggle, the compass and pause, in document order; the controls open nothing; a button that hits a zoom limit stays focusable, the 3D toggle stays the same element as `tilted` changes, the compass stays in the bar at north, and the pause button stays the same element as its icon and name swap, so focus never jumps away from the key a person pressed.
-- [ ] Every target is at least `size.target-min` square: each button is `size.control` (34 px) square.
+- [ ] Every target is at least `size.target-min` square: each button is `size.control-height.md` (36 px) square.
 - [ ] Loops stop when the system asks for less motion: none here; the controls have no loop and no transition, and the compass's needle jumps to each `heading` it is given, so the motion is the screen's own turn of the map, which reads the motion tokens' reduced values (CR-12).
 
 ## Owned strings

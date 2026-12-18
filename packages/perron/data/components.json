@@ -61,7 +61,7 @@
         "type": "'small' | 'medium'",
         "optional": true,
         "default": "'medium'",
-        "description": "The button's height: `medium` is `size.button`, `small` is `size.button-sm`, for dense rows and panels."
+        "description": "The button's height: `medium` is `size.control-height.md`, `small` is `size.control-height.sm`, for dense rows and panels."
       },
       {
         "name": "disabled",
@@ -287,10 +287,10 @@
       },
       {
         "name": "size",
-        "type": "'medium' | 'large'",
+        "type": "'small' | 'medium' | 'large'",
         "optional": true,
         "default": "'medium'",
-        "description": "The icon's step in the `size.control` square: `medium` is `icon.size.400`, for icons drawn on the 16 px grid; `large` is `icon.size.450`, for the top bar's icons drawn on the 18 px grid."
+        "description": "The button's size, a square of the control height it names, with the icon's step following: `medium` is `size.control-height.md` with `icon.size.400`; `small` is `size.control-height.sm`, for dense rows, with `icon.size.400`; `large` is `size.control-height.lg` with `icon.size.450`, for an icon drawn on the 18 px grid."
       },
       {
         "name": "disabled",
@@ -362,7 +362,7 @@
       {
         "id": "DD-3",
         "level": "should",
-        "do": "Give `size=\"large\"` to an icon drawn on the 18 px grid (`monitor`, `info`), and keep the default `medium` for the 16 px ones",
+        "do": "Give `size=\"large\"` to an icon drawn on the 18 px grid (`monitor`, `info`), and `medium` or `small` to the 16 px ones",
         "dont": "Set `--perron-icon-size` or a width on the icon yourself, or give a 16 px icon `large`: an icon drawn on one grid blurs when scaled to another",
         "checkedBy": "review"
       },
@@ -444,7 +444,7 @@
         "type": "'small' | 'medium'",
         "optional": true,
         "default": "'medium'",
-        "description": "The link's height: `medium` is `size.button`, `small` is `size.button-sm`, for dense rows and panels."
+        "description": "The link's height: `medium` is `size.control-height.md`, `small` is `size.control-height.sm`, for dense rows and panels."
       },
       {
         "name": "fullWidth",

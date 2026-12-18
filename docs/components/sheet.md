@@ -125,7 +125,7 @@ One row per part, state and property. A side sheet is `anchor` `left` or `right`
 | `content`  | rest               | `letter-spacing`                        | `typography.body`'s `-tracking` twin                                                                                     |
 | `content`  | rest               | `overflow-wrap`                         | none: the keyword `anywhere`, so a long word in the caller's text breaks inside the panel                                |
 | `content`  | focus              | `outline`                               | `focus.width` solid `color.border.focus`, inset by `focus.width` + `focus.offset` so the ring stays inside the panel     |
-| `close`    | rest               | `width`, `height`                       | `size.control`                                                                                                           |
+| `close`    | rest               | `width`, `height`                       | `size.control-height.sm`                                                                                                 |
 | `close`    | rest               | `border-radius`                         | `radius.md`                                                                                                              |
 | `close`    | rest               | `--perron-icon-size`                    | `icon.size.400`                                                                                                          |
 | `close`    | rest               | `color`                                 | `color.text.secondary`                                                                                                   |
@@ -138,7 +138,7 @@ One row per part, state and property. A side sheet is `anchor` `left` or `right`
 - The `close` rows belong to the `CloseButton` part: the sheet places it, and the part draws it (CR-11).
 - The sheet's geometry: a side sheet is `size.sheet-width` wide and the viewport's full height, `size.panel-gap` from the screen's edges; a bottom sheet is the viewport's full width, flush with the bottom and side edges, and `size.panel-gap` short of the top at full height; the header is padded `space.400` at the top and sides with `space.300` between the title and the close button; the content sits `space.300` below the header and is padded `space.400` at the sides and bottom, as the rows above give them.
 - Side sheets slide in and out on `duration.sheet` and `easing.sheet` too, though the tokens' descriptions name only the bottom sheet, so every sheet moves alike ([Motion](../foundations/motion.md): "The sheet slides").
-- The `CloseButton` part has no folder yet, so Sheet, the first component that composes it, decides its look: an icon button `size.control` square with `radius.md`, the `close` icon at `icon.size.400` (its size in `packages/perron/icons/icons.json`) in `color.text.secondary`, turning `color.text.primary` on `color.surface.hover` on hover and `color.surface.selected` when pressed, as the `close` rows above give it.
+- The `CloseButton` part has no folder yet, so Sheet, the first component that composes it, decides its look: an icon button `size.control-height.sm` square with `radius.md`, the `close` icon at `icon.size.400` (its size in `packages/perron/icons/icons.json`) in `color.text.secondary`, turning `color.text.primary` on `color.surface.hover` on hover and `color.surface.selected` when pressed, as the `close` rows above give it.
 
 ## Keyboard and ARIA
 
@@ -170,7 +170,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; a closed sheet is unmounted, or `hidden` when `slotProps.portal.keepMounted` keeps it.
 - [ ] Native semantics first: `<button>` for the trigger and the close button, `<h2>` for the title, and Base UI's `dialog` role on the root.
 - [ ] Focus moves in reading order and returns on close: title, close button, then the content; Base UI returns focus to the trigger or to the element focused before.
-- [ ] Every target is at least `size.target-min` square: the close button, `size.control`.
+- [ ] Every target is at least `size.target-min` square: the close button, `size.control-height.sm`.
 - [ ] Loops stop when the system asks for less motion: none here; the slide reads `duration.sheet`, which the tokens shorten to 0.01 ms.
 
 ## Owned strings

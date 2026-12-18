@@ -46,8 +46,9 @@ export interface ButtonProps extends Omit<
    */
   color?: 'neutral' | 'brand'
   /**
-   * The button's height: `medium` is `size.button`, `small` is `size.button-sm`, for dense rows
-   * and panels.
+   * The button's height, a step of the control-height scale it shares with every control in its
+   * row: `medium` is `size.control-height.md`; `small` is `size.control-height.sm`, for dense rows
+   * and panels. Its icons are `icon.size.400` in both.
    * @default 'medium'
    */
   size?: 'small' | 'medium'

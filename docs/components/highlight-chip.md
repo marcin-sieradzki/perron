@@ -70,7 +70,7 @@ One row per part, state and property. States are the contract's design states, a
 
 The chip is glass at rest, as a floating panel is (`color.surface.overlay` with `effect.glass-blur` and `effect.glass-saturate`, `shadow.panel` and a `border.width.025` edge in `color.border.subtle`), and `color.surface.inverse` with `color.text.inverse` while selected, keeping its shadow and turning its edge `transparent`. The chip floats alone over the map, where [Elevation](../foundations/elevation.md#surfaces) puts everything on glass and lets only floating panels cast `shadow.panel`, and the same page gives "pressed toggles" `color.surface.inverse`, so a selected chip reads as on over land, water and parks alike.
 
-The chip is `size.control` tall at least and as wide at least, with `space.300` at the sides, `space.150` between the nodes of its `children`, `typography.label` and `icon.size.400` for an icon in it. `size.control` is the height of "icon buttons and filter chips" and of the map controls' buttons beside which the chip floats, `space.300` is a small button's and a segment's inline padding, `typography.label`'s description names chips, and `icon.size.400` is the step for icons "inside controls".
+The chip is `size.control-height.md` tall at least and as wide at least, with `space.300` at the sides, `space.150` between the nodes of its `children`, `typography.label` and `icon.size.400` for an icon in it. `size.control-height.md` is the height of a medium icon button and of the map controls' buttons beside which the chip floats, `space.300` is a small button's and a segment's inline padding, `typography.label`'s description names chips, and `icon.size.400` is the step for icons "inside controls".
 
 A selected chip that is disabled takes `color.surface.inset` with `color.text.tertiary`, as Button's disabled solid button does, while a disabled chip at rest keeps its glass with `color.text.tertiary`. The contract makes disabled a colour, never an opacity; the inset fill still sets a selected chip apart from the glass of one at rest, so a highlight held on, such as while the map follows a vehicle, still shows; and `color.text.tertiary` on `color.surface.inverse` would read as a live chip with faint words.
 
@@ -81,8 +81,8 @@ A selected chip that is disabled takes `color.surface.inset` with `color.text.te
 | `root`               | rest               | `display`                   | none: the keyword `inline-flex`, with `align-items: center` and `justify-content: center`                                                                        |
 | `root`               | rest               | `box-sizing`                | none: the keyword `border-box`, so the padding and the edge count inside `max-inline-size` (CR-7)                                                                |
 | `root`               | rest               | `max-inline-size`           | none: `100%`, so the chip never runs past its container (CR-7)                                                                                                   |
-| `root`               | rest               | `min-block-size`            | `size.control`                                                                                                                                                   |
-| `root`               | rest               | `min-inline-size`           | `size.control`                                                                                                                                                   |
+| `root`               | rest               | `min-block-size`            | `size.control-height.md`                                                                                                                                         |
+| `root`               | rest               | `min-inline-size`           | `size.control-height.md`                                                                                                                                         |
 | `root`               | rest               | `padding-block`             | `space.100`, so a label that wraps keeps clear of the edge                                                                                                       |
 | `root`               | rest               | `padding-inline`            | `space.300`                                                                                                                                                      |
 | `root`               | rest               | `gap`                       | `space.150`, between the nodes of `children` given as a list                                                                                                     |
@@ -144,7 +144,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; the chip doesn't animate.
 - [ ] Native semantics first: a native `<button type="button">` from Base UI's `Toggle`, with `aria-pressed`, the one ARIA attribute, set by Base UI.
 - [ ] Focus moves in reading order and returns on close: the chip is one tab stop where the screen puts it in the document; it opens nothing, so nothing returns focus, and toggling it keeps focus on it.
-- [ ] Every target is at least `size.target-min` square: the chip is at least `size.control` tall and wide, above `size.target-min`.
+- [ ] Every target is at least `size.target-min` square: the chip is at least `size.control-height.md` tall and wide, above `size.target-min`.
 - [ ] Loops stop when the system asks for less motion: none here; the chip has no motion.
 
 ## Owned strings

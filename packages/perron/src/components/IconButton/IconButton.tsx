@@ -24,11 +24,13 @@ export interface IconButtonProps extends Omit<
    */
   color?: 'neutral' | 'brand'
   /**
-   * The icon's step in the `size.control` square: `medium` is `icon.size.400`, for icons drawn on
-   * the 16 px grid; `large` is `icon.size.450`, for the top bar's icons drawn on the 18 px grid.
+   * The button's size, a square of the control height it names, with the icon's step following:
+   * `medium` is `size.control-height.md` with `icon.size.400`; `small` is `size.control-height.sm`,
+   * for dense rows, with `icon.size.400`; `large` is `size.control-height.lg` with
+   * `icon.size.450`, for an icon drawn on the 18 px grid.
    * @default 'medium'
    */
-  size?: 'medium' | 'large'
+  size?: 'small' | 'medium' | 'large'
   /**
    * Whether the button ignores the pointer and the keys. A disabled button leaves the tab order
    * unless `focusableWhenDisabled` is set.

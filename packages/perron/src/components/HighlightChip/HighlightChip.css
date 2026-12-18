@@ -4,7 +4,7 @@
    drawn in every state, transparent while selected, so turning the chip on moves nothing (CR-4).
    No position, z-index or margin: the screen that floats it over the map places it (CR-8). */
 
-/* At least size.control square; it wraps inside itself and grows taller rather than cut its
+/* At least size.control-height.md square; it wraps inside itself and grows taller rather than cut its
    words off, and never runs past its container (CR-7). The words, and any badge or icon beside
    them, take the root's colour. */
 .pn-HighlightChip {
@@ -13,8 +13,8 @@
   justify-content: center;
   box-sizing: border-box;
   max-inline-size: 100%;
-  min-block-size: var(--perron-size-control);
-  min-inline-size: var(--perron-size-control);
+  min-block-size: var(--perron-size-control-height-md);
+  min-inline-size: var(--perron-size-control-height-md);
   padding-block: var(--perron-space-100);
   padding-inline: var(--perron-space-300);
   gap: var(--perron-space-150);

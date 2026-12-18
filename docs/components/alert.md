@@ -155,7 +155,7 @@ The look is the one this table gives: the intent's tinted surface with a transpa
 | `action`              | rest, every `color` | `margin-block-start`        | `space.200`, 12 px from the sentences with the content's `space.100` gap                                                      |
 | `close`               | rest                | `margin-block`              | `calc(-1 * space.200)`                                                                                                        |
 | `close`               | rest                | `margin-inline-end`         | `calc(-1 * space.200)`                                                                                                        |
-| `close`               | rest                | `inline-size`, `block-size` | `size.control`, from the `CloseButton` part                                                                                   |
+| `close`               | rest                | `inline-size`, `block-size` | `size.control-height.sm`, from the `CloseButton` part                                                                         |
 | `close`               | rest                | `--perron-icon-size`        | `icon.size.400`, from the `CloseButton` part                                                                                  |
 | `close`               | rest                | `background`                | none: the keyword `transparent`, from the `CloseButton` part                                                                  |
 | `close`               | rest                | `color`                     | `color.text.secondary`, from the `CloseButton` part                                                                           |
@@ -202,7 +202,7 @@ What axe won't catch, from the contract, each with how this component meets it:
 - [ ] A hidden copy kept for animation is `aria-hidden`, and a collapsed region is `inert`: none here; nothing animates or collapses.
 - [ ] Native semantics first: a `p` for the title, made a native `h2` to `h6` through `render`; the close button is a native `<button type="button">`; the action holds the caller's own `button` or `a href`; the one ARIA is the root's `role="status"`, which no element says.
 - [ ] Focus moves in reading order and returns on close: the action follows the sentences and the close button comes last, in the DOM and in the tab order; Alert never moves focus when it appears, and once the caller removes it in `onClose` the caller moves focus to the element before it (CR-7).
-- [ ] Every target is at least `size.target-min` square: the close button is `size.control`, 34 px; the action's targets are the caller's components, a small Button `size.button-sm`.
+- [ ] Every target is at least `size.target-min` square: the close button is `size.control-height.sm`, 32 px; the action's targets are the caller's components, a small Button `size.control-height.sm`.
 - [ ] Loops stop when the system asks for less motion: none here; nothing moves.
 
 ## Owned strings

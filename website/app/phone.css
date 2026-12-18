@@ -131,7 +131,7 @@
 @media (max-width: 759.98px) {
   /* The header as the phone mockups draw it: no pill around everything, but two glass groups
      size.top-bar-phone tall, the brand at the start and the controls at the end, each control a
-     size.control round target. */
+     size.control-height.sm round target. */
   .site-header .site-header-bar {
     justify-content: space-between;
     gap: var(--perron-space-200);
@@ -164,7 +164,7 @@
   .site-header .site-header-actions {
     gap: var(--perron-space-050);
     padding-inline: calc(
-      (var(--perron-size-top-bar-phone) - var(--perron-size-control)) / 2 -
+      (var(--perron-size-top-bar-phone) - var(--perron-size-control-height-sm)) / 2 -
         var(--perron-border-width-025)
     );
   }
@@ -173,13 +173,13 @@
   .site-header .site-header-actions .pn-Button.site-search,
   .site-header .site-header-actions .pn-Button.site-menu-button,
   .site-header .site-header-actions .site-theme-switch {
-    block-size: var(--perron-size-control);
+    block-size: var(--perron-size-control-height-sm);
     border-color: transparent;
     border-radius: var(--perron-radius-full);
   }
 
   .site-header .site-header-actions .pn-Button.site-search {
-    inline-size: var(--perron-size-control);
+    inline-size: var(--perron-size-control-height-sm);
     padding-inline: 0;
   }
 

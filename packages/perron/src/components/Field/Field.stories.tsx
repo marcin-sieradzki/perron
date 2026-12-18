@@ -31,7 +31,7 @@ const box = (state: Input.State): CSSProperties => ({
   ...typography('body'),
   boxSizing: 'border-box',
   inlineSize: '100%',
-  blockSize: 'var(--perron-size-input)',
+  blockSize: 'var(--perron-size-control-height-md)',
   paddingInline: 'var(--perron-space-300)',
   border: 'var(--perron-border-width-025) solid',
   borderColor:

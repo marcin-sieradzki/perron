@@ -153,8 +153,8 @@ describe('stateStyles', () => {
 describe('sizeSpecs', () => {
   it("gives each of Button's sizes the token its stylesheet sets", () => {
     expect(sizeSpecs(BUTTON_CSS, 'Button', ['small', 'medium'], 'medium')).toEqual([
-      { value: 'small', token: 'size.button-sm', measure: '30 px' },
-      { value: 'medium', token: 'size.button', measure: '36 px' },
+      { value: 'small', token: 'size.control-height.sm', measure: '32 px' },
+      { value: 'medium', token: 'size.control-height.md', measure: '36 px' },
     ])
   })
 })

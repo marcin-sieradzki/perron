@@ -244,7 +244,7 @@ body {
   flex: none;
   display: inline-flex;
   align-items: center;
-  block-size: var(--perron-size-control);
+  block-size: var(--perron-size-control-height-md);
   padding-inline: var(--perron-space-300);
   border-radius: var(--perron-radius-full);
   font: var(--perron-typography-label);

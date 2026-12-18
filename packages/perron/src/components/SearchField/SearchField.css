@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   gap: var(--perron-space-200);
-  block-size: var(--perron-size-input);
+  block-size: var(--perron-size-control-height-md);
   padding-inline-start: var(--perron-space-300);
   padding-inline-end: var(--perron-space-050);
   border: var(--perron-border-width-025) solid var(--perron-color-border-control);

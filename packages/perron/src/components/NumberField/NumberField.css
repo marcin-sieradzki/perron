@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   inline-size: 100%;
-  block-size: var(--perron-size-input);
+  block-size: var(--perron-size-control-height-md);
   padding-inline-end: var(--perron-space-050);
   border: var(--perron-border-width-025) solid var(--perron-color-border-control);
   border-radius: var(--perron-radius-md);
@@ -81,15 +81,15 @@
   color: var(--perron-color-text-tertiary);
 }
 
-/* The stepper buttons: a size.control square at the box's end, its icon in the secondary ink. */
+/* The stepper buttons: a size.control-height.sm square at the box's end, its icon in the secondary ink. */
 .pn-NumberField-decrement,
 .pn-NumberField-increment {
   --perron-icon-size: var(--perron-icon-size-400);
   display: inline-grid;
   place-items: center;
   flex: none;
-  inline-size: var(--perron-size-control);
-  block-size: var(--perron-size-control);
+  inline-size: var(--perron-size-control-height-sm);
+  block-size: var(--perron-size-control-height-sm);
   margin: 0;
   padding: 0;
   border: 0;

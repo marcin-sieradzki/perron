@@ -359,7 +359,7 @@ export const IconOnly: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const side = rendered('size-control', 'width')
+    const side = rendered('size-control-height-md', 'width')
     for (const name of ['Zoom in', 'Zoom out', 'Centre the map']) {
       const button = canvas.getByRole('button', { name })
       await expect(button).toHaveAttribute('data-icon-only')

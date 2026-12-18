@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--perron-space-200);
-  block-size: var(--perron-size-button);
+  block-size: var(--perron-size-control-height-md);
   margin: 0;
   padding-block: 0;
   padding-inline: var(--perron-space-400);
@@ -24,7 +24,7 @@
 
 .pn-LinkButton[data-size='small'] {
   gap: var(--perron-space-150);
-  block-size: var(--perron-size-button-sm);
+  block-size: var(--perron-size-control-height-sm);
   padding-inline: var(--perron-space-300);
 }
 
