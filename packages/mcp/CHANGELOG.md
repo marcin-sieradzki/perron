@@ -1,5 +1,12 @@
 # @mylder/perron-mcp
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies [53792a6]
+  - @mylder/perron@0.13.0
+
 ## 0.4.0
 
 ### Minor Changes
