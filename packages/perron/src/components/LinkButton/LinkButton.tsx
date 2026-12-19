@@ -32,6 +32,8 @@ export interface LinkButtonProps extends Omit<
    * @default 'medium'
    */
   size?: 'small' | 'medium'
+  /** Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon. */
+  touch?: boolean
   /**
    * Whether the link fills the width of its container, such as a bottom sheet's main link. Sets
    * `data-full-width`.
@@ -66,6 +68,7 @@ export interface LinkButtonProps extends Omit<
  * the map".
  */
 export function LinkButton({
+  touch = false,
   href,
   variant = 'solid',
   size = 'medium',
@@ -81,6 +84,7 @@ export function LinkButton({
   // className joins as "pn-LinkButton <caller's>". `href` only when given, so a router link's own
   // destination stands (CR-15).
   const own = {
+    'data-touch': touch ? '' : undefined,
     className: 'pn-LinkButton',
     ...(href !== undefined && { href }),
     'data-variant': variant,

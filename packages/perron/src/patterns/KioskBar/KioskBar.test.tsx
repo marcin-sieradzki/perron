@@ -37,7 +37,9 @@ describe('KioskBar', () => {
     const stats = STATS.slice(0, count)
     const markup = renderToStaticMarkup(<KioskBar time="08:14" stats={stats} />)
     expect(parts(markup)).toEqual(['brand', 'stats', 'time'])
-    expect(markup.match(/<li class="pn-Stat pn-KioskBar-stat">/g)).toHaveLength(count)
+    expect(markup.match(/<li class="pn-Stat pn-KioskBar-stat" data-size="medium">/g)).toHaveLength(
+      count,
+    )
     expect(labels(markup)).toEqual(stats.map((entry) => entry.label))
   })
 

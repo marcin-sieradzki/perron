@@ -93,7 +93,7 @@ A dense row, such as the top bar's filters and its language link, takes `sm`.
 
 A measure lives here when two places must agree on it, such as a component and the list that virtualises its rows. A measure only one component's CSS reads stays in that CSS.
 
-<!-- tokens: size.control size.button size.button-sm size.input size.segment size.badge size.badge-lg size.meter-track size.checkbox size.dialog-width size.vehicle-row size.target-min -->
+<!-- tokens: size.control size.button size.button-sm size.input size.segment size.badge size.badge-lg size.meter-track size.checkbox size.dialog-width size.vehicle-row size.target-min size.target-touch -->
 
 | Token               | Value                           | Use                                                                                                                                                 |
 | ------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -109,5 +109,6 @@ A measure lives here when two places must agree on it, such as a component and t
 | `size.dialog-width` | `440px`                         | Widest a dialog or alert dialog gets: about 60 characters of body a line                                                                            |
 | `size.vehicle-row`  | `52px`                          | Vehicle table row height (virtualised list relies on it)                                                                                            |
 | `size.target-min`   | `24px`                          | Smallest touch or pointer target, from WCAG 2.2 target size (minimum)                                                                               |
+| `size.target-touch` | `44px`                          | Minimum width and height of a control that opts into larger touch targets                                                                           |
 
 <!-- /tokens -->

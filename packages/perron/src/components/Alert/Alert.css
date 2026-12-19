@@ -106,3 +106,7 @@
   margin-block: calc(-1 * var(--perron-space-200));
   margin-inline-end: calc(-1 * var(--perron-space-200));
 }
+
+.pn-Alert[data-compact] {
+  padding: var(--perron-space-100) var(--perron-space-200);
+}

@@ -36,6 +36,10 @@ function defaultSnapPoints(): Drawer.Root.SnapPoint[] {
 }
 
 export interface SheetProps extends Omit<Drawer.Popup.Props, 'children' | 'title'> {
+  /** Use a shorter header and less space before the content. */
+  compact?: boolean
+  /** Use a raised surface with a distinct header and divider. */
+  opaque?: boolean
   /**
    * The edge the sheet slides from and is swiped back to: `left` for the overview sheet, `right`
    * for the detail panel, `bottom` for either on a phone. It sets `data-anchor` on the root and the
@@ -173,6 +177,8 @@ function useOverflowing(theirs: Ref<HTMLDivElement> | undefined) {
 
 /** A panel that slides in from an edge and floats over the map. */
 export function Sheet({
+  compact = false,
+  opaque = false,
   anchor = 'left',
   title,
   children,
@@ -247,6 +253,8 @@ export function Sheet({
           <Drawer.Popup
             {...rest}
             ref={ref}
+            data-compact={compact ? '' : undefined}
+            data-opaque={opaque ? '' : undefined}
             className={withClass('pn-Sheet', className)}
             data-anchor={anchor}
           >

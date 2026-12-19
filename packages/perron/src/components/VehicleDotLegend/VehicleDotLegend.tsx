@@ -33,6 +33,8 @@ const AIRCRAFT = (
 )
 
 export interface VehicleDotLegendProps extends Omit<useRender.ComponentProps<'ul'>, 'children'> {
+  /** Reduce the gaps between items and wrapped lines. */
+  compact?: boolean
   /**
    * Overrides "Live", the word shown beside the live dot
    * @default The locale's
@@ -82,6 +84,7 @@ export interface VehicleDotLegendProps extends Omit<useRender.ComponentProps<'ul
  * with `aria-label` where it stands alone.
  */
 export function VehicleDotLegend({
+  compact = false,
   liveLabel,
   ageingLabel,
   estimatedLabel,
@@ -103,6 +106,7 @@ export function VehicleDotLegend({
     aircraft: aircraftLabel,
   })
   const own = {
+    'data-compact': compact ? '' : undefined,
     className: 'pn-VehicleDotLegend',
     // CR-1, CR-2: the five states in the order Data states lists them, none picked, hidden or
     // reordered, each a hidden dot then its word; the dot has no line, so it draws in the

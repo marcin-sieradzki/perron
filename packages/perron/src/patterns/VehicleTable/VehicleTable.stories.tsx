@@ -1102,3 +1102,24 @@ export const LastSeen: Story = {
     })
   },
 }
+
+export const Bordered: Story = {
+  args: {
+    bordered: true,
+    compact: true,
+    sort: { column: 'line', direction: 'asc' },
+    onSortChange: fn(),
+  },
+  play: async ({ canvasElement }) => {
+    const table = within(canvasElement).getByRole('table') as HTMLTableElement
+    const header = table.tHead!.rows[0]
+    const row = bodyRows(table)[0]
+    const first = header.cells[0].querySelector('button')!
+    const last = header.cells[header.cells.length - 1].querySelector('button')!
+    const inset = getComputedStyle(first).paddingInlineStart
+    await expect(parseFloat(inset)).toBeGreaterThan(0)
+    await expect(getComputedStyle(row.cells[0]).paddingInlineStart).toBe(inset)
+    await expect(getComputedStyle(last).paddingInlineEnd).toBe(inset)
+    await expect(getComputedStyle(row.cells[row.cells.length - 1]).paddingInlineEnd).toBe(inset)
+  },
+}

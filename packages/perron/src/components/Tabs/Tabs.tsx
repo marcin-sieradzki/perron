@@ -22,6 +22,12 @@ export interface TabsProps extends Inherited<
   BaseTabs.Root.Props,
   'value' | 'defaultValue' | 'onValueChange' | 'orientation' | 'onChange'
 > {
+  /** Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon. */
+  touch?: boolean
+  /** Group the tabs on an inset track with a filled selection and a contrasting count. */
+  segmented?: boolean
+  /** Reduce the gap between the tabs and their panel. */
+  compact?: boolean
   /** The selected tab's `value`, when the caller controls it. `null` selects no tab. */
   value?: string | null
   /**
@@ -51,7 +57,17 @@ export interface TabsProps extends Inherited<
  * A row of tabs that switches between views of one thing, one panel showing at a time. Holds one
  * `TabsList` of `Tab`s and a `TabsPanel` for each.
  */
-export function Tabs({ value, defaultValue, onChange, className, ref, ...rest }: TabsProps) {
+export function Tabs({
+  touch = false,
+  segmented = false,
+  compact = false,
+  value,
+  defaultValue,
+  onChange,
+  className,
+  ref,
+  ...rest
+}: TabsProps) {
   return (
     <BaseTabs.Root
       {...rest}
@@ -64,6 +80,9 @@ export function Tabs({ value, defaultValue, onChange, className, ref, ...rest }:
         ((next: string | null, details: BaseTabs.Root.ChangeEventDetails) =>
           onChange(details.event, next, details))
       }
+      data-touch={touch ? '' : undefined}
+      data-segmented={segmented ? '' : undefined}
+      data-compact={compact ? '' : undefined}
       className={classes('pn-Tabs', className)}
     />
   )

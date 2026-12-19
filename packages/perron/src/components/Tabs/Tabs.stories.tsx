@@ -354,3 +354,13 @@ export const Controlled: Story = {
     await expect(canvasElement).not.toContainElement(document.activeElement as HTMLElement)
   },
 }
+
+export const Segmented: Story = {
+  args: { segmented: true, touch: true, compact: true },
+  play: async ({ canvasElement }) => {
+    const tabs = within(canvasElement).getAllByRole('tab')
+    await expect(tabs[0].getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    await userEvent.click(tabs[1])
+    await expect(tabs[1]).toHaveAttribute('aria-selected', 'true')
+  },
+}

@@ -867,3 +867,5 @@ export const WithLabels: Story = {
     })
   },
 }
+
+export const Opaque: Story = { args: { opaque: true, size: 'responsive' } }

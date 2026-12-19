@@ -65,3 +65,10 @@ export const Unknown: Story = {
       )
   },
 }
+
+export const Leading: Story = {
+  args: { size: 'large', inheritColor: true, label: 'On the move', children: '412' },
+}
+export const Supporting: Story = {
+  args: { size: 'small', label: 'Reported this minute', children: '196' },
+}

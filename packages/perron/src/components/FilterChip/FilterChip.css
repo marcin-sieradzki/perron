@@ -127,3 +127,20 @@
     color: GrayText;
   }
 }
+
+.pn-FilterChip[data-touch] {
+  min-block-size: var(--perron-size-target-touch);
+  min-inline-size: var(--perron-size-target-touch);
+}
+
+.pn-FilterChip[data-rectangular] {
+  border-radius: var(--perron-radius-md);
+  padding-inline: var(--perron-space-200);
+  gap: var(--perron-space-100);
+}
+
+.pn-FilterChip[data-rectangular][data-pressed]:not([data-disabled]) .pn-FilterChip-count {
+  background-color: var(--perron-color-surface-brand);
+  color: var(--perron-color-text-on-color-dark);
+  border-radius: var(--perron-radius-xs);
+}

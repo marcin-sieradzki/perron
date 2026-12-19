@@ -322,3 +322,5 @@ export const Modal: Story = {
     })
   },
 }
+
+export const Compact: Story = { args: { anchor: 'left', compact: true, opaque: true } }

@@ -1429,6 +1429,11 @@
       },
       "$description": "Distance between floating panels and the viewport edge (8 on phones)"
     },
+    "target-touch": {
+      "$type": "dimension",
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "Minimum width and height of a control that opts into larger touch targets"
+    },
     "target-min": {
       "$type": "dimension",
       "$value": {

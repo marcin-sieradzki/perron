@@ -30,3 +30,7 @@
   fill: currentColor;
   stroke: none;
 }
+
+.pn-VehicleDotLegend[data-compact] {
+  gap: var(--perron-space-050) var(--perron-space-200);
+}

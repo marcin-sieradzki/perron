@@ -38,3 +38,7 @@
   border-block-end: var(--perron-border-width-050) solid var(--perron-color-text-secondary);
   border-inline: var(--perron-border-width-050) solid var(--perron-color-text-secondary);
 }
+
+.pn-ScaleBar[data-variant='glass'][data-compact] {
+  padding-inline: var(--perron-space-050);
+}

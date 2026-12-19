@@ -12,6 +12,10 @@ import { usePart } from '../../internal/use-part.ts'
 import './Stat.css'
 
 export interface StatProps extends Omit<useRender.ComponentProps<'div'>, 'children'> {
+  /** Use small for supporting figures, medium for standard figures or large for the leading figure. */
+  size?: 'small' | 'medium' | 'large'
+  /** Use the surrounding text colour for the label and value, including an unknown value. */
+  inheritColor?: boolean
   /** What the figure counts, in a few words: "Reporting live", "Average delay". Required */
   label: ReactNode
   /**
@@ -38,6 +42,8 @@ export interface StatProps extends Omit<useRender.ComponentProps<'div'>, 'childr
  * at a glance. With no figure it shows "—" and says "Unknown".
  */
 export function Stat({
+  size = 'medium',
+  inheritColor = false,
   label,
   children,
   unknownLabel,
@@ -65,6 +71,8 @@ export function Stat({
 
   // Stat's own props last, so they win over the caller's; className joins as "pn-Stat <caller's>"
   const own = {
+    'data-size': size,
+    'data-inherit-color': inheritColor ? '' : undefined,
     className: 'pn-Stat',
     'data-unknown': dataUnknown,
     children: (

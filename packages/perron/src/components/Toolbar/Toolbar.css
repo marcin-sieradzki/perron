@@ -182,3 +182,19 @@
     color: Canvas;
   }
 }
+
+.pn-Toolbar[data-touch] .pn-ToolbarButton {
+  min-block-size: var(--perron-size-target-touch);
+  min-inline-size: var(--perron-size-target-touch);
+}
+
+.pn-Toolbar[data-compact],
+.pn-Toolbar[data-compact] .pn-ToolbarGroup {
+  gap: 0;
+  padding: 0;
+}
+
+.pn-Toolbar[data-opaque] {
+  background-color: var(--perron-color-surface-raised);
+  backdrop-filter: none;
+}

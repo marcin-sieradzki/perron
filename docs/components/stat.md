@@ -55,6 +55,8 @@ In MUI's layout. Every prop here gets this description as its JSDoc. Slots come 
 
 | Name              | Type                              | Default      | Base UI prop          | Description                                                                                                                                                                               |
 | ----------------- | --------------------------------- | ------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`            | `'small' \| 'medium' \| 'large'`  | `'medium'`   | none                  | Use small for supporting figures, medium for standard figures or large for the leading figure.                                                                                            |
+| `inheritColor`    | `boolean`                         | `false`      | none                  | Use the surrounding text colour for the label and value, including an unknown value.                                                                                                      |
 | `label`           | `ReactNode`                       |              | none                  | What the figure counts, in a few words: "Reporting live", "Average delay". Required                                                                                                       |
 | `children`        | `ReactNode`                       |              | none                  | The figure, formatted as content design writes numbers: "412", "4 min", "≈ 30". Leave it out when no data says it, and Stat shows "—" and says "Unknown"                                  |
 | `render`          | Base UI's `render`                |              | inherited             | Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render. |
@@ -69,7 +71,7 @@ In MUI's layout. Every prop here gets this description as its JSDoc. Slots come 
 
 The figure is the `children` and its name is a required `label` prop, not a `value` prop: the contract's `value` belongs to controls with `defaultValue` and `onChange`, as Delay's spec reasons, the figure is the content the caller writes, and `<Stat label="Reporting live">412</Stat>` reads as the screen shows it. `label` is a name the contract's Names from other libraries table leaves free, and it is a `ReactNode`, not an owned-string override, since it has no `Label` suffix after a key.
 
-Stat ships with no `color`, `variant` or `size`, one look everywhere: a status colour on a figure would say "good" or "bad" by colour alone, which [Accessibility](../foundations/accessibility.md) rules out, and the live-share thresholds the status colours carry belong to a meter's mark, not to text; one size is `typography.stat`, the role made for key figures. Any of the three can join later as an optional prop without a break.
+Use `size` to distinguish a leading figure from its neighbours. Use `inheritColor` on a contrasting surface only when its text colour is readable for both known and unknown figures.
 
 Stat leaves number formatting to the caller, taking the figure as already-written text rather than a number it formats with the locale: the figures Mylder shows mix units ("4 min"), estimates ("≈ 30") and percentages, which one `Intl.NumberFormat` call can't cover, and the caller already formats them in the screen's locale. A bare number still renders as given (CR-2).
 
@@ -96,7 +98,7 @@ The root is a start-aligned flex column with `space.100` (4 px) between the labe
 
 The figure uses tabular figures and never wraps, while the label wraps: tabular figures keep a figure that updates from shifting its width, and keep Stats side by side aligned, as the typography foundation asks for anything compared; a key figure is short, and a break inside "1 204" or between "4" and "min" would misread it, while a long Danish label must still fit 320 px.
 
-[Typography](../foundations/typography.md#roles) steps `stat` down to `font.size.600` on phones, but the contract gives components no viewport query. Stat keeps `typography.stat` at every width, as Text does: the step-down is a token gap for the `design-tokens` skill, a phone modifier that redefines the composite on `:root`, so Stat, Text and the `perron-typography-stat` class step down together when it lands.
+Small figures use `font.size.600`, medium figures use the default `typography.stat` role and large figures use `font.size.800`. The caller picks the hierarchy independently of screen width.
 
 ## Keyboard and ARIA
 
@@ -142,7 +144,7 @@ The new key is `unknown`, English "Unknown", with Danish "Ukendt", Swedish "Okä
 
 Rules for this component alone, numbered so the build and the review can cite them.
 
-- **CR-1.** Stat has one look: no `color`, `variant` or `size` prop and no `data-variant`, `data-color` or `data-size` attribute, as [Props](#props) sets out.
+- **CR-1.** The root sets `data-size` to the chosen size, medium by default. The optional `data-inherit-color` lets the surrounding surface supply the ink.
 - **CR-2.** Stat doesn't format the figure: `children` renders as given, a number as React writes it, as [Props](#props) sets out.
 - **CR-3.** The figure is unknown when `children` renders nothing (`null`, `undefined`, a boolean, `''`, or an array of only such values) or is a number that is not finite (`NaN`, `Infinity`). `0` and `'0'` are figures. When unknown, the root and the value part both carry the bare attribute `data-unknown`: the CSS reads the "—" colour from the value's, as `.pn-Stat-value[data-unknown]`, one class then an attribute, so a caller restyles it with a class of its own through `slotProps.value.className`, selected with `[data-unknown]` as Stat's is; the root's tells the caller the figure is unknown.
 - **CR-4.** Stat shows an unknown figure itself, as "—" in `color.text.tertiary` with `aria-hidden="true"`, followed by the owned string "Unknown" in the VisuallyHidden shared part: content design writes "—" for unknown and the brand never shows a guess, while a screen reader skips or spells a bare "—", so the ear would get less than the eye; Delay does the same for an unknown delay. Tertiary is allowed because the "—" always sits under the stronger label.
@@ -157,10 +159,12 @@ Rules for this component alone, numbered so the build and the review can cite th
 
 One per variant the deferred design will draw. It has no variant property, so its one variant is `Default`; `Unknown` is the same variant with no figure, and proves CR-3 and CR-4. The contract story renders `Default`.
 
-| Story     | Shows                                                                                                             | `play` test                                                                                                                                                                                            |
-| --------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Default` | `label` "Reporting live" over the figure "412"; the contract story renders it, and its args pass every rule alone | The label comes before the figure in the accessible text; neither the root nor the value has `data-unknown`; the figure's computed `font-variant-numeric` is `tabular-nums`; nothing in it takes focus |
-| `Unknown` | `label` "Reporting live" with no `children`: "—" under it                                                         | The root and the value carry `data-unknown`; "—" is `aria-hidden`; the accessible text is "Reporting live" then "Unknown"                                                                              |
+| Story        | Shows                                                                                                             | `play` test                                                                                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Default`    | `label` "Reporting live" over the figure "412"; the contract story renders it, and its args pass every rule alone | The label comes before the figure in the accessible text; neither the root nor the value has `data-unknown`; the figure's computed `font-variant-numeric` is `tabular-nums`; nothing in it takes focus |
+| `Unknown`    | `label` "Reporting live" with no `children`: "—" under it                                                         | The root and the value carry `data-unknown`; "—" is `aria-hidden`; the accessible text is "Reporting live" then "Unknown"                                                                              |
+| `Leading`    | A large figure with inherited ink                                                                                 | Visual check                                                                                                                                                                                           |
+| `Supporting` | A small figure alongside other figures                                                                            | Visual check                                                                                                                                                                                           |
 
 ## Do and don't
 

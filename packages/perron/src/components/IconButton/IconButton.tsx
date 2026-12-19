@@ -31,6 +31,8 @@ export interface IconButtonProps extends Omit<
    * @default 'medium'
    */
   size?: 'small' | 'medium' | 'large'
+  /** Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon. */
+  touch?: boolean
   /**
    * Whether the button ignores the pointer and the keys. A disabled button leaves the tab order
    * unless `focusableWhenDisabled` is set.
@@ -52,6 +54,7 @@ export interface IconButtonProps extends Omit<
 
 /** A button that runs one action and shows it as an icon alone, such as zoom in or show help. */
 export function IconButton({
+  touch = false,
   label,
   color = 'neutral',
   size = 'medium',
@@ -67,6 +70,7 @@ export function IconButton({
       {...rest}
       ref={ref}
       disabled={disabled}
+      data-touch={touch ? '' : undefined}
       className={className ? `pn-IconButton ${className}` : 'pn-IconButton'}
       style={style}
       data-color={color}

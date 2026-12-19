@@ -163,3 +163,59 @@
 .pn-VehicleTable-delayCell {
   text-align: end;
 }
+
+/* Separate borders let a native table clip its corners. Put dividers on
+   the cells in this mode because separate borders ignore row borders. */
+.pn-VehicleTable[data-bordered] {
+  border-collapse: separate;
+  overflow: hidden;
+  border: var(--perron-border-width-025) solid var(--perron-color-border-subtle);
+  border-radius: var(--perron-radius-lg);
+  background: var(--perron-color-surface-raised);
+}
+
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerRow {
+  background: var(--perron-color-surface-inset);
+}
+
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerCell,
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-row:not(:last-child) > * {
+  border-block-end: var(--perron-border-width-025) solid var(--perron-color-border-subtle);
+}
+
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-row:focus-within {
+  background: var(--perron-color-surface-brand-subtle);
+}
+
+/* Keep the header button clickable all the way to the edge. */
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerCell:first-child:not([data-sortable]),
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerCell:first-child .pn-VehicleTable-sortButton,
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-lineCell {
+  padding-inline-start: var(--perron-space-200);
+}
+
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerCell:last-child:not([data-sortable]),
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-headerCell:last-child .pn-VehicleTable-sortButton,
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-row > :last-child {
+  padding-inline-end: var(--perron-space-200);
+}
+
+.pn-VehicleTable[data-compact] .pn-VehicleTable-headerCell:not(:first-child, [data-sortable]),
+.pn-VehicleTable[data-compact]
+  .pn-VehicleTable-headerCell:not(:first-child)
+  .pn-VehicleTable-sortButton,
+.pn-VehicleTable[data-compact] .pn-VehicleTable-row > :not(:first-child) {
+  padding-inline-start: var(--perron-space-150);
+}
+
+/* Keep the same minimum text width inside the narrower gap. */
+.pn-VehicleTable[data-compact] .pn-VehicleTable-destinationCell {
+  min-inline-size: calc(
+    4 * var(--perron-space-600) - var(--perron-space-300) + var(--perron-space-150)
+  );
+}
+
+/* The frame clips the corners. Keep the whole keyboard ring inside the button. */
+.pn-VehicleTable[data-bordered] .pn-VehicleTable-sortButton:focus-visible {
+  outline-offset: calc(-1 * (var(--perron-focus-width) + var(--perron-focus-offset)));
+}

@@ -25,6 +25,8 @@ export interface AlertProps extends Omit<
   useRender.ComponentProps<'div'>,
   'title' | 'children' | 'color' | 'onClose'
 > {
+  /** Reduce the space around the content for narrow panels. */
+  compact?: boolean
   /**
    * The intent: what the message means. `neutral` for a plain notice, `success` for something that
    * went well, `warning` for something to take care with, `danger` for something that failed or
@@ -91,6 +93,7 @@ export interface AlertProps extends Omit<
  * happening and how much it matters, with an optional title, an action and a close button.
  */
 export function Alert({
+  compact = false,
   color = 'neutral',
   title,
   children,
@@ -162,6 +165,7 @@ export function Alert({
   // CR-1, CR-8: the own props after the caller's, so data-color cannot be overwritten; the role is
   // status unless the caller gives one.
   const own = {
+    'data-compact': compact ? '' : undefined,
     className: 'pn-Alert',
     role: rest.role ?? 'status',
     'data-color': color,
