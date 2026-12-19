@@ -1,5 +1,11 @@
 # @mylder/perron
 
+## 0.13.0
+
+### Minor Changes
+
+- 53792a6: Add opt-in touch targets, rectangular filter chips, segmented tabs, opaque map panels, compact spacing, sized statistics and bordered vehicle tables. Existing layouts keep their defaults.
+
 ## 0.12.0
 
 ### Minor Changes
