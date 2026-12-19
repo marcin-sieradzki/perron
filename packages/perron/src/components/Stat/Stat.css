@@ -34,3 +34,16 @@
 .pn-Stat-value[data-unknown] {
   color: var(--perron-color-text-tertiary);
 }
+
+.pn-Stat[data-size='small'] > .pn-Stat-value {
+  font-size: var(--perron-font-size-600);
+}
+
+.pn-Stat[data-size='large'] > .pn-Stat-value {
+  font-size: var(--perron-font-size-800);
+}
+
+.pn-Stat[data-inherit-color] > .pn-Stat-label,
+.pn-Stat[data-inherit-color] > .pn-Stat-value {
+  color: inherit;
+}

@@ -25,6 +25,21 @@ export interface ToolbarProps extends Inherited<
   'orientation' | 'disabled'
 > {
   /**
+   * Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon.
+   * @default false
+   */
+  touch?: boolean
+  /**
+   * Remove gaps and outer padding while keeping each button its full size.
+   * @default false
+   */
+  compact?: boolean
+  /**
+   * Use an opaque raised surface over the map, keeping the panel shadow.
+   * @default false
+   */
+  opaque?: boolean
+  /**
    * Which way the bar runs, and so which arrow keys move through it: Left and Right for
    * `horizontal`, Up and Down for `vertical`.
    * @default 'horizontal'
@@ -51,6 +66,9 @@ export interface ToolbarProps extends Inherited<
  * `aria-label` or `aria-labelledby`.
  */
 export function Toolbar({
+  touch = false,
+  compact = false,
+  opaque = false,
   orientation = 'horizontal',
   disabled = false,
   className,
@@ -63,6 +81,9 @@ export function Toolbar({
       ref={ref}
       orientation={orientation}
       disabled={disabled}
+      data-touch={touch ? '' : undefined}
+      data-compact={compact ? '' : undefined}
+      data-opaque={opaque ? '' : undefined}
       className={classes('pn-Toolbar', className)}
     />
   )

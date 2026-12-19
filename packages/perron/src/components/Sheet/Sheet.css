@@ -171,3 +171,24 @@
   outline: var(--perron-focus-width) solid var(--perron-color-border-focus);
   outline-offset: calc(-1 * (var(--perron-focus-width) + var(--perron-focus-offset)));
 }
+
+.pn-Sheet[data-opaque][data-anchor] {
+  background: var(--perron-color-surface-raised);
+  backdrop-filter: none;
+}
+
+.pn-Sheet[data-opaque] > .pn-Sheet-header {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  padding-block: var(--perron-space-200);
+  border-block-end: var(--perron-border-width-025) solid var(--perron-color-border-subtle);
+  background: var(--perron-color-surface-default);
+}
+
+.pn-Sheet[data-compact] > .pn-Sheet-header {
+  padding-block: var(--perron-space-100);
+}
+
+.pn-Sheet[data-compact] > .pn-Sheet-content {
+  padding-block-start: var(--perron-space-100);
+}

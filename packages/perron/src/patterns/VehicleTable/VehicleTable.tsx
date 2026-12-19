@@ -131,6 +131,10 @@ function minutesOf({ variant, delay }: VehicleTableVehicle): number | null {
 }
 
 export interface VehicleTableProps extends Omit<ComponentPropsWithRef<'table'>, 'children'> {
+  /** Frame the table with rounded corners, inset the outer columns and highlight the focused row. */
+  bordered?: boolean
+  /** Reduce column gaps while preserving the minimum text width for destinations. */
+  compact?: boolean
   /**
    * The vehicles to show, one row each, in this order: each one's line, destination, data state
    * and delay. An empty array shows the header row alone.
@@ -261,6 +265,8 @@ export interface VehicleTableProps extends Omit<ComponentPropsWithRef<'table'>, 
  * alternative: its rows are read, never operated, and its headers sort only through the caller.
  */
 export function VehicleTable({
+  bordered = false,
+  compact = false,
   vehicles,
   sort,
   onSortChange,
@@ -313,7 +319,13 @@ export function VehicleTable({
 
   return (
     // CR-2: the rest props first, so the table's own class wins; it owns no name (CR-5)
-    <table {...rest} ref={ref} className={classes('pn-VehicleTable', className)}>
+    <table
+      {...rest}
+      ref={ref}
+      data-bordered={bordered ? '' : undefined}
+      data-compact={compact ? '' : undefined}
+      className={classes('pn-VehicleTable', className)}
+    >
       <thead className="pn-VehicleTable-head">
         <tr className="pn-VehicleTable-headerRow">
           {columns.map(([column, key]) => {

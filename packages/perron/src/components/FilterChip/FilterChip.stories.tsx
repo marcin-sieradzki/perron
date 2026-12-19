@@ -380,3 +380,14 @@ export const Controlled: Story = {
     )
   },
 }
+
+export const Rectangular: Story = {
+  args: { rectangular: true, touch: true, defaultSelected: true },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button')
+    await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(button)
+    await expect(button).toHaveAttribute('aria-pressed', 'false')
+  },
+}

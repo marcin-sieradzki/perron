@@ -64,6 +64,13 @@
         "description": "The button's height: `medium` is `size.control-height.md`, `small` is `size.control-height.sm`, for dense rows and panels."
       },
       {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
@@ -293,6 +300,13 @@
         "description": "The button's size, a square of the control height it names, with the icon's step following: `medium` is `size.control-height.md` with `icon.size.400`; `small` is `size.control-height.sm`, for dense rows, with `icon.size.400`; `large` is `size.control-height.lg` with `icon.size.450`, for an icon drawn on the 18 px grid."
       },
       {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "optional": true,
@@ -447,6 +461,13 @@
         "description": "The link's height: `medium` is `size.control-height.md`, `small` is `size.control-height.sm`, for dense rows and panels."
       },
       {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
         "name": "fullWidth",
         "type": "boolean",
         "optional": true,
@@ -588,6 +609,27 @@
       }
     ],
     "props": [
+      {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Remove gaps and outer padding while keeping each button its full size."
+      },
+      {
+        "name": "opaque",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use an opaque raised surface over the map, keeping the panel shadow."
+      },
       {
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
@@ -1528,6 +1570,20 @@
     ],
     "props": [
       {
+        "name": "size",
+        "type": "'small' | 'medium' | 'large'",
+        "optional": true,
+        "default": "'medium'",
+        "description": "Use small for supporting figures, medium for standard figures or large for the leading figure."
+      },
+      {
+        "name": "inheritColor",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use the surrounding text colour for the label and value, including an unknown value."
+      },
+      {
         "name": "label",
         "type": "ReactNode",
         "optional": false,
@@ -1953,6 +2009,13 @@
       }
     ],
     "props": [
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Reduce the space around the content for narrow panels."
+      },
       {
         "name": "color",
         "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
@@ -3722,6 +3785,20 @@
       }
     ],
     "props": [
+      {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
+        "name": "rectangular",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use rounded corners, tighter spacing and a brand count when selected."
+      },
       {
         "name": "selected",
         "type": "boolean",
@@ -7068,6 +7145,27 @@
     ],
     "props": [
       {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Remove gaps and outer padding while keeping each button its full size."
+      },
+      {
+        "name": "opaque",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use an opaque raised surface over the map, keeping the panel shadow."
+      },
+      {
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "optional": true,
@@ -7480,6 +7578,27 @@
       }
     ],
     "props": [
+      {
+        "name": "touch",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon."
+      },
+      {
+        "name": "segmented",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Group the tabs on an inset track with a filled selection and a contrasting count."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Reduce the gap between the tabs and their panel."
+      },
       {
         "name": "value",
         "type": "string | null",
@@ -8668,6 +8787,20 @@
       }
     ],
     "props": [
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use a shorter header and less space before the content."
+      },
+      {
+        "name": "opaque",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use a raised surface with a distinct header and divider."
+      },
       {
         "name": "anchor",
         "type": "'left' | 'right' | 'bottom'",
@@ -10023,6 +10156,13 @@
     ],
     "props": [
       {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Reduce the gaps between items and wrapped lines."
+      },
+      {
         "name": "liveLabel",
         "type": "string",
         "optional": true,
@@ -11077,6 +11217,20 @@
       }
     ],
     "props": [
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Frame the table with rounded corners, inset the outer columns and highlight the focused row."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Reduce column gaps while preserving the minimum text width for destinations."
+      },
       {
         "name": "vehicles",
         "type": "readonly VehicleTableVehicle[]",
@@ -12551,6 +12705,13 @@
     "alternatives": [],
     "props": [
       {
+        "name": "compact",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Reduce side padding without changing the length of the scale."
+      },
+      {
         "name": "metersPerPixel",
         "type": "number",
         "optional": false,
@@ -12833,6 +12994,13 @@
       }
     ],
     "props": [
+      {
+        "name": "opaque",
+        "type": "boolean",
+        "optional": true,
+        "default": "false",
+        "description": "Use an opaque raised surface over the map, keeping the panel shadow."
+      },
       {
         "name": "size",
         "type": "'medium' | 'small' | 'responsive'",

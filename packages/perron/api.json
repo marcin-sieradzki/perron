@@ -81,6 +81,12 @@
           "\"warning\""
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "icon": {
         "optional": true,
         "type": [
@@ -332,6 +338,12 @@
         "optional": true,
         "type": [
           "CSSProperties"
+        ]
+      },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "variant": {
@@ -1695,6 +1707,12 @@
           "(event: Event, value: boolean, details: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
         ]
       },
+      "rectangular": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "ref": {
         "optional": true,
         "type": [
@@ -1717,6 +1735,12 @@
         "optional": true,
         "type": [
           "CSSProperties"
+        ]
+      },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       }
     }
@@ -1830,6 +1854,12 @@
         "optional": true,
         "type": [
           "CSSProperties"
+        ]
+      },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       }
     }
@@ -2036,6 +2066,12 @@
           "CSSProperties"
         ]
       },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "variant": {
         "optional": true,
         "type": [
@@ -2066,6 +2102,12 @@
         "optional": true,
         "type": [
           "string"
+        ]
+      },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "disabled": {
@@ -2122,6 +2164,12 @@
           "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
         ]
       },
+      "opaque": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "orientation": {
         "optional": true,
         "type": [
@@ -2166,6 +2214,12 @@
         ]
       },
       "tilted": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
+      "touch": {
         "optional": true,
         "type": [
           "boolean"
@@ -2845,6 +2899,12 @@
           "string"
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "kilometersUnitLabel": {
         "optional": true,
         "type": [
@@ -3329,6 +3389,12 @@
           "string"
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "defaultOpen": {
         "optional": true,
         "type": [
@@ -3365,6 +3431,12 @@
         "optional": true,
         "type": [
           "(event: Event | FocusEvent | KeyboardEvent | MouseEvent | PointerEvent | TouchEvent, snapPoint: DrawerSnapPoint | null, details: DrawerRootSnapPointChangeEventDetails) => void"
+        ]
+      },
+      "opaque": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "open": {
@@ -3613,10 +3685,24 @@
           "ReactNode"
         ]
       },
+      "inheritColor": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "label": {
         "optional": false,
         "type": [
           "ReactNode"
+        ]
+      },
+      "size": {
+        "optional": true,
+        "type": [
+          "\"large\"",
+          "\"medium\"",
+          "\"small\""
         ]
       },
       "slotProps": {
@@ -3929,6 +4015,12 @@
           "string"
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "defaultValue": {
         "optional": true,
         "type": [
@@ -3948,10 +4040,22 @@
           "Ref<HTMLDivElement>"
         ]
       },
+      "segmented": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "style": {
         "optional": true,
         "type": [
           "CSSProperties"
+        ]
+      },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "value": {
@@ -4395,7 +4499,19 @@
           "string"
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "disabled": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
+      "opaque": {
         "optional": true,
         "type": [
           "boolean"
@@ -4418,6 +4534,12 @@
         "optional": true,
         "type": [
           "CSSProperties"
+        ]
+      },
+      "touch": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       }
     }
@@ -4510,6 +4632,12 @@
         "optional": true,
         "type": [
           "string"
+        ]
+      },
+      "opaque": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "outOfDate": {
@@ -4783,6 +4911,12 @@
           "string"
         ]
       },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "estimatedLabel": {
         "optional": true,
         "type": [
@@ -4832,10 +4966,22 @@
           "string"
         ]
       },
+      "bordered": {
+        "optional": true,
+        "type": [
+          "boolean"
+        ]
+      },
       "className": {
         "optional": true,
         "type": [
           "string"
+        ]
+      },
+      "compact": {
+        "optional": true,
+        "type": [
+          "boolean"
         ]
       },
       "delayColumnHidden": {

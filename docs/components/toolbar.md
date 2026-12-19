@@ -60,6 +60,9 @@ In MUI's layout. Every prop here gets this description as its JSDoc. Slots come 
 
 | Name                        | Type                         | Default        | Base UI prop         | Description                                                                                                                   |
 | --------------------------- | ---------------------------- | -------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `touch`                     | `boolean`                    | `false`        | none                 | Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon.                                  |
+| `compact`                   | `boolean`                    | `false`        | none                 | Remove gaps and outer padding while keeping each button its full size.                                                        |
+| `opaque`                    | `boolean`                    | `false`        | none                 | Use an opaque raised surface over the map, keeping the panel shadow.                                                          |
 | `orientation`               | `'horizontal' \| 'vertical'` | `'horizontal'` | `orientation`        | Which way the bar runs, and so which arrow keys move through it: Left and Right for `horizontal`, Up and Down for `vertical`. |
 | `disabled`                  | `boolean`                    | `false`        | `disabled`           | Whether every button in the toolbar is disabled. The buttons stay focusable unless their `focusableWhenDisabled` is `false`.  |
 | `loopFocus`                 | `boolean`                    | `true`         | `loopFocus`          | Inherited from Base UI with its JSDoc: whether the arrow keys wrap from one end of the toolbar to the other.                  |
@@ -71,7 +74,7 @@ The caller names the toolbar with `aria-label` or `aria-labelledby`, which reach
 
 ### ToolbarButton
 
-`ToolbarButton` has one size, no `size` or `variant` prop, and a quiet neutral look: `size.control-height.md` tall and at least as wide, transparent at rest in `color.text.primary`, `color.surface.hover` on hover and `color.surface.selected` while pressed, as the toolbar's glass already marks the bar. `size.control-height.md` is the height of a medium icon button, so a toolbar of icon buttons matches the IconButtons beside it.
+Unless the toolbar requests `touch`, `ToolbarButton` has one size, no `size` or `variant` prop, and a quiet neutral look: `size.control-height.md` tall and at least as wide, transparent at rest in `color.text.primary`, `color.surface.hover` on hover and `color.surface.selected` while pressed, as the toolbar's glass already marks the bar. `size.control-height.md` is the height of a medium icon button, so a toolbar of icon buttons matches the IconButtons beside it.
 
 `ToolbarButton`'s `color` offers `'neutral' | 'brand'`, the contract's two intents for a toolbar's buttons, with `brand` drawn as a solid brand button (`color.surface.brand` with a `color.border.brand` edge and `color.text.on-color.dark`, `color.surface.brand-hover` on hover and `color.surface.brand-pressed` while pressed).
 

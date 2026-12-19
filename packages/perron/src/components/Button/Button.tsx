@@ -46,6 +46,8 @@ export interface ButtonProps extends Omit<
    * @default 'medium'
    */
   size?: 'small' | 'medium'
+  /** Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon. */
+  touch?: boolean
   /**
    * Whether the button ignores the pointer and the keys. A disabled button leaves the tab order
    * unless `focusableWhenDisabled` is set.
@@ -106,6 +108,7 @@ export interface ButtonProps extends Omit<
 
 /** A button that runs one action on the screen it sits on, such as "Show departures". */
 export function Button({
+  touch = false,
   variant = 'solid',
   color = 'neutral',
   size = 'medium',
@@ -149,6 +152,7 @@ export function Button({
       {...rest}
       ref={ref}
       disabled={disabled}
+      data-touch={touch ? '' : undefined}
       className={className ? `pn-Button ${className}` : 'pn-Button'}
       style={style}
       data-variant={variant}

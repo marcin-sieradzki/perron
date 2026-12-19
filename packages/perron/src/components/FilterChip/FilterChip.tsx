@@ -22,6 +22,10 @@ export interface FilterChipProps extends Omit<
   | 'children'
   | 'ref'
 > {
+  /** Give each control a minimum target of 44 by 44 CSS pixels without changing its type or icon. */
+  touch?: boolean
+  /** Use rounded corners, tighter spacing and a brand count when selected. */
+  rectangular?: boolean
   /** Whether the filter is on, when the caller controls it. Announced as pressed. */
   selected?: boolean
   /**
@@ -69,6 +73,8 @@ export interface FilterChipProps extends Omit<
  * optional icon before its words and a count after them.
  */
 export function FilterChip({
+  touch = false,
+  rectangular = false,
   selected,
   defaultSelected = false,
   onChange,
@@ -94,6 +100,8 @@ export function FilterChip({
           onChange(details.event, pressed, details))
       }
       disabled={disabled}
+      data-touch={touch ? '' : undefined}
+      data-rectangular={rectangular ? '' : undefined}
       className={classes('pn-FilterChip', className)}
       style={style}
     >

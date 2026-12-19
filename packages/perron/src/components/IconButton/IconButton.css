@@ -106,3 +106,8 @@
     color: GrayText;
   }
 }
+
+.pn-IconButton[data-touch] {
+  min-block-size: var(--perron-size-target-touch);
+  min-inline-size: var(--perron-size-target-touch);
+}

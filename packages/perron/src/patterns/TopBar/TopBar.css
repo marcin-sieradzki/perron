@@ -161,3 +161,12 @@
     margin-inline: calc(-1 * (var(--perron-focus-width) + var(--perron-focus-offset)));
   }
 }
+
+.pn-TopBar[data-opaque][data-variant] {
+  background-color: var(--perron-color-surface-raised);
+  backdrop-filter: none;
+}
+
+.pn-TopBar[data-opaque] .pn-TopBar-time {
+  font-variant-numeric: tabular-nums;
+}

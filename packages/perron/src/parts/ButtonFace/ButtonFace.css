@@ -94,3 +94,9 @@
 .pn-LinkButton[data-variant='outline']:active:not([data-disabled]) {
   background-color: var(--perron-color-surface-selected);
 }
+
+.pn-Button[data-touch],
+.pn-LinkButton[data-touch] {
+  min-block-size: var(--perron-size-target-touch);
+  min-inline-size: var(--perron-size-target-touch);
+}

@@ -13,6 +13,8 @@ import { figureOf, measurable, scaleFor } from './scale.ts'
 import './ScaleBar.css'
 
 export interface ScaleBarProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
+  /** Reduce side padding without changing the length of the scale. */
+  compact?: boolean
   /**
    * The ground distance one CSS pixel spans at the map's centre, in metres, as the map gives it at
    * its current zoom and latitude. Required. ScaleBar picks a round distance from it and draws the
@@ -65,6 +67,7 @@ const NBSP = '\u00a0'
  * it, picked from the map's resolution and rounded to 1, 2, 3 or 5 times a power of ten.
  */
 export function ScaleBar({
+  compact = false,
   metersPerPixel,
   scaleLabel,
   metersUnitLabel,
@@ -100,7 +103,13 @@ export function ScaleBar({
   return (
     // CR-2: Surface's glass, never set here; the rest props reach its div, and the class joins as
     // "pn-Surface pn-ScaleBar <caller's>". CR-8: nothing placed
-    <Surface {...rest} ref={rootRef} variant="glass" className={classes('pn-ScaleBar', className)}>
+    <Surface
+      {...rest}
+      ref={rootRef}
+      variant="glass"
+      data-compact={compact ? '' : undefined}
+      className={classes('pn-ScaleBar', className)}
+    >
       {/* CR-10: the caller's label props under the pattern's own class and words */}
       <span
         {...labelProps}

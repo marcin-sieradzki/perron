@@ -934,3 +934,15 @@ export const Tiltable: Story = {
     )
   },
 }
+
+export const Touch: Story = {
+  args: { orientation: 'horizontal', touch: true, opaque: true, compact: true },
+  play: async ({ canvasElement }) => {
+    const bar = within(canvasElement).getByRole('toolbar')
+    await expect(bar).toHaveAttribute('data-opaque')
+    for (const button of within(bar).getAllByRole('button')) {
+      await expect(button.getBoundingClientRect().width).toBeGreaterThanOrEqual(44)
+      await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    }
+  },
+}

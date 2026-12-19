@@ -23,7 +23,7 @@ describe('Stat', () => {
   ])('renders %s as the figure, as given', (_, figure, shown) => {
     const markup = render(figure)
     expect(markup).toBe(
-      `<div class="pn-Stat"><div class="pn-Stat-label">Reporting live</div><div class="pn-Stat-value">${shown}</div></div>`,
+      `<div data-size="medium" class="pn-Stat"><div class="pn-Stat-label">Reporting live</div><div class="pn-Stat-value">${shown}</div></div>`,
     )
   })
 
@@ -41,8 +41,15 @@ describe('Stat', () => {
   ])('shows "—" and says "Unknown" when the figure is %s', (_, figure) => {
     const markup = render(figure)
     expect(markup).toBe(
-      `<div class="pn-Stat" data-unknown=""><div class="pn-Stat-label">Reporting live</div>${UNKNOWN_VALUE}</div>`,
+      `<div data-size="medium" class="pn-Stat" data-unknown=""><div class="pn-Stat-label">Reporting live</div>${UNKNOWN_VALUE}</div>`,
     )
+  })
+
+  it('keeps the unknown state when a large figure inherits its ink', () => {
+    const markup = renderToStaticMarkup(<Stat label="Average delay" size="large" inheritColor />)
+    expect(markup).toContain('data-size="large"')
+    expect(markup).toContain('data-inherit-color=""')
+    expect(markup).toContain(UNKNOWN_VALUE)
   })
 
   it('renders a label of any shape', () => {
@@ -80,7 +87,7 @@ describe('Stat', () => {
       </Stat>,
     )
     expect(markup).toBe(
-      '<div class="pn-Stat"><span class="pn-Stat-label mine">Reporting live</span><strong id="figure" class="pn-Stat-value">412</strong></div>',
+      '<div data-size="medium" class="pn-Stat"><span class="pn-Stat-label mine">Reporting live</span><strong id="figure" class="pn-Stat-value">412</strong></div>',
     )
   })
 
@@ -97,6 +104,8 @@ describe('Stat', () => {
         412
       </Stat>,
     )
-    expect(markup).toMatch(/^<li class="pn-Stat mine" id="live"><div class="pn-Stat-label">/)
+    expect(markup).toMatch(
+      /^<li class="pn-Stat mine" id="live" data-size="medium"><div class="pn-Stat-label">/,
+    )
   })
 })

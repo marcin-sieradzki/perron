@@ -14,6 +14,8 @@ import { interpolate } from '../../internal/strings.ts'
 import './TopBar.css'
 
 export interface TopBarProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
+  /** Use an opaque raised surface over the map, keeping the panel shadow. */
+  opaque?: boolean
   /**
    * The bar's layout: `medium` is one row at least `size.top-bar` tall, for a wide screen; `small`
    * is the phone's, at least `size.top-bar-phone` tall, with the status line under the brand and
@@ -129,6 +131,7 @@ const NO_BREAK_SPACE = ' '
  * map's data is from, the screen's filters and its tools, on one glass panel over the map.
  */
 export function TopBar({
+  opaque = false,
   size = 'medium',
   brandHref,
   time,
@@ -232,6 +235,7 @@ export function TopBar({
     <Surface
       {...rest}
       variant="glass"
+      data-opaque={opaque ? '' : undefined}
       data-size={size}
       data-paused={paused ? '' : undefined}
       data-out-of-date={outOfDate ? '' : undefined}

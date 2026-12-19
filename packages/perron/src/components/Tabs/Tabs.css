@@ -122,3 +122,47 @@
     color: GrayText;
   }
 }
+
+.pn-Tabs[data-touch] > .pn-TabsList > .pn-Tab {
+  min-block-size: var(--perron-size-target-touch);
+  min-inline-size: var(--perron-size-target-touch);
+}
+
+.pn-Tabs[data-compact] {
+  gap: var(--perron-space-150);
+}
+
+.pn-Tabs[data-segmented] > .pn-TabsList {
+  border-block-end-color: transparent;
+  background-color: var(--perron-color-surface-inset);
+  border-radius: var(--perron-radius-lg);
+  padding: var(--perron-space-100);
+  gap: var(--perron-space-050);
+}
+
+.pn-Tabs[data-segmented] > .pn-TabsList > .pn-Tab {
+  flex: 1 1 auto;
+  padding-inline: var(--perron-space-100);
+  gap: var(--perron-space-100);
+  border-radius: var(--perron-radius-md);
+}
+
+.pn-Tabs[data-segmented] > .pn-TabsList > .pn-Tab[data-active]:not([data-disabled]) {
+  background-color: var(--perron-color-surface-inverse);
+  color: var(--perron-color-text-inverse);
+}
+
+.pn-Tabs[data-segmented] > .pn-TabsList > .pn-Tab[data-active]:not([data-disabled]) .pn-Tab-count {
+  background-color: var(--perron-color-surface-brand);
+  color: var(--perron-color-text-on-color-dark);
+}
+
+.pn-Tabs[data-segmented] > .pn-TabsList > .pn-TabsList-indicator {
+  border-block-end-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .pn-Tabs[data-segmented] > .pn-TabsList > .pn-TabsList-indicator {
+    border-block-end-color: Highlight;
+  }
+}
